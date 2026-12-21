@@ -186,7 +186,7 @@ Playwright 略過的 6 個都是只在 desktop 跑的測試在 mobile project �
 
 ## C7 首頁大小
 
-`npm run size`：首頁 `index.html` 0.4 KB ＋ `index-*.js` 192.0 KB ＝ **192.4 KB gzip**（門檻 300 KB；WAVE3 的警戒線 250 KB）。合併 2 是 216.4 KB，第 3 波改成詞句依單元載入後首頁變小，目錄（lessons）隨課數變大。批次 2 會加約 900 個詞、上百課，要再量。
+`npm run size`：首頁 `index.html` 0.4 KB ＋ `index-*.js` 192.1 KB ＝ **192.5 KB gzip**（門檻 300 KB；WAVE3 的警戒線 250 KB）。合併 2 是 216.4 KB，第 3 波改成詞句依單元載入後首頁變小，目錄（lessons）隨課數變大。批次 2 會加約 900 個詞、上百課，要再量。
 
 ## 覆蓋率（`npm run coverage`，`sessions/COVERAGE.md`）
 
