@@ -52,9 +52,15 @@ function fixedCount(e: ExamSet): number {
 const shortBy = (quiz: Quiz) => [...(quiz.shortfall ?? '').matchAll(/只出得了 (\d+) 題（要 (\d+) 題）/g)].map((m) => ({ got: +m[1]!, want: +m[2]! }));
 
 describe('真內容：每份考試的結構', () => {
-  it('有 5 份畢業考、3 份模擬題', () => {
-    expect(exams.filter((e) => e.kind === 'graduation')).toHaveLength(5);
-    expect(exams.filter((e) => e.kind === 'mock')).toHaveLength(3);
+  // 份數從內容算，不寫死（第 3 波起會加知識模擬題）
+  it('每條路線一份畢業考；模擬題至少一份、都屬於某條路線', () => {
+    const routes = content.bundle.routes;
+    const grads = exams.filter((e) => e.kind === 'graduation');
+    expect(grads).toHaveLength(routes.length);
+    for (const r of routes) expect(grads.find((e) => e.id === r.graduationExamId)?.routeId, r.id).toBe(r.id);
+    const mocks = exams.filter((e) => e.kind === 'mock');
+    expect(mocks.length).toBeGreaterThan(0);
+    for (const m of mocks) expect(routes.some((r) => r.id === m.routeId), m.id).toBe(true);
   });
 
   it.each(exams.map((e) => [e.id, e] as const))('%s：術科題引用的句子都存在、對話段落指向真的對話', (_id, e) => {
@@ -123,7 +129,9 @@ describe('真內容：單元考（20 題）', () => {
   const unitExamLessons = lessons.filter((l) => l.kind === 'unit-exam');
 
   it('每個單元都有單元考', () => {
-    expect(new Set(unitExamLessons.map((l) => l.unit))).toEqual(new Set(content.bundle.units.filter((u) => u.id > 0).map((u) => u.id)));
+    // 知識單元（track: knowledge）只有文章課、沒有單元考
+    const examUnits = content.bundle.units.filter((u) => u.id > 0 && u.track !== 'knowledge').map((u) => u.id);
+    expect(new Set(unitExamLessons.map((l) => l.unit))).toEqual(new Set(examUnits));
   });
 
   describe.each(unitExamLessons.map((l) => [l.id, l] as const))('%s', (_id, l) => {
