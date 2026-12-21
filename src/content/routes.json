@@ -1,0 +1,163 @@
+[
+  {
+    "id": "hobby",
+    "name": "興趣入門",
+    "endpoint": "自我介紹、問候、聊家人日常",
+    "levelRange": [
+      0,
+      50
+    ],
+    "units": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "dailyMinutes": 10,
+    "emphasis": {
+      "recognize": 2,
+      "direction": 2,
+      "pick-sign": 1.5
+    },
+    "graduationExamId": "grad-hobby",
+    "features": []
+  },
+  {
+    "id": "chat",
+    "name": "流利聊天",
+    "endpoint": "跟聾人朋友正常速度聊日常",
+    "levelRange": [
+      0,
+      70
+    ],
+    "units": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "dailyMinutes": 15,
+    "emphasis": {
+      "sentence": 2,
+      "order": 1.5,
+      "produce": 1.5
+    },
+    "graduationExamId": "grad-chat",
+    "features": [
+      "speed-ladder",
+      "dialogue"
+    ]
+  },
+  {
+    "id": "grade-c",
+    "name": "手語翻譯丙級",
+    "endpoint": "生活、臨櫃情境雙向溝通",
+    "levelRange": [
+      0,
+      85
+    ],
+    "units": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "dailyMinutes": 20,
+    "emphasis": {
+      "sentence": 2,
+      "produce": 2,
+      "order": 1.5
+    },
+    "graduationExamId": "grad-grade-c",
+    "features": [
+      "mock-written",
+      "mock-practical"
+    ]
+  },
+  {
+    "id": "grade-b",
+    "name": "手語翻譯乙級",
+    "endpoint": "專業場合翻譯",
+    "levelRange": [
+      0,
+      100
+    ],
+    "units": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "dailyMinutes": 30,
+    "emphasis": {
+      "sentence": 2,
+      "order": 2,
+      "produce": 2
+    },
+    "graduationExamId": "grad-grade-b",
+    "features": [
+      "mock-practical"
+    ]
+  },
+  {
+    "id": "teach",
+    "name": "教手語",
+    "endpoint": "學校教學支援",
+    "levelRange": [
+      0,
+      70
+    ],
+    "units": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "dailyMinutes": 20,
+    "emphasis": {
+      "spot-error": 2,
+      "produce": 2,
+      "pick-sign": 1.5
+    },
+    "graduationExamId": "grad-teach",
+    "features": [
+      "teaching",
+      "mock-practical"
+    ]
+  }
+]
