@@ -137,13 +137,33 @@ function confusableUnits(content: ContentRepository, lessonId: LessonId): UnitId
   return out;
 }
 
-/** 上課頁、課後小考：本課和之前的課（限路線）＋易混淆詞＋進度裡的項目（舊課複習、錯題）＋知識文章 */
+/**
+ * 知識文章的示範句、示範詞所在單元（文章頁要能播）。
+ * 文章要先載入才知道引用了什麼；示範句載入後，再把句子裡每個詞的單元也算進來
+ * （句子的詞可能在更早的單元）。閘門會一輪一輪補，不用一次算完。
+ */
+function knowledgeExampleUnits(content: ContentRepository, articleId: string | undefined): UnitId[] {
+  const article = articleId ? content.getKnowledge(articleId) : undefined;
+  if (!article) return [];
+  const out: UnitId[] = [];
+  const add = (u: UnitId | undefined) => u !== undefined && out.push(u);
+  for (const sec of article.sections) {
+    for (const sid of sec.exampleSentences ?? []) {
+      add(content.unitOfSentence(sid));
+      for (const g of content.getSentence(sid)?.gloss ?? []) add(content.unitOfSign(g));
+    }
+    for (const id of sec.exampleSigns ?? []) add(content.unitOfSign(id));
+  }
+  return out;
+}
+
+/** 上課頁、課後小考：本課和之前的課（限路線）＋易混淆詞＋進度裡的項目（舊課複習、錯題）＋知識文章和它的示範句、詞 */
 export const lessonNeed: ContentNeed = (content, { params, snapshot }) => {
   const id = params.lessonId ?? '';
   const p = progressNeeds(content, snapshot);
   const kid = content.getLesson(id)?.knowledgeId;
   return {
-    units: [...unitsThrough(content, snapshot, id), ...confusableUnits(content, id), ...p.units],
+    units: [...unitsThrough(content, snapshot, id), ...confusableUnits(content, id), ...knowledgeExampleUnits(content, kid), ...p.units],
     knowledge: [...(kid ? [kid] : []), ...p.knowledge],
   };
 };
