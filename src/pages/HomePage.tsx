@@ -1,0 +1,215 @@
+/**
+ * 首頁（GOAL A2）：目前的課、今日複習、錯題本、目標進度、單元地圖（鎖住／可上／完成）。
+ * 主要按鈕只有一個：「繼續上課」（或「開始上課」）。
+ */
+import { Link } from 'react-router-dom';
+import { useProgress, useServices } from '@/app/services';
+import { tokens } from '@/design/tokens';
+import { ROUTE_LABELS } from '@/contracts/content';
+import type { Lesson, LessonId, UnitId } from '@/contracts/content';
+import { paths } from '@/contracts/paths';
+import type { LessonStatus } from '@/contracts/progress';
+import { ButtonLink, Muted, ProgressBar, SectionTitle } from '@/components/basics';
+import { Icon } from '@/components/Icon';
+import { NavPage, PageTitle } from '@/components/layout';
+import { lessonHref, lessonLabel, routeLessonIds } from './util';
+
+function StatusDot({ status, current, order }: { status: LessonStatus; current: boolean; order: number }) {
+  const size = tokens.control.sm;
+  const base = {
+    width: size,
+    height: size,
+    borderRadius: tokens.radius.round,
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flex: 'none',
+    fontSize: tokens.font.size.small,
+  } as const;
+  if (status === 'completed')
+    return (
+      <span style={{ ...base, background: tokens.color.accent, color: tokens.color.accentInk }}>
+        <Icon name="check" size={tokens.icon.sm} />
+      </span>
+    );
+  if (status === 'locked')
+    return (
+      <span style={{ ...base, border: `1px solid ${tokens.color.lineStrong}`, color: tokens.color.muted }}>
+        <Icon name="lock" size={tokens.icon.sm} />
+      </span>
+    );
+  return (
+    <span
+      style={{
+        ...base,
+        border: `${current ? 2 : 1}px solid ${current ? tokens.color.accent : tokens.color.lineStrong}`,
+        color: current ? tokens.color.accent : tokens.color.ink,
+      }}
+    >
+      {order}
+    </span>
+  );
+}
+
+const STATUS_TEXT: Record<LessonStatus, string> = { completed: '已完成', available: '可以上', locked: '鎖住' };
+
+export function HomePage() {
+  const services = useServices();
+  const { content, progressQueries: q, clock } = services;
+  const snapshot = useProgress((s) => s.snapshot);
+  const now = clock.now();
+  const lessonIds = routeLessonIds(services, snapshot);
+  const plan = snapshot.goal ? services.routes.routePlan(snapshot.goal, snapshot, content) : null;
+  const lessons = lessonIds.map((id) => content.getLesson(id)).filter((l): l is Lesson => !!l);
+
+  const access = new Map(lessons.map((l) => [l.id, q.lessonAccess(snapshot, content, l.id)]));
+  const current: Lesson | null = lessons.find((l) => access.get(l.id)?.status !== 'completed' && access.get(l.id)?.canView) ?? null;
+  const currentUnit = current ? content.getUnit(current.unit) : undefined;
+  const completed = lessons.filter((l) => access.get(l.id)?.status === 'completed').length;
+
+  const reviewSize = plan?.dailyReviewSize ?? 10;
+  const reviewItems = q.dailyReviewItems(snapshot, now, reviewSize);
+  const reviewDone = q.isDailyReviewDone(snapshot, now);
+  const mistakes = Object.values(snapshot.mistakes).filter((m) => !!m);
+  const dueMistakes = q.dueMistakes(snapshot, now);
+
+  // 依單元分組
+  const units: { id: UnitId; lessons: Lesson[] }[] = [];
+  for (const l of lessons) {
+    const last = units[units.length - 1];
+    if (last && last.id === l.unit) last.lessons.push(l);
+    else units.push({ id: l.unit, lessons: [l] });
+  }
+
+  return (
+    <NavPage>
+      <section style={{ display: 'flex', flexDirection: 'column', gap: tokens.space.lg }}>
+        {current ? (
+          <>
+            <span style={{ color: tokens.color.muted }}>{snapshot.lessons[current.id]?.viewedAt ? '繼續上次的課' : '下一課'}</span>
+            <PageTitle display>{lessonLabel(current)}</PageTitle>
+            <Muted>
+              {currentUnit ? `單元 ${currentUnit.id}　${currentUnit.title}。` : ''}
+              {current.kind === 'unit-exam'
+                ? '抽考整個單元，答對 80% 就過關。'
+                : current.newSigns.length > 0
+                  ? `這一課有 ${current.newSigns.length} 個新詞，大約 15 分鐘。`
+                  : current.goal}
+            </Muted>
+            <div>
+              <ButtonLink to={lessonHref(current)} variant="primary">
+                {current.kind === 'unit-exam' ? '開始單元考' : snapshot.lessons[current.id]?.viewedAt ? '繼續上課' : '開始上課'}
+              </ButtonLink>
+            </div>
+          </>
+        ) : (
+          <>
+            <span style={{ color: tokens.color.muted }}>路線的課都上完了</span>
+            <PageTitle display>可以考畢業考了</PageTitle>
+            {plan && (
+              <div>
+                <ButtonLink to={paths.exam(plan.graduationExamId)} variant="primary">
+                  去考畢業考
+                </ButtonLink>
+              </div>
+            )}
+          </>
+        )}
+      </section>
+
+      <section className="tsl-stats" aria-label="今天">
+        <div className="tsl-stat">
+          <span style={{ color: tokens.color.muted, fontSize: tokens.font.size.small }}>今天的複習</span>
+          {reviewDone ? (
+            <>
+              <span style={{ fontSize: tokens.font.size.stat, fontWeight: tokens.font.weight.bold }}>做完了</span>
+              <span style={{ fontSize: tokens.font.size.small, color: tokens.color.muted }}>明天再來</span>
+            </>
+          ) : reviewItems.length > 0 ? (
+            <>
+              <span style={{ fontSize: tokens.font.size.stat, fontWeight: tokens.font.weight.bold }}>{reviewItems.length} 題</span>
+              <Link to={paths.review()}>開始複習</Link>
+            </>
+          ) : (
+            <>
+              <span style={{ fontSize: tokens.font.size.stat, fontWeight: tokens.font.weight.bold }}>0 題</span>
+              <span style={{ fontSize: tokens.font.size.small, color: tokens.color.muted }}>上完第一課就有複習</span>
+            </>
+          )}
+        </div>
+        <div className="tsl-stat">
+          <span style={{ color: tokens.color.muted, fontSize: tokens.font.size.small }}>錯題本</span>
+          <span style={{ fontSize: tokens.font.size.stat, fontWeight: tokens.font.weight.bold }}>{mistakes.length} 個</span>
+          {mistakes.length > 0 ? (
+            <Link to={paths.mistakes()}>{dueMistakes.length > 0 ? `${dueMistakes.length} 個今天要再考` : '看錯題本'}</Link>
+          ) : (
+            <span style={{ fontSize: tokens.font.size.small, color: tokens.color.muted }}>答錯的會放這裡</span>
+          )}
+        </div>
+        <div className="tsl-stat">
+          <span style={{ color: tokens.color.muted, fontSize: tokens.font.size.small }}>目標：{snapshot.goal ? ROUTE_LABELS[snapshot.goal] : '還沒選'}</span>
+          <span style={{ fontSize: tokens.font.size.stat, fontWeight: tokens.font.weight.bold }}>
+            {completed} / {lessons.length} 課
+          </span>
+          <ProgressBar value={lessons.length ? completed / lessons.length : 0} label="路線進度" />
+        </div>
+      </section>
+
+      {units.map((u) => {
+        const unit = content.getUnit(u.id);
+        const status = q.unitStatus(snapshot, content, u.id);
+        return (
+          <section key={u.id} aria-labelledby={`unit-${u.id}`} style={{ display: 'flex', flexDirection: 'column' }}>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'baseline',
+                flexWrap: 'wrap',
+                gap: tokens.space.sm,
+                paddingBottom: tokens.space.md,
+              }}
+            >
+              <SectionTitle id={`unit-${u.id}`}>
+                單元 {u.id}　{unit?.title ?? ''}
+              </SectionTitle>
+              <span style={{ color: tokens.color.muted, fontSize: tokens.font.size.small }}>
+                {status === 'locked' ? '前面的單元過了才會開' : u.id === current?.unit ? '小考答對 80% 才會開下一課' : status === 'completed' ? '已完成' : ''}
+              </span>
+            </div>
+            <ol style={{ listStyle: 'none', padding: 0, borderTop: `1px solid ${tokens.color.line}` }}>
+              {u.lessons.map((l) => (
+                <MapRow key={l.id} lesson={l} status={access.get(l.id)?.status ?? 'locked'} current={l.id === current?.id} />
+              ))}
+            </ol>
+          </section>
+        );
+      })}
+    </NavPage>
+  );
+}
+
+function MapRow({ lesson, status, current }: { lesson: Lesson; status: LessonStatus; current: boolean }) {
+  const label = lessonLabel(lesson);
+  const right = current ? '上課中' : STATUS_TEXT[status];
+  const inner = (
+    <>
+      <StatusDot status={status} current={current} order={lesson.order} />
+      <span style={{ flex: 1, fontWeight: current ? tokens.font.weight.bold : undefined }}>{label}</span>
+      <span style={{ color: current ? tokens.color.accent : tokens.color.muted, fontSize: tokens.font.size.small }}>{right}</span>
+    </>
+  );
+  return (
+    <li data-lesson={lesson.id as LessonId} data-status={status}>
+      {status === 'locked' ? (
+        <div className="tsl-maprow" aria-disabled="true" style={{ color: tokens.color.muted }}>
+          {inner}
+        </div>
+      ) : (
+        <Link className="tsl-maprow" to={lessonHref(lesson)}>
+          {inner}
+        </Link>
+      )}
+    </li>
+  );
+}
