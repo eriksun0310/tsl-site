@@ -10,7 +10,7 @@ import { defineConfig, devices } from '@playwright/test';
  * 測試用獨立 port，而且不重用既有伺服器：避免多個 worktree 同時跑 verify 時
  * 測到別人的 dev server（5173 留給開發用）。可用 E2E_PORT 改。
  */
-const PORT = Number(process.env.E2E_PORT ?? 5199);
+const PORT = Number(process.env.E2E_PORT ?? 47173);
 
 export default defineConfig({
   testDir: 'tests',
