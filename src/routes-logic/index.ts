@@ -79,3 +79,5 @@ export const routeLogic: RouteLogicModule = {
 
   dialogue: dialogueMachine,
 };
+
+export * from './flow';
