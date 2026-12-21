@@ -60,12 +60,16 @@ function useLadderSentences(): Sentence[] {
   }, [snapshot.lessons, snapshot.goal, content]);
 }
 
+/** 一回練幾句（句子很多時不要一次練完） */
+const LADDER_ROUND = 10;
+
 export function SpeedLadderPage() {
   const { routes } = useServices();
   const snapshot = useProgress((s) => s.snapshot);
   const sentences = useLadderSentences();
   const [practicing, setPracticing] = useState(false);
   const pending = sentences.filter((s) => routes.nextLadderSpeed(snapshot, s.id) !== null);
+  const shown = pending.slice(0, LADDER_ROUND);
 
   if (practicing) return <LadderPractice sentences={sentences} onExit={() => setPracticing(false)} />;
 
@@ -88,7 +92,7 @@ export function SpeedLadderPage() {
         <Notice>上完有句子的課之後，這裡才會有句子可以練。先回去上課。</Notice>
       ) : (
         <ul data-testid="ladder-list" style={{ listStyle: 'none', padding: 0, borderTop: `1px solid ${tokens.color.line}` }}>
-          {sentences.map((s) => {
+          {shown.map((s) => {
             const next = routes.nextLadderSpeed(snapshot, s.id);
             const reached = SPEED_LADDER.indexOf(snapshot.speedLadder[s.id] ?? ('' as Speed));
             return (
@@ -108,6 +112,11 @@ export function SpeedLadderPage() {
           })}
         </ul>
       )}
+      {sentences.length > 0 && (
+        <Muted small>
+          學過的句子共 {sentences.length} 句，{sentences.length - pending.length} 句已經練到自然速度。一回練 {LADDER_ROUND} 句。
+        </Muted>
+      )}
       <div>
         {sentences.length === 0 ? (
           <ButtonLink to={paths.home()} variant="primary">
@@ -115,7 +124,7 @@ export function SpeedLadderPage() {
           </ButtonLink>
         ) : (
           <Button variant="primary" disabled={pending.length === 0} onClick={() => setPracticing(true)}>
-            {pending.length > 0 ? `開始練習（${pending.length} 句）` : '每一句都練到自然速度了'}
+            {pending.length > 0 ? `開始練習（${shown.length} 句）` : '每一句都練到自然速度了'}
           </Button>
         )}
       </div>
@@ -129,7 +138,11 @@ function LadderPractice({ sentences, onExit }: { sentences: Sentence[]; onExit: 
   const snapshot = useProgress((s) => s.snapshot);
   const [handled, setHandled] = useState<SentenceId[]>([]);
   const queue = useMemo(
-    () => sentences.filter((s) => routes.nextLadderSpeed(snapshot, s.id) !== null).map((s) => s.id),
+    () =>
+      sentences
+        .filter((s) => routes.nextLadderSpeed(snapshot, s.id) !== null)
+        .slice(0, LADDER_ROUND)
+        .map((s) => s.id),
     // 只在開始時決定這回要練哪些
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
