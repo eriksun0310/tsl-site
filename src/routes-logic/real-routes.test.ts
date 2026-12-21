@@ -2,7 +2,8 @@
  * 真的 routes.json（S6 合併 3a）：路線的單元順序就是解鎖順序，所以
  * 1. 路線裡每一課都要出得了題、考得過（有題目），不然後面的課和畢業考永遠打不開；
  * 2. 知識文章的示範句、示範詞要在路線裡排在文章之前（學過才示範）；
- * 3. 每條路線從單元 0、1 開始（C4：選目標 → 0-1 → 1-1 → 解鎖 1-2）。
+ * 3. 每條路線從單元 0、1 開始（C4：選目標 → 0-1 → 1-1 → 解鎖 1-2）；
+ * 4. 句子裡的詞所在單元如果在路線裡，要排在句子那一課的單元前面（或同一個單元）。
  */
 import { describe, expect, it } from 'vitest';
 import { content } from '@/content';
@@ -54,6 +55,22 @@ describe.each(content.bundle.routes.map((r) => [r.id, r] as const))('路線 %s',
         for (const sec of a?.sections ?? []) {
           const deps = [...(sec.exampleSentences ?? []).map((s) => content.unitOfSentence(s)), ...(sec.exampleSigns ?? []).map((s) => content.unitOfSign(s))];
           for (const d of deps) if (d === undefined || !(pos.get(d)! < pos.get(u)!)) bad.push(`${id}（${kid}）引用單元 ${d}`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('句子裡的詞（路線內的）都排在句子前面學', () => {
+    const pos = new Map(route.units.map((u, i) => [u, i]));
+    const bad: string[] = [];
+    for (const u of route.units) {
+      for (const id of content.getUnit(u)!.lessons) {
+        for (const sid of content.getLesson(id)?.sentences ?? []) {
+          for (const g of content.getSentence(sid)?.gloss ?? []) {
+            const gu = content.unitOfSign(g);
+            if (gu !== undefined && pos.has(gu) && pos.get(gu)! > pos.get(u)!) bad.push(`${sid}（單元 ${u}）的 ${g} 在單元 ${gu} 才學`);
+          }
         }
       }
     }
