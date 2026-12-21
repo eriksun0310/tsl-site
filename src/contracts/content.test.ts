@@ -65,10 +65,18 @@ describe('content-rules', () => {
     bad.lessons.find((l) => l.id === '1-1')!.newSigns.push('a', 'b', 'c', 'd');
     expect(checkContent(bad).errors.some((e) => e.includes('7 個新詞'))).toBe(true);
   });
-  it('嚴格模式下缺單元、缺姿勢是錯誤', () => {
+  it('嚴格模式下缺單元是錯誤；出處待查的詞沒動作只列警告', () => {
     const r = checkContent(FIXTURE_BUNDLE, { strict: true });
     expect(r.errors.some((e) => e.includes('缺少單元'))).toBe(true);
-    expect(r.errors.some((e) => e.includes('姿勢資料'))).toBe(true);
+    expect(r.errors.some((e) => e.includes('姿勢資料'))).toBe(false);
+    expect(r.warnings.some((w) => w.includes('出處待查、沒有動作'))).toBe(true);
+  });
+  it('嚴格模式下有出處卻沒動作是錯誤', () => {
+    const bad = structuredClone(FIXTURE_BUNDLE);
+    const s = bad.signs.find((x) => x.motion === null)!;
+    s.source = 'https://twtsl.ccu.edu.tw/';
+    const r = checkContent(bad, { strict: true });
+    expect(r.errors.some((e) => e.includes('有出處卻還沒有姿勢資料') && e.includes(s.id))).toBe(true);
   });
 });
 

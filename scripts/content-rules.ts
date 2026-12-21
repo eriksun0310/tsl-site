@@ -112,7 +112,10 @@ export function checkContent(b: ContentBundle, opts: RuleOptions = {}): RuleResu
 
   // 詞
   let pendingSources = 0;
-  let missingMotion = 0;
+  // 沒有動作的詞分兩種：出處待查（查不到比法，本來就做不出動作）只列報告；
+  // 有出處卻沒有動作＝該做還沒做，嚴格模式算錯誤
+  const pendingNoMotion: string[] = [];
+  const sourcedNoMotion: string[] = [];
   for (const s of b.signs) {
     if (!lessons.has(s.lesson)) errors.push(`詞 ${s.id} 的課 ${s.lesson} 不存在`);
     else if (!firstLesson.has(s.id)) errors.push(`詞 ${s.id} 沒有列在課 ${s.lesson} 的新詞`);
@@ -124,10 +127,15 @@ export function checkContent(b: ContentBundle, opts: RuleOptions = {}): RuleResu
       if (c.signId === s.id) errors.push(`詞 ${s.id} 的易混淆詞不能是自己`);
       else if (!signs.has(c.signId)) errors.push(`詞 ${s.id} 的易混淆詞 ${c.signId} 不存在`);
     }
-    if (s.motion === null) missingMotion++;
+    if (s.motion === null) (isSourcePending(s.source) ? pendingNoMotion : sourcedNoMotion).push(s.id);
     else for (const m of checkMotionTiming(s.motion)) errors.push(`詞 ${s.id} 的姿勢：${m}`);
   }
-  if (missingMotion > 0) strictOrWarn(`${missingMotion} 個詞還沒有姿勢資料（motion: null）`);
+  if (pendingNoMotion.length > 0) {
+    warnings.push(`${pendingNoMotion.length} 個詞出處待查、沒有動作（motion: null，不算錯誤）：${groupByLesson(pendingNoMotion, signs)}`);
+  }
+  if (sourcedNoMotion.length > 0) {
+    strictOrWarn(`${sourcedNoMotion.length} 個詞有出處卻還沒有姿勢資料（motion: null）：${groupByLesson(sourcedNoMotion, signs)}`);
+  }
 
   // 句子：每個詞都要在本課或之前學過
   for (const s of b.sentences) {
@@ -187,4 +195,14 @@ export function checkContent(b: ContentBundle, opts: RuleOptions = {}): RuleResu
   }
 
   return { errors, warnings };
+}
+
+/** 把詞 id 依課分組，報告比較好讀：「50-1：a、b；51-2：c」 */
+function groupByLesson(ids: string[], signs: Map<string, { lesson: string }>): string {
+  const by = new Map<string, string[]>();
+  for (const id of ids) {
+    const l = signs.get(id)?.lesson ?? '?';
+    by.set(l, [...(by.get(l) ?? []), id]);
+  }
+  return [...by].map(([l, xs]) => `${l}：${xs.join('、')}`).join('；');
 }

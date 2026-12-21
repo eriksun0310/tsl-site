@@ -1,7 +1,7 @@
 /**
  * GOAL A14：姿勢編輯器 `tools/pose-editor`（S4）。S6 合併 S4 時補的 e2e。
  *
- * 開編輯器 → 下拉選單有全部 220 個詞 → 讀入單元 5 的「明天」→ 選停住的那一格
+ * 開編輯器 → 下拉選單有 src/content/signs 裡的全部詞（數量從內容算，不寫死） → 讀入單元 5 的「明天」→ 選停住的那一格
  * → 拉「左右」拉桿 → 兩個視角都重畫、顯示「驗證通過」→ 匯出的 motion JSON 用
  * `SignMotionSchema`＋`checkMotionTiming`（src/contracts）在 Node 這邊再驗一次，而且手的位置真的改了。
  * 只在 desktop 跑（編輯器是桌面工具）。
@@ -37,7 +37,8 @@ test('A14 姿勢編輯器：讀入單元 5 的詞 → 調拉桿 → 驗證通過
   // 下拉選單：第一個是提示，之後每個詞一個
   const options = page.getByTestId('pick-sign').locator('option');
   await expect(options).toHaveCount(ALL_SIGNS.length + 1);
-  expect(ALL_SIGNS).toHaveLength(220);
+  // 詞數從內容算：每個 id 只出現一次，下拉選單才對得上
+  expect(new Set(ALL_SIGNS.map((s) => s.id)).size).toBe(ALL_SIGNS.length);
 
   await page.getByTestId('pick-sign').selectOption(WORD);
   await expect(page.getByRole('heading', { level: 2 }).first()).toContainText(WORD);
