@@ -101,6 +101,8 @@ test('C4 第 2 段：1-1～1-4 小考 → 單元 1 考試', async ({ page }) => 
   expect(types).toHaveLength(20);
   test.info().annotations.push({ type: '單元 1 考試題型', description: [...new Set(types)].join('、') });
   await expect(page.getByText(/過關了/)).toBeVisible();
+  // 換頁前等單元考成績存進 IndexedDB（不然首頁可能讀到還沒存的進度）
+  await waitSaved(page, (s) => !!s.lessons['1-5']?.passedAt, '單元 1 考試過關');
   await open(page, '/');
   expect(await lessonStatus(page, '1-5')).toBe('completed');
   expect(errors).toEqual([]);
