@@ -204,3 +204,10 @@ Playwright 略過的 6 個都是只在 desktop 跑的測試在 mobile project �
 ## verify
 
 最後的程式 commit `93bb759`（之後只改 `sessions/*.md`、收研究資料）在 `main` 連跑兩次 `npm run verify`，結果見下表。
+
+| 次 | 結果 | 內容 |
+|---|---|---|
+| 1 | 綠（2.6 分） | typecheck、eslint 0 錯誤；Vitest 25 個檔案 456 過／43 略過；validate-content --strict 通過（41 個警告：句數不足的課、出處待查 75 個詞）；build；首頁 192.5 KB gzip；Playwright 26 過／8 略過（1.9 分） |
+| 2 | 綠（2.7 分） | 同上（Playwright 2.0 分） |
+
+Playwright 略過的 8 個：只在 desktop 跑的 6 個在 mobile 的那一份（C5 定格 3、C5 表情、降速回歸、A14），加上指拼 e2e 在兩個 project 各 1（等注音、字母有動作）。Vitest 略過的 43 個是 `real-content.test.ts` 依姿勢條件 `skipIf` 的分支。
