@@ -8,12 +8,20 @@
  * - expressions.ts：表情（A6）
  * - engine.ts／stage.ts／ik.ts／avatar.ts：three.js 的部分
  *
+ * 對外（其他 session 只准從 '@/player' import）：
+ * - playerModule／SignPlayerView／createSignPlayer／createErrorVariant／availableErrorVariants
+ * - MotionPreview：給姿勢編輯器（S4）直接播一個 SignMotion，見 MotionPreview.tsx 的用法
+ *
  * 這個檔不能直接 import three.js（GOAL C7）。
  */
 import type { PlayerModule } from '@/contracts/player';
 import { SignPlayerView } from './SignPlayer';
 import { availableErrorVariants, createErrorVariant } from './errors';
 import { createSignPlayer } from './player';
+
+export { SignPlayerView, createSignPlayer, createErrorVariant, availableErrorVariants };
+export { MotionPreview } from './MotionPreview';
+export type { MotionPreviewProps } from './MotionPreview';
 
 export const playerModule: PlayerModule = {
   createSignPlayer,
