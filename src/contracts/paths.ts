@@ -1,6 +1,6 @@
 /**
  * 網址。src/app/ 的路由和 S2 的頁面連結都用這裡，不要手寫字串。
- * 用 HashRouter 以外的 BrowserRouter，網址長這樣：/lesson/1-1
+ * 用 BrowserRouter，網址長這樣：/lesson/1-1
  *
  * 凍結介面：要改請寫在自己的 sessions/S*.status.md「需要別人改」。
  */
