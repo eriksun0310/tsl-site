@@ -45,7 +45,7 @@ export function HandshapeGrid({
             onClick={() => onSelect(s.id)}
           >
             <span aria-hidden="true">{text}</span>
-            {text !== s.gloss && (
+            {!s.gloss.startsWith(text) && (
               <span aria-hidden="true" style={{ fontSize: tokens.font.size.caption, color: tokens.color.muted, fontWeight: tokens.font.weight.regular }}>
                 {s.gloss}
               </span>

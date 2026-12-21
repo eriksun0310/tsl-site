@@ -132,7 +132,15 @@ function ChoiceList({
             disabled={!!answered}
             onClick={() => onAnswer({ kind: 'choice', index: i })}
           >
-            <span style={glyph ? { overflowWrap: 'anywhere' } : undefined}>{l}</span>
+            {glyph && typeof l === 'string' && /^.+（.+）$/.test(l) ? (
+              // 「ㄇㄠ（貓）」：拼的字放大，括號裡的意思縮小放下面
+              <>
+                <span style={{ overflowWrap: 'anywhere' }}>{l.slice(0, l.indexOf('（'))}</span>
+                <span style={{ fontSize: tokens.font.size.body, color: tokens.color.muted, fontWeight: tokens.font.weight.regular }}>{l.slice(l.indexOf('（'))}</span>
+              </>
+            ) : (
+              <span style={glyph ? { overflowWrap: 'anywhere' } : undefined}>{l}</span>
+            )}
             {st.note && (
               <span
                 style={{

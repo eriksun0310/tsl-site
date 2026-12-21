@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useProgress, useServices } from '@/app/services';
 import { tokens } from '@/design/tokens';
-import { ROUTE_LABELS, STAGE_LABELS, UNIT_TRACKS, UNIT_TRACK_LABELS } from '@/contracts/content';
+import { ROUTE_LABELS, STAGE_LABELS, UNIT_TRACK_LABELS } from '@/contracts/content';
 import type { ExamSet, Lesson, LessonId, Unit, UnitId, UnitTrack } from '@/contracts/content';
 import type { RoutePlan } from '@/contracts/routes';
 import { paths } from '@/contracts/paths';
@@ -272,6 +272,9 @@ function MapRow({ lesson, status, current }: { lesson: Lesson; status: LessonSta
 
 type MapUnit = { id: UnitId; lessons: Lesson[] };
 
+/** 地圖上的區段順序：主線、基礎手勢、知識、詞彙擴充 */
+const TRACK_ORDER: readonly UnitTrack[] = ['core', 'basics', 'knowledge', 'vocab'];
+
 /** 區段說明（一行，少字） */
 const TRACK_HINT: Record<UnitTrack, string> = {
   core: '照順序從頭學',
@@ -300,7 +303,7 @@ function UnitMap({
     const t = getUnit(u.id)?.track ?? 'core';
     byTrack.set(t, [...(byTrack.get(t) ?? []), u]);
   }
-  const tracks = UNIT_TRACKS.filter((t) => byTrack.has(t));
+  const tracks = TRACK_ORDER.filter((t) => byTrack.has(t));
   // 只有一個區（沒有其他軌道）時不畫區標題，畫面跟以前一樣
   const single = tracks.length === 1 && tracks[0] === 'core';
   return (
@@ -432,7 +435,7 @@ function UnitSection({
           alignItems: 'baseline',
           flexWrap: 'wrap',
           gap: tokens.space.sm,
-          paddingBottom: tokens.space.md,
+          paddingBottom: collapsible && !open ? 0 : tokens.space.md,
         }}
       >
         {collapsible ? (
