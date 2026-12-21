@@ -2,10 +2,9 @@
  * GOAL C4（desktop project）與 C6（mobile project 390×844 自動再跑一次）：
  * 選目標 → 上 0-1 → 上 1-1 → 小考過 → 解鎖 1-2 → 重新整理進度還在 → 每日複習 → 單元 1 考試。
  *
- * 合併 1 時只有我／你／他三個詞有姿勢資料，出題器會跳過沒有姿勢的詞（S6 合併 1 的規則），
- * 所以拆成兩段：
- *   第 1 段（現在能過）：選目標 → 0-1 → 1-1 → 小考過 → 解鎖 1-2 → 重新整理 → 每日複習
- *   第 2 段（test.fixme）：1-2～1-4 小考 → 單元 1 考試，等第 2 波 S5 補上單元 1 的姿勢資料
+ * 分成兩段（合併 1 時第 2 段因為缺姿勢資料先 fixme，合併 2 S5a 補上後打開）：
+ *   第 1 段：選目標 → 0-1 → 1-1 → 小考過 → 解鎖 1-2 → 重新整理 → 每日複習
+ *   第 2 段：1-1～1-4 小考 → 單元 1 考試（20 題）
  */
 import { expect, test } from '@playwright/test';
 import { DAY1, DAY_MS, lessonStatus, open, primary, savedSnapshot, studyLesson, takeQuiz, waitSaved } from './helpers';
@@ -84,10 +83,9 @@ test('C4 第 1 段：選目標 → 0-1 → 1-1 → 小考過 → 解鎖 1-2 → 
   expect(errors).toEqual([]);
 });
 
-test.fixme('C4 第 2 段：1-2～1-4 小考 → 單元 1 考試（等第 2 波 S5 補上單元 1 的姿勢資料）', async ({ page }) => {
-  // 原因：合併 1 只有 wo／ni／ta 有 motion。1-2 起的新詞都是 motion: null，
-  // 出題器不出沒有姿勢的詞，1-2 的小考出不了題、無法過關，單元 1 考試也就打不開。
-  // 第 2 波 S5 補完單元 1（1-2、1-3、1-4）所有詞的姿勢後，把 test.fixme 改成 test。
+test('C4 第 2 段：1-1～1-4 小考 → 單元 1 考試', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
   await open(page, '/');
   await page.getByRole('button', { name: '興趣入門' }).click();
   await waitSaved(page, (s) => s.goal === 'hobby', '目標');
@@ -101,7 +99,9 @@ test.fixme('C4 第 2 段：1-2～1-4 小考 → 單元 1 考試（等第 2 波 S
   await open(page, '/unit/1/exam');
   const types = await takeQuiz(page);
   expect(types).toHaveLength(20);
+  test.info().annotations.push({ type: '單元 1 考試題型', description: [...new Set(types)].join('、') });
   await expect(page.getByText(/過關了/)).toBeVisible();
   await open(page, '/');
   expect(await lessonStatus(page, '1-5')).toBe('completed');
+  expect(errors).toEqual([]);
 });
