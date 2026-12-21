@@ -14,24 +14,48 @@
 import type { Lesson, LessonId, QuestionType, SignId } from '@/contracts/content';
 import { QUESTION_TYPES, compareLessons } from '@/contracts/content';
 import type { ItemId, MistakeEntry } from '@/contracts/progress';
-import type { CoreQuestion, Question, Quiz, QuizContext, QuizRequest } from '@/contracts/quiz';
+import type { Question, Quiz, QuizContext, QuizRequest } from '@/contracts/quiz';
 import { QUIZ_RULES } from '@/contracts/quiz';
 import { shuffle } from '@/contracts/runtime';
 import { forgetScore, queries } from '@/store/queries';
-import type { BuildEnv, Draft } from './builders';
-import { SENTENCE_TYPES, SIGN_TYPES, buildQuestion } from './builders';
+import type { AssemblyType, BuildEnv, Draft } from './builders';
+import { buildQuestion, typesOfItem } from './builders';
 import type { Item } from './items';
-import { itemFromId, itemLesson, laterLesson, lessonAtOrAfter, sentenceToItem, signToItem, typeOpenAt, weightedPick } from './items';
+import {
+  itemFromId,
+  itemLesson,
+  knowledgeToItem,
+  laterLesson,
+  lessonAtOrAfter,
+  sentenceToItem,
+  signToItem,
+  spellToItem,
+  typeOpenAt,
+  weightedPick,
+} from './items';
+import { lessonsForGoal } from '@/store/queries';
 
-/** 題目排列順序（由易到難） */
-export const TYPE_ORDER: readonly QuestionType[] = ['recognize', 'pick-sign', 'direction', 'spot-error', 'sentence', 'order', 'produce'];
+/** 題目排列順序（由易到難；知識題的 written 放在自己比前面） */
+export const TYPE_ORDER: readonly AssemblyType[] = [
+  'recognize',
+  'handshape-name',
+  'name-handshape',
+  'pick-sign',
+  'direction',
+  'spot-error',
+  'fingerspell',
+  'sentence',
+  'order',
+  'written',
+  'produce',
+];
 
-type Origin = CoreQuestion['origin'];
+type Origin = Question['origin'];
 
 /** 一次組卷的狀態 */
 class Assembler {
   readonly used = new Set<string>();
-  readonly typeCount = Object.fromEntries(QUESTION_TYPES.map((t) => [t, 0])) as Record<QuestionType, number>;
+  readonly typeCount: Record<string, number> = Object.fromEntries(QUESTION_TYPES.map((t) => [t, 0]));
   readonly out: { draft: Draft; origin: Origin }[] = [];
 
   constructor(
@@ -41,9 +65,8 @@ class Assembler {
     readonly allowed: readonly QuestionType[] = QUESTION_TYPES,
   ) {}
 
-  private typesFor(item: Item): QuestionType[] {
-    const base = item.kind === 'sign' ? SIGN_TYPES : SENTENCE_TYPES;
-    return base.filter((t) => this.allowed.includes(t) && typeOpenAt(t, this.env.frontier));
+  private typesFor(item: Item): AssemblyType[] {
+    return typesOfItem(item).filter((t) => (t === 'written' ? this.allowed === QUESTION_TYPES : this.allowed.includes(t) && typeOpenAt(t, this.env.frontier)));
   }
 
   /** 幫一個項目出一題（不重複同一個項目＋題型，除非 allowRepeat）。出不了回傳 false */
@@ -57,13 +80,13 @@ class Assembler {
           ? 0
           : weightedPick(
               this.env.rng,
-              types.map((t) => (this.weights[t] ?? 1) / (1 + this.typeCount[t])),
+              types.map((t) => (t === 'written' ? 1 : (this.weights[t] ?? 1)) / (1 + (this.typeCount[t] ?? 0))),
             );
-      const t = types[i < 0 ? 0 : i] as QuestionType;
+      const t = types[i < 0 ? 0 : i] as AssemblyType;
       const d = buildQuestion(this.env, item, t);
       this.used.add(`${item.id}|${t}`);
       if (d) {
-        this.typeCount[t]++;
+        this.typeCount[t] = (this.typeCount[t] ?? 0) + 1;
         this.out.push({ draft: d, origin });
         return true;
       }
@@ -128,12 +151,15 @@ function lessonItems(ctx: QuizContext, lesson: Lesson, throughLesson: LessonId):
   const out: Item[] = [];
   for (const id of lesson.newSigns) {
     const s = ctx.content.getSign(id);
+    // 還沒載入的詞（getSign 回傳 undefined）略過
     if (s) out.push(signToItem(s));
   }
   for (const id of lesson.sentences) {
     const s = ctx.content.getSentence(id);
     if (s && ctx.content.isSentenceAvailable(id, throughLesson)) out.push(sentenceToItem(s));
   }
+  // 基礎手勢課的指拼練習詞（拼不出來、手勢沒載入的，出題時才略過）
+  for (const f of lesson.fingerspell ?? []) out.push(spellToItem(lesson.id, f.text, f.zh));
   return out;
 }
 
@@ -176,18 +202,54 @@ function shortfallText(got: number, want: number, why: string): string | undefin
   return got < want ? `只出得了 ${got} 題（要 ${want} 題）：${why}` : undefined;
 }
 
+/** 路線內的課 id；沒選路線（或路線不存在）回傳 null = 不限 */
+function routeLessonSet(ctx: QuizContext): Set<LessonId> | null {
+  const id = ctx.routeId ?? ctx.progress.goal;
+  if (!id || !ctx.content.getRoute(id)) return null;
+  return new Set(lessonsForGoal({ ...ctx.progress, goal: id }, ctx.content).map((l) => l.id));
+}
+
 /* ---------- 課後小考 ---------- */
+
+/**
+ * 知識課小考：從文章的 questions 出 written 題。
+ * 題數照 lessonTotal；文章題目不夠就全出並寫 shortfall。文章沒載入時出空卷並說明。
+ * 答錯的題會進錯題本（itemId = knowledge:<文章>/<題>），每日複習、錯題本能再出。
+ */
+function knowledgeQuiz(req: QuizRequest & { kind: 'lesson' }, ctx: QuizContext, lesson: Lesson): Quiz {
+  const article = lesson.knowledgeId ? ctx.content.getKnowledge(lesson.knowledgeId) : undefined;
+  if (!article) return emptyQuiz(ctx, req, lesson.id, lesson.knowledgeId ? `知識文章「${lesson.knowledgeId}」還沒載入` : '這課沒有指定知識文章');
+  const env = makeEnv(ctx, lesson.id);
+  const asm = new Assembler(env, routeWeights(ctx));
+  const items = article.questions.map((q) => knowledgeToItem(article, q, lesson.id));
+  // 錯題本的題排前面（題目超過 10 題時優先練答錯的），其他隨機；每題只出一次
+  asm.fill(reviewPriority(ctx, items), QUIZ_RULES.lessonTotal, originFor(ctx, 'current'), { maxRounds: 1 });
+  // 文章題目依原本順序不重要；questions() 會照題型排，written 同型保持抽出順序
+  const questions = asm.questions();
+  return {
+    id: quizId(ctx, req, lesson.id),
+    request: req,
+    questions,
+    passRatio: QUIZ_RULES.passRatio,
+    shortfall: shortfallText(questions.length, QUIZ_RULES.lessonTotal, `本課文章只有 ${article.questions.length} 題`),
+  };
+}
 
 function lessonQuiz(req: QuizRequest & { kind: 'lesson' }, ctx: QuizContext): Quiz {
   const lesson = ctx.content.getLesson(req.lessonId);
   if (!lesson) return emptyQuiz(ctx, req, req.lessonId, `找不到課 ${req.lessonId}`);
   if (lesson.kind === 'unit-exam') return unitExam({ kind: 'unit-exam', unit: lesson.unit, lessonId: lesson.id }, ctx, req);
   if (lesson.kind === 'intro') return emptyQuiz(ctx, req, req.lessonId, '入門課沒有小考');
+  if (lesson.kind === 'knowledge') return knowledgeQuiz(req, ctx, lesson);
 
   const env = makeEnv(ctx, lesson.id);
   const asm = new Assembler(env, routeWeights(ctx));
   const current = shuffle(ctx.rng, lessonItems(ctx, lesson, lesson.id));
-  const earlier = ctx.content.lessonsInOrder().filter((l) => compareLessons(l, lesson) < 0 && l.kind === 'lesson');
+  // 舊課：排在本課前面的一般課；選了路線時只取路線內的（路線沒選的單元沒學過，不能出舊課題）
+  const routeLessons = routeLessonSet(ctx);
+  const earlier = ctx.content
+    .lessonsInOrder()
+    .filter((l) => compareLessons(l, lesson) < 0 && l.kind === 'lesson' && (!routeLessons || routeLessons.has(l.id)));
   const reviewItems = reviewPriority(
     ctx,
     earlier.flatMap((l) => lessonItems(ctx, l, lesson.id)),
@@ -251,7 +313,10 @@ export function progressFrontier(ctx: QuizContext, items: Item[] = []): LessonId
     const r = ctx.progress.lessons[l.id];
     if (r && (r.viewedAt != null || r.attempts > 0)) f = laterLesson(f, l.id);
   }
-  for (const it of items) f = laterLesson(f, itemLesson(it));
+  for (const it of items) {
+    const l = itemLesson(it);
+    if (l) f = laterLesson(f, l);
+  }
   return f;
 }
 

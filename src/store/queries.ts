@@ -14,12 +14,43 @@ import { sentenceItem, signItem } from '@/contracts/progress';
 import { DAY_MS, dateKey } from '@/contracts/runtime';
 import type { EpochMs } from '@/contracts/runtime';
 
-/** 路線內的課（照順序）；沒選路線或找不到路線 = 全部的課 */
-export function lessonsForGoal(s: ProgressSnapshot, content: ContentRepository): Lesson[] {
+/**
+ * 路線內的課，照路線 units 的順序排（單元地圖的順序），單元內照課序。
+ * 沒選路線或找不到路線 = 全部的課（單元編號、課序）。
+ * 路線的 units 可以很多（詞彙單元上百個）：結果依（內容、路線）快取，不用每次重排。
+ */
+interface GoalOrder {
+  lessons: Lesson[];
+  index: Map<LessonId, number>;
+}
+const goalOrderCache = new WeakMap<ContentRepository, Map<string, GoalOrder & { size: number }>>();
+
+function goalOrder(goal: string | null, content: ContentRepository): GoalOrder {
+  const size = content.bundle.lessons.length;
+  let perRepo = goalOrderCache.get(content);
+  if (!perRepo) goalOrderCache.set(content, (perRepo = new Map()));
+  const key = goal ?? '';
+  const hit = perRepo.get(key);
+  if (hit && hit.size === size) return hit;
   const all = content.lessonsInOrder();
-  const route = s.goal ? content.getRoute(s.goal) : undefined;
-  if (!route) return all;
-  return all.filter((l) => route.units.includes(l.unit));
+  const route = goal ? content.getRoute(goal) : undefined;
+  let lessons = all;
+  if (route) {
+    const byUnit = new Map<number, Lesson[]>();
+    for (const l of all) {
+      const list = byUnit.get(l.unit);
+      if (list) list.push(l);
+      else byUnit.set(l.unit, [l]);
+    }
+    lessons = [...new Set(route.units)].flatMap((u) => byUnit.get(u) ?? []);
+  }
+  const entry = { lessons, index: new Map(lessons.map((l, i) => [l.id, i] as const)), size };
+  perRepo.set(key, entry);
+  return entry;
+}
+
+export function lessonsForGoal(s: ProgressSnapshot, content: ContentRepository): Lesson[] {
+  return goalOrder(s.goal, content).lessons;
 }
 
 /** 這課算不算完成 */
@@ -34,9 +65,11 @@ function lessonAccess(s: ProgressSnapshot, content: ContentRepository, lessonId:
   if (!lesson) return { status: 'locked', canView: false, canTakeQuiz: false };
 
   // 在哪個順序裡排先後：課在路線裡就用路線的課，不然用全部的課
-  const inRoute = lessonsForGoal(s, content);
-  const order = inRoute.some((l) => l.id === lessonId) ? inRoute : content.lessonsInOrder();
-  const idx = order.findIndex((l) => l.id === lessonId);
+  const route = goalOrder(s.goal, content);
+  const inRoute = route.index.has(lessonId);
+  const global = inRoute ? route : goalOrder(null, content);
+  const order = global.lessons;
+  const idx = global.index.get(lessonId) ?? -1;
 
   /** 往前找最近一個「會擋人」的課（入門課不擋） */
   const gateBefore = (i: number): number => {

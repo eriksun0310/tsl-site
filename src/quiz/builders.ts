@@ -8,8 +8,9 @@
  * - 句子題只用已學過的句子；選項優先用跟正確答案共用詞的句子
  */
 import type { ErrorVariantKind, LessonId, QuestionType, Sentence, Sign, SignId } from '@/contracts/content';
-import { REFERENTS, REFERENT_LABELS } from '@/contracts/content';
-import type { AnimationRef, CoreQuestion, TextChoice } from '@/contracts/quiz';
+import { REFERENTS, REFERENT_LABELS, spellText } from '@/contracts/content';
+import { normalizeSpellingChar } from '@/contracts/curriculum';
+import type { AnimationRef, BasicsQuestion, CoreQuestion, TextChoice, WrittenQuestion } from '@/contracts/quiz';
 import { QUIZ_RULES } from '@/contracts/quiz';
 import type { Rng } from '@/contracts/runtime';
 import { rngInt, shuffle } from '@/contracts/runtime';
@@ -30,12 +31,31 @@ export interface BuildEnv {
 }
 
 /** 題目還沒有 id、origin（由組卷的人填） */
-export type Draft = DistributiveOmit<CoreQuestion, 'id' | 'origin'>;
+export type Draft = DistributiveOmit<CoreQuestion | BasicsQuestion | WrittenQuestion, 'id' | 'origin'>;
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
 /** 每種項目可以出的題型 */
 export const SIGN_TYPES: readonly QuestionType[] = ['recognize', 'pick-sign', 'direction', 'spot-error', 'produce'];
 export const SENTENCE_TYPES: readonly QuestionType[] = ['sentence', 'order', 'produce'];
+/** 基礎手勢（kind ≠ word）可以出的題型：基礎手勢題＋看手語選意思、自己比（方向、找錯、看中文選手語不適用） */
+export const BASICS_SIGN_TYPES: readonly QuestionType[] = ['handshape-name', 'name-handshape', 'recognize', 'produce'];
+
+/** 組卷用的題型（QuestionType ＋ 知識題的 written） */
+export type AssemblyType = QuestionType | 'written';
+
+/** 這個項目可以出哪些題型（還沒依課序過濾） */
+export function typesOfItem(item: Item): readonly AssemblyType[] {
+  switch (item.kind) {
+    case 'sign':
+      return item.sign.kind === 'word' ? SIGN_TYPES : BASICS_SIGN_TYPES;
+    case 'sentence':
+      return SENTENCE_TYPES;
+    case 'knowledge':
+      return ['written'];
+    case 'spell':
+      return ['fingerspell'];
+  }
+}
 
 const seed = (rng: Rng) => rngInt(rng, 2 ** 31);
 
@@ -199,7 +219,7 @@ function order(env: BuildEnv, s: Sentence): Draft | null {
   };
 }
 
-function produce(_env: BuildEnv, item: Item): Draft {
+function produce(_env: BuildEnv, item: Extract<Item, { kind: 'sign' | 'sentence' }>): Draft {
   if (item.kind === 'sign') {
     return {
       type: 'produce',
@@ -220,18 +240,182 @@ function produce(_env: BuildEnv, item: Item): Draft {
   };
 }
 
+/* ---------- 基礎手勢題（第 3 波） ---------- */
+
+/**
+ * 基礎手勢的錯誤選項候選（不含自己、不含同名稱）：
+ * 易混淆（已學過、已載入）→ 反向易混淆 → 同 kind 的已學過詞。只用同 kind 的詞，手形才有得比。
+ */
+export function basicsDistractors(env: BuildEnv, target: Sign): Sign[] {
+  const { content } = env.ctx;
+  const learned = env.learnedSigns;
+  const reverse = content.bundle.signs.filter((s) => s.confusables.some((c) => c.signId === target.id)).map((s) => s.id);
+  const sameKind = shuffle(
+    env.rng,
+    content.bundle.signs.filter((s) => s.kind === target.kind && learned.has(s.id)).map((s) => s.id),
+  );
+  const ordered = uniq([...target.confusables.map((c) => c.signId), ...reverse, ...sameKind]);
+  const out: Sign[] = [];
+  const glosses = new Set([target.gloss]);
+  for (const id of ordered) {
+    if (id === target.id || !learned.has(id)) continue;
+    const s = content.getSign(id);
+    if (!s || s.kind !== target.kind || glosses.has(s.gloss)) continue;
+    glosses.add(s.gloss);
+    out.push(s);
+  }
+  return out;
+}
+
+function handshapeName(env: BuildEnv, sign: Sign): Draft | null {
+  if (sign.kind === 'word') return null;
+  const ds = basicsDistractors(env, sign).slice(0, QUIZ_RULES.textChoices - 1);
+  if (ds.length < 1) return null;
+  const opts = shuffle(env.rng, [sign, ...ds]);
+  return {
+    type: 'handshape-name',
+    itemId: `sign:${sign.id}`,
+    lessonId: sign.lesson,
+    prompt: '這個手勢叫什麼？',
+    stimulus: { kind: 'sign', signId: sign.id },
+    choices: opts.map((s) => ({ label: s.gloss, signId: s.id })),
+    answerIndex: opts.indexOf(sign),
+  };
+}
+
+function nameHandshape(env: BuildEnv, sign: Sign): Draft | null {
+  if (sign.kind === 'word') return null;
+  // 選項是動畫：還沒有姿勢資料的詞不能當選項
+  const wrong = basicsDistractors(env, sign)
+    .filter((d) => d.motion)
+    .slice(0, QUIZ_RULES.animationChoices - 1)
+    .map((d): AnimationRef & { kind: 'sign' } => ({ kind: 'sign', signId: d.id }));
+  if (wrong.length < 1) return null;
+  const right: AnimationRef & { kind: 'sign' } = { kind: 'sign', signId: sign.id };
+  const choices = shuffle(env.rng, [right, ...wrong]);
+  return {
+    type: 'name-handshape',
+    itemId: `sign:${sign.id}`,
+    lessonId: sign.lesson,
+    prompt: `哪一段是「${sign.gloss}」？`,
+    target: sign.gloss,
+    choices,
+    answerIndex: choices.indexOf(right),
+  };
+}
+
+/** 已學過、已載入的注音／字母手勢 */
+function learnedSpellingSigns(env: BuildEnv): Sign[] {
+  return env.ctx.content.bundle.signs.filter((s) => (s.kind === 'zhuyin' || s.kind === 'letter') && env.learnedSigns.has(s.id));
+}
+
+/** 把 text 裡第 n 個「會被拼的字元」換成 symbol（聲調、空白原樣保留） */
+function replaceSpellChar(text: string, n: number, symbol: string): string {
+  let k = 0;
+  return [...text]
+    .map((ch) => (normalizeSpellingChar(ch) !== '' && k++ === n ? symbol : ch))
+    .join('');
+}
+
+/**
+ * 指拼：從課的 fingerspell 練習詞出。換成手勢串（只用已學過的注音／字母），串裡每個手勢都要有動作。
+ * 錯誤選項：同一課其他練習詞 → 把其中一個字母換成同種類的另一個。
+ * 選項標「拼的文字」；每個選項都有中文意思時才附（只有部分有的話會洩漏答案，一律不附）。
+ */
+function fingerspellQ(env: BuildEnv, item: Extract<Item, { kind: 'spell' }>): Draft | null {
+  const { content } = env.ctx;
+  const spellers = learnedSpellingSigns(env);
+  const signIds = spellText(item.text, spellers);
+  if (!signIds) return null;
+  const signs = signIds.map((id) => content.getSign(id));
+  if (signs.some((s) => !s?.motion)) return null;
+
+  const lesson = content.getLesson(item.lessonId);
+  const seenTexts = new Set([item.text]);
+  const wrong: { text: string; zh?: string }[] = [];
+  for (const o of shuffle(env.rng, lesson?.fingerspell ?? [])) {
+    if (seenTexts.has(o.text)) continue;
+    seenTexts.add(o.text);
+    wrong.push(o);
+  }
+  // 換一個字母：換成同種類、symbol 只有一個字元的另一個手勢
+  const total = signIds.length;
+  const positions = shuffle(env.rng, [...Array(total).keys()]);
+  for (const pos of positions) {
+    if (wrong.length >= QUIZ_RULES.textChoices - 1) break;
+    const orig = signs[pos];
+    if (!orig) continue;
+    const alts = shuffle(
+      env.rng,
+      spellers.filter((s) => s.kind === orig.kind && s.id !== orig.id && s.motion && s.symbol && [...s.symbol].length === 1),
+    );
+    for (const alt of alts) {
+      const text = replaceSpellChar(item.text, pos, alt.symbol as string);
+      if (seenTexts.has(text)) continue;
+      seenTexts.add(text);
+      wrong.push({ text });
+      break;
+    }
+  }
+  const picked = wrong.slice(0, QUIZ_RULES.textChoices - 1);
+  if (picked.length < 1) return null;
+  const all = shuffle(env.rng, [{ text: item.text, zh: item.zh }, ...picked]);
+  const withZh = all.every((o) => !!o.zh);
+  const label = (o: { text: string; zh?: string }) => (withZh ? `${o.text}（${o.zh}）` : o.text);
+  return {
+    type: 'fingerspell',
+    itemId: null,
+    lessonId: item.lessonId,
+    prompt: '這串指拼拼的是什麼？',
+    stimulus: { kind: 'spelling', signIds, text: item.text },
+    choices: all.map((o) => ({ label: label(o) })),
+    answerIndex: all.findIndex((o) => o.text === item.text),
+  };
+}
+
+/** 知識題：文章的選擇題，選項洗牌；答案索引跟著換 */
+function written(env: BuildEnv, item: Extract<Item, { kind: 'knowledge' }>): Draft | null {
+  const q = item.question;
+  if (q.choices.length < 2 || q.answer < 0 || q.answer >= q.choices.length) return null;
+  const order = shuffle(
+    env.rng,
+    q.choices.map((_, i) => i),
+  );
+  return {
+    type: 'written',
+    itemId: item.id,
+    lessonId: item.lessonId,
+    prompt: q.prompt,
+    choices: order.map((i) => ({ label: q.choices[i] as string })),
+    answerIndex: order.indexOf(q.answer),
+    explanation: q.explanation,
+  };
+}
+
 /**
  * 這個項目能不能播動畫：7 種題型都要播動畫（題目、選項或對照答案），
  * 還沒有姿勢資料（motion: null）的詞、含這種詞的句子都不出題（S6 合併 1）。
  */
 export function isAnimatable(env: BuildEnv, item: Item): boolean {
-  if (item.kind === 'sign') return !!item.sign.motion;
-  return item.sentence.gloss.every((id) => !!env.ctx.content.getSign(id)?.motion);
+  switch (item.kind) {
+    case 'sign':
+      return !!item.sign.motion;
+    case 'sentence':
+      return item.sentence.gloss.every((id) => !!env.ctx.content.getSign(id)?.motion);
+    case 'knowledge':
+      // 知識題是文字題，不播動畫
+      return true;
+    case 'spell':
+      // 手勢串在 fingerspellQ 裡檢查（要先換成手勢才知道是哪幾個）
+      return true;
+  }
 }
 
 /** 依題型出一題 */
-export function buildQuestion(env: BuildEnv, item: Item, type: QuestionType): Draft | null {
+export function buildQuestion(env: BuildEnv, item: Item, type: AssemblyType): Draft | null {
   if (!isAnimatable(env, item)) return null;
+  if (item.kind === 'knowledge') return type === 'written' ? written(env, item) : null;
+  if (item.kind === 'spell') return type === 'fingerspell' ? fingerspellQ(env, item) : null;
   if (item.kind === 'sign') {
     const s = item.sign;
     switch (type) {
@@ -245,6 +429,10 @@ export function buildQuestion(env: BuildEnv, item: Item, type: QuestionType): Dr
         return spotError(env, s);
       case 'produce':
         return produce(env, item);
+      case 'handshape-name':
+        return handshapeName(env, s);
+      case 'name-handshape':
+        return nameHandshape(env, s);
       default:
         return null;
     }

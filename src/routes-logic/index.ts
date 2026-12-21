@@ -13,7 +13,7 @@ import type { DialogueMachine, DialogueState, RouteLogicModule } from '@/contrac
 import { SPEED_LADDER } from '@/contracts/routes';
 import { QUIZ_RULES } from '@/contracts/quiz';
 import type { SelfRating } from '@/contracts/quiz';
-import { isLessonCompleted } from '@/store/queries';
+import { isLessonCompleted, lessonsForGoal } from '@/store/queries';
 
 /** 每日複習最多幾題 */
 export const DAILY_REVIEW_MAX = 20;
@@ -50,7 +50,8 @@ export const routeLogic: RouteLogicModule = {
   routePlan(routeId, s, content) {
     const route = content.getRoute(routeId);
     if (!route) return null;
-    const lessonObjs = content.lessonsInOrder().filter((l) => route.units.includes(l.unit));
+    // 課表照路線 units 的順序（單元地圖的順序），不是單元編號順序
+    const lessonObjs = lessonsForGoal({ ...s, goal: routeId }, content);
     const questionWeights = Object.fromEntries(QUESTION_TYPES.map((t) => [t, route.emphasis[t] ?? 1])) as Record<QuestionType, number>;
     const dailyMinutes = s.settings.dailyMinutes ?? route.dailyMinutes;
     return {
