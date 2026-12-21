@@ -3509,8 +3509,8 @@
         "diff": "手形「錢」、位置（胸前）都一樣，差在動作：「會員」一手拇指和食指相觸成一圓圈，將圓圈平貼於胸前；「賠本」雙手拇指、食指捏起在胸前同時向外打開。"
       },
       {
-        "signId": "touzi",
-        "diff": "手形「錢」都一樣，差在動作：「會員」一手拇指和食指相觸成一圓圈，將圓圈平貼於胸前；「投資」一手掌心朝上，拇指張開其餘四指併攏。另一手拇指與食指相觸成圈，其餘三指伸直，並且從腰往另一手虎口處移動同時五指張開。"
+        "signId": "julebu",
+        "diff": "位置（胸前）都一樣，差在動作：「會員」一手拇指和食指相觸成一圓圈，將圓圈平貼於胸前；「俱樂部」快樂+團體。"
       }
     ],
     "motion": {
@@ -4990,6 +4990,827 @@
     "moeLevel": "common",
     "reviewed": false,
     "notes": "辭典說明：「一手拇指食指伸直在另一手手心上重複往內拉。」五要素由辭典文字說明和手形、位置代碼整理，動作是 AI 照文字說明做的，請對照辭典影片審稿。"
+  },
+  {
+    "id": "julebu",
+    "gloss": "俱樂部",
+    "lesson": "750-2",
+    "elements": {
+      "handshape": "辭典手形「五」、「同a」",
+      "location": "胸前→身體前方",
+      "movement": "快樂+團體",
+      "orientation": "辭典未註明（依動作推定）",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "五",
+    "hands": "one",
+    "confusables": [
+      {
+        "signId": "huiyuan",
+        "diff": "位置（胸前）都一樣，差在動作：「俱樂部」快樂+團體；「會員」一手拇指和食指相觸成一圓圈，將圓圈平貼於胸前。"
+      },
+      {
+        "signId": "peiben",
+        "diff": "位置（胸前）都一樣，差在動作：「俱樂部」快樂+團體；「賠本」雙手拇指、食指捏起在胸前同時向外打開。"
+      }
+    ],
+    "motion": {
+      "timing": {
+        "duration": 4.3,
+        "coreStart": 0.65,
+        "coreEnd": 3.45
+      },
+      "dominant": {
+        "keys": [
+          {
+            "t": 0,
+            "pose": "rest"
+          },
+          {
+            "t": 0.25,
+            "pose": "rest"
+          },
+          {
+            "t": 0.45,
+            "pose": {
+              "position": [
+                -0.17,
+                -0.3375,
+                0.1975
+              ],
+              "fingerDir": [
+                0.9656,
+                -0.1575,
+                0.2068
+              ],
+              "palmNormal": [
+                0.7071,
+                0,
+                -0.7071
+              ],
+              "shape": {
+                "thumb": 0,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 0
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 0.65,
+            "pose": {
+              "position": [
+                -0.14,
+                -0.23,
+                0.2
+              ],
+              "fingerDir": [
+                0.3522,
+                0.9359,
+                0
+              ],
+              "palmNormal": [
+                0,
+                0,
+                -1
+              ],
+              "shape": {
+                "thumb": 0,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 0
+              }
+            }
+          },
+          {
+            "t": 0.85,
+            "pose": {
+              "position": [
+                -0.14,
+                -0.16,
+                0.2
+              ],
+              "fingerDir": [
+                0.3522,
+                0.9359,
+                0
+              ],
+              "palmNormal": [
+                0,
+                0,
+                -1
+              ],
+              "shape": {
+                "thumb": 0,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 0
+              }
+            }
+          },
+          {
+            "t": 1.05,
+            "pose": {
+              "position": [
+                -0.14,
+                -0.23,
+                0.2
+              ],
+              "fingerDir": [
+                0.3522,
+                0.9359,
+                0
+              ],
+              "palmNormal": [
+                0,
+                0,
+                -1
+              ],
+              "shape": {
+                "thumb": 0,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 0
+              }
+            }
+          },
+          {
+            "t": 1.25,
+            "pose": {
+              "position": [
+                -0.14,
+                -0.16,
+                0.2
+              ],
+              "fingerDir": [
+                0.3522,
+                0.9359,
+                0
+              ],
+              "palmNormal": [
+                0,
+                0,
+                -1
+              ],
+              "shape": {
+                "thumb": 0,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 0
+              }
+            }
+          },
+          {
+            "t": 1.45,
+            "pose": {
+              "position": [
+                -0.14,
+                -0.23,
+                0.2
+              ],
+              "fingerDir": [
+                0.3522,
+                0.9359,
+                0
+              ],
+              "palmNormal": [
+                0,
+                0,
+                -1
+              ],
+              "shape": {
+                "thumb": 0,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 0
+              }
+            }
+          },
+          {
+            "t": 1.75,
+            "pose": {
+              "position": [
+                -0.14,
+                -0.23,
+                0.2
+              ],
+              "fingerDir": [
+                0.3522,
+                0.9359,
+                0
+              ],
+              "palmNormal": [
+                0,
+                0,
+                -1
+              ],
+              "shape": {
+                "thumb": 0,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 0
+              }
+            }
+          },
+          {
+            "t": 2.05,
+            "pose": {
+              "position": [
+                -0.1,
+                -0.05,
+                0.36
+              ],
+              "fingerDir": [
+                1,
+                0,
+                0
+              ],
+              "palmNormal": [
+                0,
+                0,
+                -1
+              ],
+              "shape": {
+                "thumb": 0.3,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 0,
+                "spread": 0
+              }
+            }
+          },
+          {
+            "t": 2.35,
+            "pose": {
+              "position": [
+                -0.2,
+                -0.05,
+                0.3
+              ],
+              "fingerDir": [
+                0.6247,
+                0,
+                0.7809
+              ],
+              "palmNormal": [
+                0.4472,
+                0,
+                -0.8944
+              ],
+              "shape": {
+                "thumb": 0.3,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 0,
+                "spread": 0
+              }
+            }
+          },
+          {
+            "t": 2.65,
+            "pose": {
+              "position": [
+                -0.17,
+                -0.05,
+                0.22
+              ],
+              "fingerDir": [
+                -0.9701,
+                0,
+                -0.2425
+              ],
+              "palmNormal": [
+                0,
+                0,
+                -1
+              ],
+              "shape": {
+                "thumb": 0.3,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 0,
+                "spread": 0
+              }
+            }
+          },
+          {
+            "t": 2.95,
+            "pose": {
+              "position": [
+                -0.05,
+                -0.05,
+                0.2
+              ],
+              "fingerDir": [
+                -1,
+                0,
+                0
+              ],
+              "palmNormal": [
+                0,
+                0,
+                -1
+              ],
+              "shape": {
+                "thumb": 0.3,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 0,
+                "spread": 0
+              }
+            }
+          },
+          {
+            "t": 3.45,
+            "pose": {
+              "position": [
+                -0.05,
+                -0.05,
+                0.2
+              ],
+              "fingerDir": [
+                -1,
+                0,
+                0
+              ],
+              "palmNormal": [
+                0,
+                0,
+                -1
+              ],
+              "shape": {
+                "thumb": 0.3,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 0,
+                "spread": 0
+              }
+            }
+          },
+          {
+            "t": 3.7,
+            "pose": {
+              "position": [
+                -0.125,
+                -0.2475,
+                0.1975
+              ],
+              "fingerDir": [
+                -0.7,
+                -0.7118,
+                0.0569
+              ],
+              "palmNormal": [
+                0.7071,
+                0,
+                -0.7071
+              ],
+              "shape": {
+                "thumb": 0.25,
+                "index": 0.35,
+                "middle": 0.38,
+                "ring": 0.42,
+                "pinky": 0.46
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 3.95,
+            "pose": "rest"
+          },
+          {
+            "t": 4.3,
+            "pose": "rest"
+          }
+        ]
+      },
+      "nonDominant": {
+        "mode": "track",
+        "track": {
+          "keys": [
+            {
+              "t": 0,
+              "pose": "rest"
+            },
+            {
+              "t": 0.25,
+              "pose": "rest"
+            },
+            {
+              "t": 0.45,
+              "pose": {
+                "position": [
+                  0.17,
+                  -0.3075,
+                  0.1975
+                ],
+                "fingerDir": [
+                  -0.9656,
+                  -0.1575,
+                  0.2068
+                ],
+                "palmNormal": [
+                  -0.7071,
+                  0,
+                  -0.7071
+                ],
+                "shape": {
+                  "thumb": 0,
+                  "index": 0,
+                  "middle": 0,
+                  "ring": 0,
+                  "pinky": 0
+                }
+              },
+              "via": true
+            },
+            {
+              "t": 0.65,
+              "pose": {
+                "position": [
+                  0.14,
+                  -0.17,
+                  0.2
+                ],
+                "fingerDir": [
+                  -0.3522,
+                  0.9359,
+                  0
+                ],
+                "palmNormal": [
+                  0,
+                  0,
+                  -1
+                ],
+                "shape": {
+                  "thumb": 0,
+                  "index": 0,
+                  "middle": 0,
+                  "ring": 0,
+                  "pinky": 0
+                }
+              }
+            },
+            {
+              "t": 0.85,
+              "pose": {
+                "position": [
+                  0.14,
+                  -0.24,
+                  0.2
+                ],
+                "fingerDir": [
+                  -0.3522,
+                  0.9359,
+                  0
+                ],
+                "palmNormal": [
+                  0,
+                  0,
+                  -1
+                ],
+                "shape": {
+                  "thumb": 0,
+                  "index": 0,
+                  "middle": 0,
+                  "ring": 0,
+                  "pinky": 0
+                }
+              }
+            },
+            {
+              "t": 1.05,
+              "pose": {
+                "position": [
+                  0.14,
+                  -0.17,
+                  0.2
+                ],
+                "fingerDir": [
+                  -0.3522,
+                  0.9359,
+                  0
+                ],
+                "palmNormal": [
+                  0,
+                  0,
+                  -1
+                ],
+                "shape": {
+                  "thumb": 0,
+                  "index": 0,
+                  "middle": 0,
+                  "ring": 0,
+                  "pinky": 0
+                }
+              }
+            },
+            {
+              "t": 1.25,
+              "pose": {
+                "position": [
+                  0.14,
+                  -0.24,
+                  0.2
+                ],
+                "fingerDir": [
+                  -0.3522,
+                  0.9359,
+                  0
+                ],
+                "palmNormal": [
+                  0,
+                  0,
+                  -1
+                ],
+                "shape": {
+                  "thumb": 0,
+                  "index": 0,
+                  "middle": 0,
+                  "ring": 0,
+                  "pinky": 0
+                }
+              }
+            },
+            {
+              "t": 1.45,
+              "pose": {
+                "position": [
+                  0.14,
+                  -0.17,
+                  0.2
+                ],
+                "fingerDir": [
+                  -0.3522,
+                  0.9359,
+                  0
+                ],
+                "palmNormal": [
+                  0,
+                  0,
+                  -1
+                ],
+                "shape": {
+                  "thumb": 0,
+                  "index": 0,
+                  "middle": 0,
+                  "ring": 0,
+                  "pinky": 0
+                }
+              }
+            },
+            {
+              "t": 1.75,
+              "pose": {
+                "position": [
+                  0.14,
+                  -0.17,
+                  0.2
+                ],
+                "fingerDir": [
+                  -0.3522,
+                  0.9359,
+                  0
+                ],
+                "palmNormal": [
+                  0,
+                  0,
+                  -1
+                ],
+                "shape": {
+                  "thumb": 0,
+                  "index": 0,
+                  "middle": 0,
+                  "ring": 0,
+                  "pinky": 0
+                }
+              }
+            },
+            {
+              "t": 2.05,
+              "pose": {
+                "position": [
+                  0.1,
+                  -0.05,
+                  0.36
+                ],
+                "fingerDir": [
+                  -1,
+                  0,
+                  0
+                ],
+                "palmNormal": [
+                  0,
+                  0,
+                  -1
+                ],
+                "shape": {
+                  "thumb": 0.3,
+                  "index": 0,
+                  "middle": 0,
+                  "ring": 0,
+                  "pinky": 0,
+                  "spread": 0
+                }
+              }
+            },
+            {
+              "t": 2.35,
+              "pose": {
+                "position": [
+                  0.2,
+                  -0.05,
+                  0.3
+                ],
+                "fingerDir": [
+                  -0.6247,
+                  0,
+                  0.7809
+                ],
+                "palmNormal": [
+                  -0.4472,
+                  0,
+                  -0.8944
+                ],
+                "shape": {
+                  "thumb": 0.3,
+                  "index": 0,
+                  "middle": 0,
+                  "ring": 0,
+                  "pinky": 0,
+                  "spread": 0
+                }
+              }
+            },
+            {
+              "t": 2.65,
+              "pose": {
+                "position": [
+                  0.17,
+                  -0.05,
+                  0.22
+                ],
+                "fingerDir": [
+                  0.9701,
+                  0,
+                  -0.2425
+                ],
+                "palmNormal": [
+                  0,
+                  0,
+                  -1
+                ],
+                "shape": {
+                  "thumb": 0.3,
+                  "index": 0,
+                  "middle": 0,
+                  "ring": 0,
+                  "pinky": 0,
+                  "spread": 0
+                }
+              }
+            },
+            {
+              "t": 2.95,
+              "pose": {
+                "position": [
+                  0.05,
+                  -0.05,
+                  0.2
+                ],
+                "fingerDir": [
+                  1,
+                  0,
+                  0
+                ],
+                "palmNormal": [
+                  0,
+                  0,
+                  -1
+                ],
+                "shape": {
+                  "thumb": 0.3,
+                  "index": 0,
+                  "middle": 0,
+                  "ring": 0,
+                  "pinky": 0,
+                  "spread": 0
+                }
+              }
+            },
+            {
+              "t": 3.45,
+              "pose": {
+                "position": [
+                  0.05,
+                  -0.05,
+                  0.2
+                ],
+                "fingerDir": [
+                  1,
+                  0,
+                  0
+                ],
+                "palmNormal": [
+                  0,
+                  0,
+                  -1
+                ],
+                "shape": {
+                  "thumb": 0.3,
+                  "index": 0,
+                  "middle": 0,
+                  "ring": 0,
+                  "pinky": 0,
+                  "spread": 0
+                }
+              }
+            },
+            {
+              "t": 3.7,
+              "pose": {
+                "position": [
+                  0.125,
+                  -0.2475,
+                  0.1975
+                ],
+                "fingerDir": [
+                  0.7,
+                  -0.7118,
+                  0.0569
+                ],
+                "palmNormal": [
+                  -0.7071,
+                  0,
+                  -0.7071
+                ],
+                "shape": {
+                  "thumb": 0.25,
+                  "index": 0.35,
+                  "middle": 0.38,
+                  "ring": 0.42,
+                  "pinky": 0.46
+                }
+              },
+              "via": true
+            },
+            {
+              "t": 3.95,
+              "pose": "rest"
+            },
+            {
+              "t": 4.3,
+              "pose": "rest"
+            }
+          ]
+        }
+      },
+      "segments": [
+        {
+          "kind": "prepare",
+          "start": 0,
+          "end": 0.65
+        },
+        {
+          "kind": "stroke",
+          "start": 0.65,
+          "end": 3.15
+        },
+        {
+          "kind": "hold",
+          "start": 3.15,
+          "end": 3.45
+        },
+        {
+          "kind": "retract",
+          "start": 3.45,
+          "end": 4.3
+        }
+      ]
+    },
+    "source": [
+      "https://twtsl.ccu.edu.tw/TSL/word/3289",
+      "https://special.moe.gov.tw/signlanguage"
+    ],
+    "sourceLabel": "台灣手語線上辭典「俱樂部」",
+    "moeCategory": "其他",
+    "moeLevel": "common",
+    "reviewed": false,
+    "notes": "辭典說明：「快樂+團體。」五要素由辭典文字說明和手形、位置代碼整理，動作是 AI 照文字說明做的，請對照辭典影片審稿。辭典說明是「快樂」＋「團體」兩個詞接起來，動作由網站已有的兩個詞接成。"
   },
   {
     "id": "zhaomu",
