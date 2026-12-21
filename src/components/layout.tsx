@@ -3,6 +3,7 @@
  */
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
+import { useProgress, useServices } from '@/app/services';
 import { tokens } from '@/design/tokens';
 import { globalCss } from '@/design/globalCss';
 import { paths } from '@/contracts/paths';
@@ -127,16 +128,31 @@ export function FocusPage({
   );
 }
 
-const NAV: { to: string; label: string; icon: IconName; end?: boolean }[] = [
-  { to: paths.home(), label: '課程', icon: 'home', end: true },
-  { to: paths.review(), label: '複習', icon: 'review' },
-  { to: paths.mistakes(), label: '錯題本', icon: 'book' },
-  { to: paths.dialogue(), label: '對話練習', icon: 'chat' },
-  { to: paths.settings(), label: '設定', icon: 'settings' },
-];
+interface NavItem {
+  to: string;
+  label: string;
+  icon: IconName;
+  end?: boolean;
+}
+
+/** 左側選單。速度階梯、對話練習只在路線開了這個功能時出現（A11） */
+function useNavItems(): NavItem[] {
+  const { content } = useServices();
+  const goal = useProgress((s) => s.snapshot.goal);
+  const features = (goal ? content.getRoute(goal)?.features : undefined) ?? [];
+  return [
+    { to: paths.home(), label: '課程', icon: 'home', end: true },
+    { to: paths.review(), label: '複習', icon: 'review' },
+    { to: paths.mistakes(), label: '錯題本', icon: 'book' },
+    ...(features.includes('speed-ladder') ? [{ to: paths.speedLadder(), label: '速度階梯', icon: 'speed' as const }] : []),
+    ...(features.includes('dialogue') ? [{ to: paths.dialogue(), label: '對話練習', icon: 'chat' as const }] : []),
+    { to: paths.settings(), label: '設定', icon: 'settings' },
+  ];
+}
 
 /** 有左側選單的頁面（首頁、錯題本、設定） */
 export function NavPage({ children }: { children: ReactNode }) {
+  const items = useNavItems();
   return (
     <div>
       <GlobalStyle />
@@ -145,7 +161,7 @@ export function NavPage({ children }: { children: ReactNode }) {
           <span className="tsl-brand" style={{ fontSize: tokens.font.size.brand, fontWeight: tokens.font.weight.bold, padding: `0 ${tokens.space.md} ${tokens.space.lg}` }}>
             {SITE_NAME}
           </span>
-          {NAV.map((n) => (
+          {items.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.end} className="tsl-navlink">
               <Icon name={n.icon} />
               {n.label}
