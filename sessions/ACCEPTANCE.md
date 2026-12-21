@@ -12,7 +12,7 @@
 | 部分 | 1 | B1 |
 | 未做 | 1 | A14（S4 還沒合併） |
 
-`npm run verify` 連跑 3 次全綠（結果見文末「verify」）：typecheck、eslint 0 錯誤、Vitest 264 個通過／19 個略過（15 個檔案）、`validate-content --strict` 通過（11 個警告，都是「每課 2–3 句」）、`vite build`、首頁大小檢查、Playwright 19 個通過／5 個略過（略過的 5 個都是只在 desktop 跑的測試在 mobile project 的那一份：C5 定格 3 個、C5 表情、降速回歸）。
+`npm run verify` 連跑 3 次全綠（第 2–4 次；第 1 次是 S6 自己放的臨時檔造成，見文末「verify」）：typecheck、eslint 0 錯誤、Vitest 264 個通過／19 個略過（15 個檔案）、`validate-content --strict` 通過（11 個警告，都是「每課 2–3 句」）、`vite build`、首頁大小檢查、Playwright 19 個通過／5 個略過（略過的 5 個都是只在 desktop 跑的測試在 mobile project 的那一份：C5 定格 3 個、C5 表情、降速回歸）。
 
 **所有內容都還沒人審**：220 個詞、76 句、8 段對話全部 `reviewed: false`，畫面上顯示「未審」。姿勢是 S5a／S5b 照辭典的**文字**說明做的（沒看影片、沒轉影片），每個詞都要人對照辭典影片審過。已知不精確的詞列在 `sessions/S5.status.md`（S5b「已知不精確」）和 `src/content/TODO-sources.md` 第五節。
 
@@ -90,5 +90,5 @@
 | 1 | 不算 | S6 跑的同時在 `src/quiz/` 放了一支臨時統計題型的測試，被這次的 Vitest 收進去而紅；刪掉後重跑，不是程式問題 |
 | 2 | 綠 | Vitest 264／19 略過、validate-content --strict 11 警告、首頁 216.2 KB、Playwright 19 過／5 略過（2.2 分） |
 | 3 | 綠 | 同上（1.9 分） |
-| 4 | 見下 | |
+| 4 | 綠 | 同上（1.9 分），在報告 commit 之後的 HEAD 上跑
 
