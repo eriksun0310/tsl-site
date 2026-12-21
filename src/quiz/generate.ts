@@ -278,8 +278,9 @@ function dateKeyLike(ctx: QuizContext): string {
 }
 
 function dailyReview(req: QuizRequest, ctx: QuizContext): Quiz {
-  const ids = queries.dailyReviewItems(ctx.progress, ctx.now, QUIZ_RULES.dailyReviewTotal);
-  return reviewQuiz(req, ctx, ids, QUIZ_RULES.dailyReviewTotal, '學過的詞還不多');
+  const size = req.kind === 'daily-review' && req.size ? req.size : QUIZ_RULES.dailyReviewTotal;
+  const ids = queries.dailyReviewItems(ctx.progress, ctx.now, size);
+  return reviewQuiz(req, ctx, ids, size, '學過的詞還不多');
 }
 
 /** 錯題本一次最多練幾題 */

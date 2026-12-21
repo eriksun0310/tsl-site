@@ -178,6 +178,12 @@ function QuizRound({ request, back, backLabel, next, onFinish, onRetry }: QuizRu
       width={tokens.layout.narrowWidth}
     >
       <PageTitle>{q!.prompt}</PageTitle>
+      {/* 題目湊不滿（內容或姿勢資料不夠）時說明原因 */}
+      {quiz.shortfall && (
+        <Muted small>
+          <span data-testid="quiz-shortfall">{quiz.shortfall}</span>
+        </Muted>
+      )}
       <QuestionView key={q!.id} question={q!} answered={answered} onAnswer={onAnswer} />
       {answered && exp && (
         <Card gap={tokens.space.sm}>
@@ -295,12 +301,18 @@ export function UnitExamPage() {
   );
 }
 
-const DAILY: QuizRequest = { kind: 'daily-review' };
 const MISTAKES: QuizRequest = { kind: 'mistakes' };
 
 export function ReviewPage() {
   const markDone = useProgress((s) => s.markDailyReviewDone);
-  return <QuizRunner request={DAILY} back={paths.home()} backLabel="回首頁" next={{ to: paths.home(), label: '回首頁' }} onFinish={() => markDone()} />;
+  const { routes, content, progress } = useServices();
+  // 題數照路線計畫（10–20 題）；開頁時算一次就好
+  const [request] = useState<QuizRequest>(() => {
+    const snap = progress.getState().snapshot;
+    const plan = snap.goal ? routes.routePlan(snap.goal, snap, content) : null;
+    return { kind: 'daily-review', size: plan?.dailyReviewSize };
+  });
+  return <QuizRunner request={request} back={paths.home()} backLabel="回首頁" next={{ to: paths.home(), label: '回首頁' }} onFinish={() => markDone()} />;
 }
 
 export function MistakesPracticeRunner() {

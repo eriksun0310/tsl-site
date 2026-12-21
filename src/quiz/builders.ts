@@ -15,7 +15,7 @@ import type { Rng } from '@/contracts/runtime';
 import { rngInt, shuffle } from '@/contracts/runtime';
 import type { QuizContext } from '@/contracts/quiz';
 import type { Item } from './items';
-import { lessonAtOrAfter, uniq } from './items';
+import { uniq } from './items';
 
 /** 出題時的共用環境 */
 export interface BuildEnv {
@@ -41,7 +41,8 @@ const seed = (rng: Rng) => rngInt(rng, 2 ** 31);
 
 /**
  * 一個詞的錯誤選項候選（依優先順序，不含自己、不含同中文的詞）：
- * 易混淆 → 反向易混淆 → 同課 → 其他已學過 → 還沒學過的易混淆詞（不夠時才用）
+ * 易混淆 → 反向易混淆 → 同課 → 其他已學過。
+ * 只用已學過的詞（S6 合併 1：選項不能出現還沒學過的詞）。
  */
 export function signDistractors(env: BuildEnv, target: Sign): Sign[] {
   const { content } = env.ctx;
@@ -59,7 +60,6 @@ export function signDistractors(env: BuildEnv, target: Sign): Sign[] {
     ...reverse.filter((id) => learned.has(id)),
     ...sameLesson,
     ...others,
-    ...confusables,
   ]);
   const out: Sign[] = [];
   const glosses = new Set([target.gloss]);
@@ -73,17 +73,13 @@ export function signDistractors(env: BuildEnv, target: Sign): Sign[] {
   return out;
 }
 
-/** 一個句子的錯誤選項候選：共用詞多的已學句子 → 其他已學句子 → 之前課的句子 */
+/** 一個句子的錯誤選項候選：共用詞多的已學句子 → 其他已學句子（只用每個詞都學過的句子） */
 export function sentenceDistractors(env: BuildEnv, target: Sentence): Sentence[] {
   const overlap = (s: Sentence) => s.gloss.filter((g) => target.gloss.includes(g)).length;
   const learned = shuffle(env.rng, env.learnedSentences).sort((a, b) => overlap(b) - overlap(a));
-  const earlier = shuffle(
-    env.rng,
-    env.ctx.content.bundle.sentences.filter((s) => lessonAtOrAfter(env.frontier, s.lesson)),
-  );
   const out: Sentence[] = [];
   const zh = new Set([target.zh]);
-  for (const s of uniq([...learned, ...earlier])) {
+  for (const s of uniq(learned)) {
     if (s.id === target.id || zh.has(s.zh)) continue;
     zh.add(s.zh);
     out.push(s);
@@ -116,6 +112,8 @@ function pickSign(env: BuildEnv, sign: Sign): Draft | null {
   }
   for (const d of signDistractors(env, sign)) {
     if (wrong.length >= need) break;
+    // 選項是動畫：還沒有姿勢資料的詞不能當選項
+    if (!d.motion) continue;
     wrong.push({ kind: 'sign', signId: d.id });
   }
   if (wrong.length < 1) return null;
@@ -222,8 +220,18 @@ function produce(_env: BuildEnv, item: Item): Draft {
   };
 }
 
+/**
+ * 這個項目能不能播動畫：7 種題型都要播動畫（題目、選項或對照答案），
+ * 還沒有姿勢資料（motion: null）的詞、含這種詞的句子都不出題（S6 合併 1）。
+ */
+export function isAnimatable(env: BuildEnv, item: Item): boolean {
+  if (item.kind === 'sign') return !!item.sign.motion;
+  return item.sentence.gloss.every((id) => !!env.ctx.content.getSign(id)?.motion);
+}
+
 /** 依題型出一題 */
 export function buildQuestion(env: BuildEnv, item: Item, type: QuestionType): Draft | null {
+  if (!isAnimatable(env, item)) return null;
   if (item.kind === 'sign') {
     const s = item.sign;
     switch (type) {

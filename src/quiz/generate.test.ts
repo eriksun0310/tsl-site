@@ -5,7 +5,7 @@ import { DAY_MS, createSeededRng } from '@/contracts/runtime';
 import { createEmptySnapshot } from '@/contracts/progress';
 import { generateQuiz } from './generate';
 import { signDistractors } from './builders';
-import { allVariants, makeCtx, passLessons, T0, testBundle } from './testing';
+import { allVariants, makeCtx, passLessons, rawFixtureBundle, T0, testBundle } from './testing';
 
 const typesOf = (qs: Question[]) => new Set(qs.map((q) => q.type));
 const itemsOf = (qs: Question[]) => qs.map((q) => q.itemId);
@@ -317,7 +317,23 @@ describe('內容不夠時', () => {
     const quiz = generateQuiz({ kind: 'lesson', lessonId: '1-1' }, makeCtx({ bundle: b }));
     expect(quiz.questions).toHaveLength(10);
     expect(new Set(quiz.questions.map((q) => q.itemId))).toEqual(new Set(['sign:wo']));
-    expect(typesOf(quiz.questions).size).toBeGreaterThanOrEqual(3);
+    // 選項只能用學過的詞（S6 合併 1）：只學一個詞時沒有錯誤選項，只剩方向題、自己比
+    expect(typesOf(quiz.questions)).toEqual(new Set(['direction', 'produce']));
+  });
+
+  it('選項只用學過的詞；沒有姿勢的詞和句子不出題（S6 合併 1）', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const ctx = makeCtx({ seed, bundle: rawFixtureBundle(), availableErrorVariants: allVariants });
+      const learned = new Set(ctx.content.signsLearnedThrough('1-1'));
+      const quiz = generateQuiz({ kind: 'lesson', lessonId: '1-1' }, ctx);
+      for (const q of quiz.questions) {
+        // fixtures 只有我／你／他有動作
+        expect(['sign:wo', 'sign:ni', 'sign:ta']).toContain(q.itemId);
+        if (q.type === 'recognize') for (const c of q.choices) expect(learned.has(c.signId!)).toBe(true);
+        if (q.type === 'pick-sign')
+          for (const c of q.choices) if (c.kind === 'sign') expect(ctx.content.getSign(c.signId)?.motion).toBeTruthy();
+      }
+    }
   });
 
   it('連一題都出不了：回報 shortfall', () => {

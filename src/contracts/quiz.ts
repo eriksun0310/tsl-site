@@ -224,7 +224,11 @@ export type QuizRequest =
   /** 單元考（lessonId 是那個單元 kind = unit-exam 的課） */
   | { kind: 'unit-exam'; unit: UnitId; lessonId: LessonId }
   /** 每日 5 分鐘複習 */
-  | { kind: 'daily-review' }
+  | {
+      kind: 'daily-review';
+      /** 題數；沒給 = QUIZ_RULES.dailyReviewTotal。路線的 RoutePlan.dailyReviewSize（10–20）從這裡傳進來 */
+      size?: number;
+    }
   /** 錯題本練習（只出到期的） */
   | { kind: 'mistakes' }
   /** 畢業考或模擬題（ExamSet） */

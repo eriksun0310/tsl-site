@@ -15,6 +15,14 @@ import { createSeededRng } from '@/contracts/runtime';
 /** 2026-12-21 09:00 台灣時間 */
 export const T0: EpochMs = Date.UTC(2026, 11, 21, 1, 0, 0);
 
+/** testBundle() 裡借用假姿勢的詞 */
+export const PLACEHOLDER_MOTION = new Set<string>();
+
+/** 原始 fixtures（只有我／你／他有動作），測「沒有姿勢就不出題」用 */
+export function rawFixtureBundle(): ContentBundle {
+  return structuredClone(FIXTURE_BUNDLE);
+}
+
 export function testBundle(): ContentBundle {
   const b = structuredClone(FIXTURE_BUNDLE);
   const extra = [
@@ -31,6 +39,14 @@ export function testBundle(): ContentBundle {
   }
   // 「他」當成空間類的詞（考左右）
   for (const s of b.signs) if (s.id === 'ta') s.spatial = true;
+  // 出題會跳過沒有姿勢的詞（S6 合併 1）。測試時先借「我」的動作當假姿勢，
+  // 才測得到 fixtures 裡其他詞的組卷規則；找錯仍只認原本有動作的詞（見 allVariants）。
+  const placeholder = b.signs.find((s) => s.id === 'wo')?.motion ?? null;
+  for (const s of b.signs) {
+    if (s.motion) continue;
+    s.motion = placeholder;
+    PLACEHOLDER_MOTION.add(s.id);
+  }
   b.exams.push(
     ExamSetSchema.parse({
       id: 'mock-test',
@@ -57,7 +73,8 @@ export function testBundle(): ContentBundle {
 }
 
 /** 有動作的詞三種錯都能出（跟 S1 stub 的規則一樣） */
-export const allVariants = (s: Sign): ErrorVariantKind[] => (s.motion ? ['swap-hands', 'handshape', 'location'] : []);
+export const allVariants = (s: Sign): ErrorVariantKind[] =>
+  s.motion && !PLACEHOLDER_MOTION.has(s.id) ? ['swap-hands', 'handshape', 'location'] : [];
 /** 測試時讓沒動作的詞也能出找錯 */
 export const anyVariants = (): ErrorVariantKind[] => ['swap-hands', 'handshape', 'location'];
 
