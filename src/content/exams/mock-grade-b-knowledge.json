@@ -1,0 +1,1362 @@
+{
+  "id": "mock-grade-b-knowledge",
+  "routeId": "grade-b",
+  "title": "乙級模擬學科：知識題組",
+  "kind": "mock",
+  "passRatio": 0.6,
+  "timeLimitSec": 1800,
+  "sections": [
+    {
+      "kind": "written",
+      "title": "聽障社會文化",
+      "items": [
+        {
+          "prompt": "以手語為共同語言、重視社群認同的人，文化上常被稱為什麼？",
+          "choices": [
+            "聽人",
+            "聽打員",
+            "聾人",
+            "翻譯員"
+          ],
+          "answer": 2,
+          "explanation": "課綱把「聾人文化認同」「社群歸屬感」列為學習內容。",
+          "source": "knowledge:deaf-identity（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-deaf-identity-q1"
+        },
+        {
+          "prompt": "不確定對方想被怎麼稱呼，最好怎麼做？",
+          "choices": [
+            "自己決定一個稱呼",
+            "都說「殘障」",
+            "不要稱呼",
+            "問本人"
+          ],
+          "answer": 3,
+          "explanation": "認同因人而異，尊重本人選擇。",
+          "source": "knowledge:deaf-identity（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-deaf-identity-q2"
+        },
+        {
+          "prompt": "「聽人」指的是哪一種人？",
+          "choices": [
+            "只有聽障者的家人",
+            "聽力正常、不屬於聾人社群的人",
+            "手語翻譯員",
+            "老師"
+          ],
+          "answer": 1,
+          "explanation": "「聽人」是社群語境裡的描述。",
+          "source": "knowledge:deaf-identity（https://www.mirrormedia.mg/story/20200820cul007）",
+          "id": "kb-deaf-identity-q3"
+        },
+        {
+          "prompt": "想跟聾人說話，第一步是？",
+          "choices": [
+            "直接大聲喊",
+            "先引起對方的注意",
+            "等對方先開口",
+            "從背後抱住"
+          ],
+          "answer": 1,
+          "explanation": "課綱 Bc-I-2：引起注意。",
+          "source": "knowledge:deaf-etiquette（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-deaf-etiquette-q1"
+        },
+        {
+          "prompt": "對話時眼神要放在哪裡？",
+          "choices": [
+            "對方身上或臉上，讓對方看得到你的手",
+            "地上",
+            "手機",
+            "天花板"
+          ],
+          "answer": 0,
+          "explanation": "手語用視覺溝通，眼神注視是禮節。",
+          "source": "knowledge:deaf-etiquette（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-deaf-etiquette-q2"
+        },
+        {
+          "prompt": "下列哪一個環境比較適合聾人聚會？",
+          "choices": [
+            "燈光充足",
+            "很暗的房間",
+            "燈一直閃",
+            "背光的座位"
+          ],
+          "answer": 0,
+          "explanation": "課綱提到聚會需要燈光充足。",
+          "source": "knowledge:deaf-etiquette（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-deaf-etiquette-q3"
+        },
+        {
+          "prompt": "課綱列出的影視媒體例子是？",
+          "choices": [
+            "有聲書",
+            "公視手語新聞",
+            "廣播電台",
+            "電話語音"
+          ],
+          "answer": 1,
+          "explanation": "Bc-II-4。",
+          "source": "knowledge:deaf-life（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-deaf-life-q1"
+        },
+        {
+          "prompt": "下列哪一個是為了讓聾人「看得到」資訊的措施？",
+          "choices": [
+            "喇叭",
+            "電話鈴聲",
+            "廣播",
+            "字幕"
+          ],
+          "answer": 3,
+          "explanation": "字幕、聽打是資訊平權措施。",
+          "source": "knowledge:deaf-life（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-deaf-life-q2"
+        },
+        {
+          "prompt": "門鈴響了聾人聽不到，常見的輔助是？",
+          "choices": [
+            "敲鑼",
+            "更大聲的門鈴",
+            "閃光門鈴",
+            "不裝門鈴"
+          ],
+          "answer": 2,
+          "explanation": "課綱 Bc-III-3 列有閃光門鈴。",
+          "source": "knowledge:deaf-life（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-deaf-life-q3"
+        },
+        {
+          "prompt": "世界聾人聯合會的英文縮寫是？",
+          "choices": [
+            "UN",
+            "NAD",
+            "WFD",
+            "WHO"
+          ],
+          "answer": 2,
+          "explanation": "World Federation of the Deaf。",
+          "source": "knowledge:deaf-orgs（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-deaf-orgs-q1"
+        },
+        {
+          "prompt": "國際手語日是哪一個國際組織宣布的？",
+          "choices": [
+            "奧委會",
+            "聯合國大會",
+            "世界足球協會",
+            "世界銀行"
+          ],
+          "answer": 1,
+          "explanation": "A/RES/72/161。",
+          "source": "knowledge:deaf-orgs（https://digitallibrary.un.org/record/1467217/files/A_RES_72_161-ZH.pdf）",
+          "id": "kb-deaf-orgs-q2"
+        },
+        {
+          "prompt": "下列哪一個是國內的全國性聾人相關團體？",
+          "choices": [
+            "中華民國商會",
+            "中華民國棒球協會",
+            "中華民國聾人協會",
+            "中華民國漁會"
+          ],
+          "answer": 2,
+          "explanation": "見團體名錄。",
+          "source": "knowledge:deaf-orgs（https://gallaudet.edu/international-affairs/international-relations/local-deaf-and-disability-organizations-and-schools/deaf-organizations-in-taiwan/）",
+          "id": "kb-deaf-orgs-q3"
+        },
+        {
+          "prompt": "申請手語翻譯服務的窗口，由誰設置？",
+          "choices": [
+            "學校福利社",
+            "直轄市、縣（市）政府",
+            "便利商店",
+            "每家公司"
+          ],
+          "answer": 1,
+          "explanation": "身權法第 61 條。",
+          "source": "knowledge:gov-services（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=61）",
+          "id": "kb-gov-services-q1"
+        },
+        {
+          "prompt": "除了手語翻譯，同條文還提到什麼服務？",
+          "choices": [
+            "點字出版",
+            "同步聽打",
+            "搬家",
+            "導盲犬訓練"
+          ],
+          "answer": 1,
+          "explanation": "依需要提供同步聽打。",
+          "source": "knowledge:gov-services（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=61）",
+          "id": "kb-gov-services-q2"
+        },
+        {
+          "prompt": "「職務再設計」屬於哪一類服務？",
+          "choices": [
+            "職業重建服務",
+            "稅金減免",
+            "交通優待",
+            "考試加分"
+          ],
+          "answer": 0,
+          "explanation": "身權法第 33 條。",
+          "source": "knowledge:gov-services（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=33）",
+          "id": "kb-gov-services-q3"
+        },
+        {
+          "prompt": "國際手語日是哪一天？",
+          "choices": [
+            "12 月 25 日",
+            "5 月 1 日",
+            "9 月 23 日",
+            "1 月 1 日"
+          ],
+          "answer": 2,
+          "explanation": "聯合國決議。",
+          "source": "knowledge:sign-day（https://www.un.org/zh/events/signlanguagesday）",
+          "id": "kb-sign-day-q1"
+        },
+        {
+          "prompt": "國際手語日的決議是哪一年通過的？",
+          "choices": [
+            "2017",
+            "2005",
+            "1951",
+            "2025"
+          ],
+          "answer": 0,
+          "explanation": "2017 年 12 月 19 日。",
+          "source": "knowledge:sign-day（https://digitallibrary.un.org/record/1467217/files/A_RES_72_161-ZH.pdf）",
+          "id": "kb-sign-day-q2"
+        },
+        {
+          "prompt": "比賽時，為了讓聽障選手看得到起跑信號，常改用什麼？",
+          "choices": [
+            "口哨",
+            "燈號",
+            "廣播",
+            "更大的槍聲"
+          ],
+          "answer": 1,
+          "explanation": "課綱 Bb-III-3。",
+          "source": "knowledge:sign-day（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-sign-day-q3"
+        },
+        {
+          "prompt": "台灣最早為聾生設立的聾啞學校，在日治時期，哪兩個城市？",
+          "choices": [
+            "新竹和基隆",
+            "花蓮和台東",
+            "台中和高雄",
+            "台南和台北"
+          ],
+          "answer": 3,
+          "explanation": "1915 台南、1917 台北。",
+          "source": "knowledge:tsl-origin（https://www.thenewslens.com/article/155283）",
+          "id": "kb-tsl-origin-q1"
+        },
+        {
+          "prompt": "台灣手語跟哪一國手語關係最近？",
+          "choices": [
+            "英國手語",
+            "中國手語",
+            "日本手語",
+            "美國手語"
+          ],
+          "answer": 2,
+          "explanation": "同一語族。",
+          "source": "knowledge:tsl-origin（https://www.thenewslens.com/article/155283）",
+          "id": "kb-tsl-origin-q2"
+        },
+        {
+          "prompt": "課綱怎麼定位臺灣手語今天的樣子？",
+          "choices": [
+            "獨立完整的語言",
+            "只有手勢",
+            "國語的附屬",
+            "只在學校用"
+          ],
+          "answer": 0,
+          "explanation": "Bc-II-1。",
+          "source": "knowledge:tsl-origin（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-tsl-origin-q3"
+        },
+        {
+          "prompt": "台北啟聰的手語系統承襲自？",
+          "choices": [
+            "美國",
+            "大阪",
+            "香港",
+            "東京"
+          ],
+          "answer": 3,
+          "explanation": "台北承襲東京，台南以大阪為主。",
+          "source": "knowledge:tsl-regional（https://www.mirrormedia.mg/story/20200820cul007）",
+          "id": "kb-tsl-regional-q1"
+        },
+        {
+          "prompt": "南北手語的差異主要在哪裡？",
+          "choices": [
+            "字母",
+            "詞彙",
+            "表情",
+            "速度"
+          ],
+          "answer": 1,
+          "explanation": "差異主要是詞彙層面。",
+          "source": "knowledge:tsl-regional（https://www.mirrormedia.mg/story/20200820cul007）",
+          "id": "kb-tsl-regional-q2"
+        },
+        {
+          "prompt": "看到同一個意思有兩種打法，比較好的理解是？",
+          "choices": [
+            "其中一個一定錯",
+            "可能是地區用法不同",
+            "都是亂編",
+            "只能選一個學"
+          ],
+          "answer": 1,
+          "explanation": "南北詞彙差異是真實存在的。",
+          "source": "knowledge:tsl-regional（https://www.mirrormedia.mg/story/20200820cul007）",
+          "id": "kb-tsl-regional-q3"
+        },
+        {
+          "prompt": "把中文語法硬套在手語上，叫什麼？",
+          "choices": [
+            "指拼",
+            "文法手語",
+            "自然手語",
+            "文字手語"
+          ],
+          "answer": 1,
+          "explanation": "文法手語。",
+          "source": "knowledge:natural-vs-signed（https://www.thenewslens.com/article/155283）",
+          "id": "kb-natural-vs-signed-q1"
+        },
+        {
+          "prompt": "用手語拼出漢字的部件，叫什麼？",
+          "choices": [
+            "視覺模擬",
+            "自然手語",
+            "文法手語",
+            "文字手語"
+          ],
+          "answer": 3,
+          "explanation": "例如姓氏的專用手勢。",
+          "source": "knowledge:natural-vs-signed（https://www.mirrormedia.mg/story/20200820cul007）",
+          "id": "kb-natural-vs-signed-q2"
+        },
+        {
+          "prompt": "聾人社群自己發展、語法和中文不同的手語叫？",
+          "choices": [
+            "自然手語",
+            "文法手語",
+            "翻譯手語",
+            "手勢字典"
+          ],
+          "answer": 0,
+          "explanation": "自然手語。",
+          "source": "knowledge:natural-vs-signed（https://www.thenewslens.com/article/155283）",
+          "id": "kb-natural-vs-signed-q3"
+        },
+        {
+          "prompt": "哪一部法律把臺灣手語列為國家語言？",
+          "choices": [
+            "公司法",
+            "刑法",
+            "國家語言發展法",
+            "民法"
+          ],
+          "answer": 2,
+          "explanation": "第 3 條。",
+          "source": "knowledge:tsl-status（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0170143&flno=3）",
+          "id": "kb-tsl-status-q1"
+        },
+        {
+          "prompt": "國家語言發展法第 4 條說國家語言要怎樣？",
+          "choices": [
+            "一律平等",
+            "只限學校",
+            "有高低之分",
+            "由民間決定"
+          ],
+          "answer": 0,
+          "explanation": "第 4 條。",
+          "source": "knowledge:tsl-status（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0170143&flno=4）",
+          "id": "kb-tsl-status-q2"
+        },
+        {
+          "prompt": "課綱用什麼例子說明「詞彙由來」？",
+          "choices": [
+            "電話 ＝ 拼音",
+            "太陽 ＝ 月亮",
+            "學校 ＝ 字母",
+            "棒球 ＝ 揮棒"
+          ],
+          "answer": 3,
+          "explanation": "Bc-I-1 的造詞策略例。",
+          "source": "knowledge:tsl-status（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-tsl-status-q3"
+        },
+        {
+          "prompt": "病變在外耳、中耳的聽力損失屬於？",
+          "choices": [
+            "混合型",
+            "平衡型",
+            "感音型",
+            "傳音型"
+          ],
+          "answer": 3,
+          "explanation": "傳音型。",
+          "source": "knowledge:hearing-loss-types（https://epaper.ntuh.gov.tw/health/201504/pdf/兒童聽損之症狀與治療.pdf）",
+          "id": "kb-hearing-loss-types-q1"
+        },
+        {
+          "prompt": "兒童感音型聽損最主要的成因是？",
+          "choices": [
+            "耳垢",
+            "中耳炎",
+            "感冒",
+            "遺傳"
+          ],
+          "answer": 3,
+          "explanation": "遺傳性聽損。",
+          "source": "knowledge:hearing-loss-types（https://epaper.ntuh.gov.tw/health/201504/pdf/兒童聽損之症狀與治療.pdf）",
+          "id": "kb-hearing-loss-types-q2"
+        },
+        {
+          "prompt": "同時有外中耳和內耳的問題，叫？",
+          "choices": [
+            "混合型",
+            "傳音型",
+            "感音型",
+            "先天型"
+          ],
+          "answer": 0,
+          "explanation": "混合型。",
+          "source": "knowledge:hearing-loss-types（https://epaper.ntuh.gov.tw/health/201504/pdf/兒童聽損之症狀與治療.pdf）",
+          "id": "kb-hearing-loss-types-q3"
+        },
+        {
+          "prompt": "先天性聽損最好幾個月前確診？",
+          "choices": [
+            "12 個月",
+            "36 個月",
+            "24 個月",
+            "3 個月"
+          ],
+          "answer": 3,
+          "explanation": "3 個月前確診、6 個月前介入。",
+          "source": "knowledge:hearing-screening（https://mohw.gov.tw/cp-3202-21960-1.html）",
+          "id": "kb-hearing-screening-q1"
+        },
+        {
+          "prompt": "聽力鑑定的平均閾值取哪四個頻率？",
+          "choices": [
+            "100、200、300、400 赫茲",
+            "500、1000、2000、4000 赫茲",
+            "只取 1000 赫茲",
+            "8000 赫茲以上"
+          ],
+          "answer": 1,
+          "explanation": "PTA。",
+          "source": "knowledge:hearing-screening（https://health.tainan.gov.tw/lasthealthweb/warehouse/%7B931B75C5-2C6D-4C42-AE10-3A01958AD24C%7D/%E7%AC%AC10%E7%89%88%E9%91%91%E5%AE%9A%E8%A1%A8.pdf）",
+          "id": "kb-hearing-screening-q2"
+        },
+        {
+          "prompt": "身心障礙證明要由誰鑑定評估？",
+          "choices": [
+            "鄰居證明",
+            "網路測驗",
+            "專業團隊",
+            "自己申報"
+          ],
+          "answer": 2,
+          "explanation": "身權法第 5 條。",
+          "source": "knowledge:hearing-screening（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=5）",
+          "id": "kb-hearing-screening-q3"
+        },
+        {
+          "prompt": "哪一種輔具需要手術植入？",
+          "choices": [
+            "助聽器",
+            "閃光門鈴",
+            "人工電子耳",
+            "字幕"
+          ],
+          "answer": 2,
+          "explanation": "人工電子耳。",
+          "source": "knowledge:hearing-aids（https://atrc.aihsin.ntpc.gov.tw/Download/eform/13/【報告書】編號26-人工電子耳含術後聽能語言復健計畫書(含附件).pdf）",
+          "id": "kb-hearing-aids-q1"
+        },
+        {
+          "prompt": "助聽器的主要功能是？",
+          "choices": [
+            "取代手語",
+            "放大聲音",
+            "翻譯手語",
+            "手術植入"
+          ],
+          "answer": 1,
+          "explanation": "放大聲音。",
+          "source": "knowledge:hearing-aids（https://atrc.aihsin.ntpc.gov.tw/Download/eform/9/【報告書】編號09-助聽器.pdf）",
+          "id": "kb-hearing-aids-q2"
+        },
+        {
+          "prompt": "戴了聽覺輔具以後，哪個說法比較正確？",
+          "choices": [
+            "聽力完全恢復",
+            "一定不需要任何協助",
+            "有時仍需要手語、字幕等協助",
+            "不能再學手語"
+          ],
+          "answer": 2,
+          "explanation": "輔具不等於治好。",
+          "source": "knowledge:hearing-aids（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-hearing-aids-q3"
+        },
+        {
+          "prompt": "錄下別人的手語影片前，應該先做什麼？",
+          "choices": [
+            "直接上傳",
+            "刪掉聲音",
+            "等朋友同意",
+            "告知當事人"
+          ],
+          "answer": 3,
+          "explanation": "課綱 Bc-V-4。",
+          "source": "knowledge:access-tech（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-access-tech-q1"
+        },
+        {
+          "prompt": "合格導聾犬進餐廳，店家可以？",
+          "choices": [
+            "不能拒絕或收費",
+            "要求留在門外",
+            "收清潔費",
+            "要求簽切結書"
+          ],
+          "answer": 0,
+          "explanation": "身權法第 60 條。",
+          "source": "knowledge:access-tech（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=60）",
+          "id": "kb-access-tech-q2"
+        },
+        {
+          "prompt": "「手語視訊翻譯」屬於哪一類內容？",
+          "choices": [
+            "網路產業與科技",
+            "天氣",
+            "家庭生活",
+            "運動"
+          ],
+          "answer": 0,
+          "explanation": "Bc-V-3。",
+          "source": "knowledge:access-tech（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-access-tech-q3"
+        }
+      ]
+    },
+    {
+      "kind": "written",
+      "title": "手語翻譯員工作規範與方法",
+      "items": [
+        {
+          "prompt": "手語翻譯學科的三大項，不包括下列哪一項？",
+          "choices": [
+            "法令與時事",
+            "烹飪技術",
+            "手語翻譯員工作規範與方法",
+            "聽障社會文化"
+          ],
+          "answer": 1,
+          "explanation": "見規範。",
+          "source": "knowledge:interpreter-exam（https://ws.wda.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE1L1JlbEZpbGUvMTAyMzkvOTkwMDgvMjAxOTA1MzAxNTAxNDMwLnBkZg%3D%3D&n=MTc3MDDmiYvoqp7nv7vora8o5LmZ5LiZ57SaKS5wZGY%3D）",
+          "id": "kb-interpreter-exam-q1"
+        },
+        {
+          "prompt": "依身權法，政府提供手語翻譯服務，要由誰擔任？",
+          "choices": [
+            "手語翻譯技術士合格者",
+            "任何會手語的人",
+            "志工",
+            "家屬"
+          ],
+          "answer": 0,
+          "explanation": "第 61 條。",
+          "source": "knowledge:interpreter-exam（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=61）",
+          "id": "kb-interpreter-exam-q2"
+        },
+        {
+          "prompt": "「一般公共服務」的手語翻譯屬於哪一級？",
+          "choices": [
+            "丙級",
+            "乙級",
+            "甲級",
+            "初級"
+          ],
+          "answer": 0,
+          "explanation": "丙級；乙級是專業領域。",
+          "source": "knowledge:interpreter-exam（https://ws.wda.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE1L1JlbEZpbGUvMTAyMzkvOTkwMDgvMjAxOTA1MzAxNTAxNDMwLnBkZg%3D%3D&n=MTc3MDDmiYvoqp7nv7vora8o5LmZ5LiZ57SaKS5wZGY%3D）",
+          "id": "kb-interpreter-exam-q3"
+        },
+        {
+          "prompt": "翻譯員在工作中知道了當事人的私事，應該？",
+          "choices": [
+            "看情況分享",
+            "保密",
+            "貼到網路",
+            "告訴朋友"
+          ],
+          "answer": 1,
+          "explanation": "保密是核心原則。",
+          "source": "knowledge:interpreter-ethics（https://rid.org/programs/ethics/code-of-professional-conduct/）",
+          "id": "kb-interpreter-ethics-q1"
+        },
+        {
+          "prompt": "「忠實」的意思是？",
+          "choices": [
+            "完整傳達，不增減、不加個人意見",
+            "翻自己覺得重要的",
+            "幫當事人做決定",
+            "只翻重點"
+          ],
+          "answer": 0,
+          "explanation": "見守則。",
+          "source": "knowledge:interpreter-ethics（https://rid.org/programs/ethics/code-of-professional-conduct/）",
+          "id": "kb-interpreter-ethics-q2"
+        },
+        {
+          "prompt": "錄影前應先？",
+          "choices": [
+            "不用說",
+            "取得老闆同意即可",
+            "先錄再說",
+            "告知當事人"
+          ],
+          "answer": 3,
+          "explanation": "課綱 Bc-V-4。",
+          "source": "knowledge:interpreter-ethics（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-interpreter-ethics-q3"
+        },
+        {
+          "prompt": "接案前，先弄清楚什麼比較好？",
+          "choices": [
+            "當事人的住址",
+            "當事人的收入",
+            "場合、主題和當事人的溝通偏好",
+            "當事人的年齡以外所有資料"
+          ],
+          "answer": 2,
+          "explanation": "事前準備。",
+          "source": "knowledge:interpreter-prep（https://rid.org/programs/ethics/code-of-professional-conduct/）",
+          "id": "kb-interpreter-prep-q1"
+        },
+        {
+          "prompt": "遇到明顯超出自己能力的案子？",
+          "choices": [
+            "說明並轉介",
+            "偷偷找人代班",
+            "硬著頭皮接",
+            "不說，接了再看"
+          ],
+          "answer": 0,
+          "explanation": "守則。",
+          "source": "knowledge:interpreter-prep（https://rid.org/programs/ethics/code-of-professional-conduct/）",
+          "id": "kb-interpreter-prep-q2"
+        },
+        {
+          "prompt": "事前準備在勞動部規範裡屬於哪一大項？",
+          "choices": [
+            "法令時事",
+            "不在規範內",
+            "手語翻譯員工作規範及工作方法",
+            "聽障社會文化"
+          ],
+          "answer": 2,
+          "explanation": "學科第二大項。",
+          "source": "knowledge:interpreter-prep（https://ws.wda.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMzE1L1JlbEZpbGUvMTAyMzkvOTkwMDgvMjAxOTA1MzAxNTAxNDMwLnBkZg%3D%3D&n=MTc3MDDmiYvoqp7nv7vora8o5LmZ5LiZ57SaKS5wZGY%3D）",
+          "id": "kb-interpreter-prep-q3"
+        },
+        {
+          "prompt": "聽不清楚說話者的內容，應該？",
+          "choices": [
+            "請當事人猜",
+            "跳過不翻",
+            "自己猜",
+            "請對方重複或放慢"
+          ],
+          "answer": 3,
+          "explanation": "不要猜。",
+          "source": "knowledge:interpreter-onsite（https://rid.org/programs/ethics/code-of-professional-conduct/）",
+          "id": "kb-interpreter-onsite-q1"
+        },
+        {
+          "prompt": "翻譯員站位的原則？",
+          "choices": [
+            "躲在柱子後",
+            "當事人看得到翻譯員，也看得到說話者",
+            "背對光線",
+            "站在最後面"
+          ],
+          "answer": 1,
+          "explanation": "視覺溝通。",
+          "source": "knowledge:interpreter-onsite（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-interpreter-onsite-q2"
+        },
+        {
+          "prompt": "發現自己和案件有利益衝突，應該？",
+          "choices": [
+            "偏向熟人",
+            "說明並請求替換",
+            "拒絕翻譯但不說",
+            "默默忍著"
+          ],
+          "answer": 1,
+          "explanation": "中立。",
+          "source": "knowledge:interpreter-onsite（https://rid.org/programs/ethics/code-of-professional-conduct/）",
+          "id": "kb-interpreter-onsite-q3"
+        }
+      ]
+    },
+    {
+      "kind": "written",
+      "title": "法令、時事",
+      "items": [
+        {
+          "prompt": "依身權法，身心障礙者的就業權益，不得有什麼？",
+          "choices": [
+            "職業訓練",
+            "歧視的對待",
+            "公平競爭",
+            "任何協助"
+          ],
+          "answer": 1,
+          "explanation": "第 16 條。",
+          "source": "knowledge:law-rights（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=16）",
+          "id": "kb-law-rights-q1"
+        },
+        {
+          "prompt": "身心障礙證明的有效期間最長幾年？",
+          "choices": [
+            "一年",
+            "五年",
+            "三十年",
+            "十年"
+          ],
+          "answer": 1,
+          "explanation": "第 14 條。",
+          "source": "knowledge:law-rights（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=14）",
+          "id": "kb-law-rights-q2"
+        },
+        {
+          "prompt": "誰負責鑑定身心障礙？",
+          "choices": [
+            "自己",
+            "專業團隊",
+            "雇主",
+            "同學"
+          ],
+          "answer": 1,
+          "explanation": "第 5 條。",
+          "source": "knowledge:law-rights（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=5）",
+          "id": "kb-law-rights-q3"
+        },
+        {
+          "prompt": "私立機構員工滿幾人，要進用身心障礙者（不得低於 1%）？",
+          "choices": [
+            "10 人",
+            "500 人",
+            "100 人",
+            "67 人"
+          ],
+          "answer": 3,
+          "explanation": "第 38 條。",
+          "source": "knowledge:law-work-edu（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=38）",
+          "id": "kb-law-work-edu-q1"
+        },
+        {
+          "prompt": "公部門定額進用的比例不得低於？",
+          "choices": [
+            "0.5%",
+            "3%",
+            "1%",
+            "10%"
+          ],
+          "answer": 1,
+          "explanation": "第 38 條第 1 項。",
+          "source": "knowledge:law-work-edu（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=38）",
+          "id": "kb-law-work-edu-q2"
+        },
+        {
+          "prompt": "身心障礙員工的薪資原則是？",
+          "choices": [
+            "同工同酬",
+            "看心情",
+            "只給津貼",
+            "打折"
+          ],
+          "answer": 0,
+          "explanation": "第 40 條。",
+          "source": "knowledge:law-work-edu（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=40）",
+          "id": "kb-law-work-edu-q3"
+        },
+        {
+          "prompt": "身心障礙者搭國內大眾運輸工具，依法可以？",
+          "choices": [
+            "半價優待",
+            "加價",
+            "免費",
+            "不得搭乘"
+          ],
+          "answer": 0,
+          "explanation": "第 58 條。",
+          "source": "knowledge:law-services（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=58）",
+          "id": "kb-law-services-q1"
+        },
+        {
+          "prompt": "進入收費的「公營」風景區，依法可以？",
+          "choices": [
+            "免費",
+            "全額",
+            "禁止",
+            "半價"
+          ],
+          "answer": 0,
+          "explanation": "第 59 條（民營半價）。",
+          "source": "knowledge:law-services（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=59）",
+          "id": "kb-law-services-q2"
+        },
+        {
+          "prompt": "手語翻譯服務窗口依法由誰設置？",
+          "choices": [
+            "社區",
+            "企業",
+            "直轄市、縣（市）政府",
+            "學校"
+          ],
+          "answer": 2,
+          "explanation": "第 61 條。",
+          "source": "knowledge:law-services（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=61）",
+          "id": "kb-law-services-q3"
+        },
+        {
+          "prompt": "臺灣手語在國家語言發展法裡屬於？",
+          "choices": [
+            "外國語",
+            "輔助手勢",
+            "方言",
+            "國家語言"
+          ],
+          "answer": 3,
+          "explanation": "第 3 條。",
+          "source": "knowledge:law-language-crpd（https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0170143&flno=3）",
+          "id": "kb-law-language-crpd-q1"
+        },
+        {
+          "prompt": "聯合國公約怎麼看待手語和口語？",
+          "choices": [
+            "手語只限學校",
+            "只有口語是語言",
+            "地位平等",
+            "手語較低"
+          ],
+          "answer": 2,
+          "explanation": "公約確認平等地位。",
+          "source": "knowledge:law-language-crpd（https://digitallibrary.un.org/record/1467217/files/A_RES_72_161-ZH.pdf）",
+          "id": "kb-law-language-crpd-q2"
+        },
+        {
+          "prompt": "怎麼確認一條法令是不是最新版？",
+          "choices": [
+            "看舊課本",
+            "猜",
+            "問朋友",
+            "查全國法規資料庫的修正日期"
+          ],
+          "answer": 3,
+          "explanation": "法令會修正。",
+          "source": "knowledge:law-language-crpd（https://law.moj.gov.tw/）",
+          "id": "kb-law-language-crpd-q3"
+        }
+      ]
+    },
+    {
+      "kind": "written",
+      "title": "手語語法與詞性",
+      "items": [
+        {
+          "prompt": "手語詞的五要素，不包括？",
+          "choices": [
+            "字體",
+            "手形",
+            "位置",
+            "掌心方向"
+          ],
+          "answer": 0,
+          "explanation": "五要素：手形、動作、位置、掌心方向、臉部表情。",
+          "source": "knowledge:grammar-features（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-features-q1"
+        },
+        {
+          "prompt": "用動作方向表示主詞和受詞的關係，方向比反會？",
+          "choices": [
+            "變成問句",
+            "變成否定",
+            "沒有影響",
+            "意思顛倒"
+          ],
+          "answer": 3,
+          "explanation": "「爸爸打弟弟」變「弟弟打爸爸」。",
+          "source": "knowledge:grammar-features（https://www.thenewslens.com/article/155283）",
+          "id": "kb-grammar-features-q2"
+        },
+        {
+          "prompt": "手、臉、身體可以同時表達，這個特色叫？",
+          "choices": [
+            "文法手語",
+            "重複性",
+            "指拼",
+            "同時性"
+          ],
+          "answer": 3,
+          "explanation": "Bc-I-3。",
+          "source": "knowledge:grammar-features（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-features-q3"
+        },
+        {
+          "prompt": "「事件頻率」是課綱哪一階段的語法內容？",
+          "choices": [
+            "第四階段",
+            "沒有列",
+            "第二階段",
+            "第五階段"
+          ],
+          "answer": 2,
+          "explanation": "A-II-2。",
+          "source": "knowledge:grammar-basic（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-basic-q1"
+        },
+        {
+          "prompt": "「喜好及厭惡」屬於哪一類內容？",
+          "choices": [
+            "社會（Bb）",
+            "個人（Ba）",
+            "語言功能（A）",
+            "聾人文化（Bc）"
+          ],
+          "answer": 2,
+          "explanation": "A-II-3。",
+          "source": "knowledge:grammar-basic（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-basic-q2"
+        },
+        {
+          "prompt": "下列哪一個是第一階段的語法內容？",
+          "choices": [
+            "人稱、姓名、體型、家庭成員",
+            "事物比較",
+            "狀態改變",
+            "條件與假設"
+          ],
+          "answer": 0,
+          "explanation": "A-I-4。",
+          "source": "knowledge:grammar-basic（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-basic-q3"
+        },
+        {
+          "prompt": "課綱說，疑問句和否定句要靠什麼表達？",
+          "choices": [
+            "臉部表情",
+            "聲音",
+            "書寫",
+            "指拼"
+          ],
+          "answer": 0,
+          "explanation": "Bc-II-3。",
+          "source": "knowledge:grammar-question-space（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-question-space-q1"
+        },
+        {
+          "prompt": "人事物的位置和移動，用什麼表示？",
+          "choices": [
+            "表情",
+            "聲調",
+            "只用文字",
+            "手語空間"
+          ],
+          "answer": 3,
+          "explanation": "A-II-5 與規範「方位運用」。",
+          "source": "knowledge:grammar-question-space（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-question-space-q2"
+        },
+        {
+          "prompt": "「請、建議、勸告」屬於哪個語法內容？",
+          "choices": [
+            "因果",
+            "狀態改變",
+            "事物比較",
+            "指令、要求、建議、勸告"
+          ],
+          "answer": 3,
+          "explanation": "A-II-6。",
+          "source": "knowledge:grammar-question-space（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-question-space-q3"
+        },
+        {
+          "prompt": "否定句要用到哪些表達？",
+          "choices": [
+            "否定詞和臉部表情",
+            "不需要",
+            "只有手指",
+            "只有聲音"
+          ],
+          "answer": 0,
+          "explanation": "A-III-3、Bc-II-3。",
+          "source": "knowledge:grammar-degree-negation（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-degree-negation-q1"
+        },
+        {
+          "prompt": "「這隻狗很瘦」的「很」屬於哪個語法點？",
+          "choices": [
+            "時式",
+            "否定",
+            "比較",
+            "狀態的程度"
+          ],
+          "answer": 3,
+          "explanation": "A-III-2。",
+          "source": "knowledge:grammar-degree-negation（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-degree-negation-q2"
+        },
+        {
+          "prompt": "課綱說疑問句、否定句要靠什麼表達？",
+          "choices": [
+            "聲音",
+            "書寫",
+            "臉部表情",
+            "指拼"
+          ],
+          "answer": 2,
+          "explanation": "Bc-II-3。",
+          "source": "knowledge:grammar-degree-negation（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-degree-negation-q3"
+        },
+        {
+          "prompt": "「我會游泳」表達的是？",
+          "choices": [
+            "能力",
+            "過去",
+            "條件",
+            "比較"
+          ],
+          "answer": 0,
+          "explanation": "A-III-4。",
+          "source": "knowledge:grammar-modality（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-modality-q1"
+        },
+        {
+          "prompt": "「也許明天會下雨」表達說話者對訊息？",
+          "choices": [
+            "非常確定",
+            "不太確定",
+            "完全否定",
+            "沒有態度"
+          ],
+          "answer": 1,
+          "explanation": "肯定程度。",
+          "source": "knowledge:grammar-modality（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-modality-q2"
+        },
+        {
+          "prompt": "A-III-4 的三項內容，不包括？",
+          "choices": [
+            "比較",
+            "義務",
+            "能力",
+            "訊息的肯定程度"
+          ],
+          "answer": 0,
+          "explanation": "比較是 A-V-2。",
+          "source": "knowledge:grammar-modality（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-modality-q3"
+        },
+        {
+          "prompt": "「我昨天去看電影」的時間是？",
+          "choices": [
+            "現在",
+            "過去",
+            "沒有時間",
+            "未來"
+          ],
+          "answer": 1,
+          "explanation": "A-III-5。",
+          "source": "knowledge:grammar-tense（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-tense-q1"
+        },
+        {
+          "prompt": "「我們明年要結婚了」的時間是？",
+          "choices": [
+            "不確定",
+            "現在",
+            "過去",
+            "未來"
+          ],
+          "answer": 3,
+          "explanation": "A-III-5。",
+          "source": "knowledge:grammar-tense（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-tense-q2"
+        },
+        {
+          "prompt": "A-III-5 的內容是？",
+          "choices": [
+            "條件和假設",
+            "事件的起始",
+            "過去、現在、未來的事件時間",
+            "狀態改變"
+          ],
+          "answer": 2,
+          "explanation": "課綱。",
+          "source": "knowledge:grammar-tense（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-tense-q3"
+        },
+        {
+          "prompt": "「事件的時間順序」是第幾階段的內容？",
+          "choices": [
+            "第四階段",
+            "第五階段",
+            "第二階段",
+            "第一階段"
+          ],
+          "answer": 0,
+          "explanation": "A-IV-2。",
+          "source": "knowledge:grammar-suggest-order（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-suggest-order-q1"
+        },
+        {
+          "prompt": "「建議與意見」在課綱的哪一類？",
+          "choices": [
+            "A 語言功能",
+            "B-b 社會",
+            "B-c 聾人文化",
+            "B-a 個人"
+          ],
+          "answer": 0,
+          "explanation": "A-IV-1。",
+          "source": "knowledge:grammar-suggest-order（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-suggest-order-q2"
+        },
+        {
+          "prompt": "說一件事的先後，要依什麼順序？",
+          "choices": [
+            "筆畫順序",
+            "隨便",
+            "字母順序",
+            "事件發生的順序"
+          ],
+          "answer": 3,
+          "explanation": "時間順序。",
+          "source": "knowledge:grammar-suggest-order（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-suggest-order-q3"
+        },
+        {
+          "prompt": "指示詞包括哪些？",
+          "choices": [
+            "空間、時間、人稱",
+            "只有時間",
+            "只有人稱",
+            "都不是"
+          ],
+          "answer": 0,
+          "explanation": "A-IV-4。",
+          "source": "knowledge:grammar-cohesion（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-cohesion-q1"
+        },
+        {
+          "prompt": "「這裡」「那個」是什麼詞？",
+          "choices": [
+            "疑問詞",
+            "指示詞",
+            "時間詞",
+            "否定詞"
+          ],
+          "answer": 1,
+          "explanation": "指示詞。",
+          "source": "knowledge:grammar-cohesion（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-cohesion-q2"
+        },
+        {
+          "prompt": "A-IV-3 的主題是？",
+          "choices": [
+            "因果",
+            "比較",
+            "條件",
+            "語句銜接"
+          ],
+          "answer": 3,
+          "explanation": "課綱。",
+          "source": "knowledge:grammar-cohesion（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-cohesion-q3"
+        },
+        {
+          "prompt": "「他開始寫作業了」的重點是事件的？",
+          "choices": [
+            "起始",
+            "完成",
+            "否定",
+            "比較"
+          ],
+          "answer": 0,
+          "explanation": "A-IV-5。",
+          "source": "knowledge:grammar-aspect（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-aspect-q1"
+        },
+        {
+          "prompt": "「我吃飽了」的重點是事件的？",
+          "choices": [
+            "條件",
+            "起始",
+            "比較",
+            "完成"
+          ],
+          "answer": 3,
+          "explanation": "完成。",
+          "source": "knowledge:grammar-aspect（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-aspect-q2"
+        },
+        {
+          "prompt": "時式和時貌，哪個說事件進行到哪個階段？",
+          "choices": [
+            "時貌",
+            "兩個都不是",
+            "兩個都是",
+            "時式"
+          ],
+          "answer": 0,
+          "explanation": "時貌。",
+          "source": "knowledge:grammar-aspect（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-aspect-q3"
+        },
+        {
+          "prompt": "「你變瘦了」表達的是？",
+          "choices": [
+            "狀態改變",
+            "條件",
+            "疑問",
+            "否定"
+          ],
+          "answer": 0,
+          "explanation": "A-V-1。",
+          "source": "knowledge:grammar-change（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-change-q1"
+        },
+        {
+          "prompt": "「狀態改變」是第幾階段？",
+          "choices": [
+            "第二階段",
+            "第三階段",
+            "第一階段",
+            "第五階段"
+          ],
+          "answer": 3,
+          "explanation": "A-V-1。",
+          "source": "knowledge:grammar-change（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-change-q2"
+        },
+        {
+          "prompt": "「這隻狗很瘦」和「你變瘦了」的差別是？",
+          "choices": [
+            "後者是疑問",
+            "前者是否定",
+            "完全一樣",
+            "前者說程度，後者說改變"
+          ],
+          "answer": 3,
+          "explanation": "見課綱。",
+          "source": "knowledge:grammar-change（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-change-q3"
+        },
+        {
+          "prompt": "比較句常用什麼當語法空間？",
+          "choices": [
+            "身體的左右兩側",
+            "只用桌面",
+            "只用嘴巴",
+            "身體的上下"
+          ],
+          "answer": 0,
+          "explanation": "Bc-I-3。",
+          "source": "knowledge:grammar-compare（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-compare-q1"
+        },
+        {
+          "prompt": "比較的兩個東西，一般怎麼放？",
+          "choices": [
+            "都放正前方",
+            "不用放",
+            "都放頭上",
+            "一個左側、一個右側"
+          ],
+          "answer": 3,
+          "explanation": "左右兩側。",
+          "source": "knowledge:grammar-compare（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-compare-q2"
+        },
+        {
+          "prompt": "A-V-2 的主題是？",
+          "choices": [
+            "因果",
+            "建議",
+            "條件",
+            "事物比較"
+          ],
+          "answer": 3,
+          "explanation": "課綱。",
+          "source": "knowledge:grammar-compare（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-compare-q3"
+        },
+        {
+          "prompt": "「因果關係」是課綱哪一個條目？",
+          "choices": [
+            "A-I-3",
+            "A-IV-3",
+            "A-V-3",
+            "A-III-3"
+          ],
+          "answer": 2,
+          "explanation": "A-V-3。",
+          "source": "knowledge:grammar-cause-condition（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-cause-condition-q1"
+        },
+        {
+          "prompt": "「如果」類的句子，屬於？",
+          "choices": [
+            "比較",
+            "狀態改變",
+            "條件與假設",
+            "時貌"
+          ],
+          "answer": 2,
+          "explanation": "A-V-4。",
+          "source": "knowledge:grammar-cause-condition（https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt）",
+          "id": "kb-grammar-cause-condition-q2"
+        },
+        {
+          "prompt": "條件句的具體比法要以什麼為準？",
+          "choices": [
+            "中正辭典文字說明",
+            "猜測",
+            "聽人朋友",
+            "隨意"
+          ],
+          "answer": 0,
+          "explanation": "辭典。",
+          "source": "knowledge:grammar-cause-condition（https://twtsl.ccu.edu.tw/）",
+          "id": "kb-grammar-cause-condition-q3"
+        }
+      ]
+    }
+  ],
+  "source": "knowledge:60–69（各題 source 指向文章與出處）",
+  "reviewed": false
+}

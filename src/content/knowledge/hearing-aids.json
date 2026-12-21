@@ -1,0 +1,90 @@
+{
+  "id": "hearing-aids",
+  "title": "聽覺輔具：助聽器與人工電子耳",
+  "topic": "technology",
+  "summary": "種類與功能",
+  "curriculum": [
+    "Bc-I-4",
+    "Bc-III-3"
+  ],
+  "exams": [
+    "grade-c",
+    "grade-b",
+    "teach"
+  ],
+  "sections": [
+    {
+      "heading": "助聽器",
+      "paragraphs": [
+        "助聽器把聲音放大。",
+        "診斷為感音型聽損的孩子，要及早選配助聽器、做聽能復健。"
+      ],
+      "source": [
+        "https://atrc.aihsin.ntpc.gov.tw/Download/eform/9/【報告書】編號09-助聽器.pdf",
+        "https://epaper.ntuh.gov.tw/health/201504/pdf/兒童聽損之症狀與治療.pdf"
+      ],
+      "sourceLabel": "輔具評估報告書（助聽器）；台大醫院衛教"
+    },
+    {
+      "heading": "人工電子耳",
+      "paragraphs": [
+        "人工電子耳要手術植入，把聲音轉成電訊號刺激聽神經。",
+        "申請前要做聽力評估和影像檢查，術後要做聽能語言復健。"
+      ],
+      "source": "https://atrc.aihsin.ntpc.gov.tw/Download/eform/13/【報告書】編號26-人工電子耳含術後聽能語言復健計畫書(含附件).pdf",
+      "sourceLabel": "輔具評估報告書（人工電子耳含術後復健計畫）"
+    },
+    {
+      "heading": "輔具不等於「治好」",
+      "paragraphs": [
+        "戴了輔具，仍然可能需要手語、字幕或聽打。",
+        "尊重當事人自己的選擇。"
+      ],
+      "source": "https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt",
+      "sourceLabel": "課綱 Bc-III-3「聾人的需求」、Ba-IV-2「尊重與平等」"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "哪一種輔具需要手術植入？",
+      "choices": [
+        "助聽器",
+        "閃光門鈴",
+        "人工電子耳",
+        "字幕"
+      ],
+      "answer": 2,
+      "explanation": "人工電子耳。",
+      "source": "https://atrc.aihsin.ntpc.gov.tw/Download/eform/13/【報告書】編號26-人工電子耳含術後聽能語言復健計畫書(含附件).pdf",
+      "id": "hearing-aids-q1"
+    },
+    {
+      "prompt": "助聽器的主要功能是？",
+      "choices": [
+        "取代手語",
+        "放大聲音",
+        "翻譯手語",
+        "手術植入"
+      ],
+      "answer": 1,
+      "explanation": "放大聲音。",
+      "source": "https://atrc.aihsin.ntpc.gov.tw/Download/eform/9/【報告書】編號09-助聽器.pdf",
+      "id": "hearing-aids-q2"
+    },
+    {
+      "prompt": "戴了聽覺輔具以後，哪個說法比較正確？",
+      "choices": [
+        "聽力完全恢復",
+        "一定不需要任何協助",
+        "有時仍需要手語、字幕等協助",
+        "不能再學手語"
+      ],
+      "answer": 2,
+      "explanation": "輔具不等於治好。",
+      "source": "https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt",
+      "id": "hearing-aids-q3"
+    }
+  ],
+  "reviewed": false,
+  "notes": "查證日期 2026-12-21。"
+}

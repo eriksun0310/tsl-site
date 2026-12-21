@@ -1,0 +1,92 @@
+{
+  "id": "access-tech",
+  "title": "無障礙資訊與輔助科技",
+  "topic": "technology",
+  "summary": "字幕、聽打、視訊、導聾犬、手語辨識",
+  "curriculum": [
+    "Bc-I-4",
+    "Bc-III-3",
+    "Bc-V-3",
+    "Bc-V-4",
+    "Bb-V-1"
+  ],
+  "exams": [
+    "grade-c",
+    "grade-b",
+    "teach"
+  ],
+  "sections": [
+    {
+      "heading": "公共資訊無障礙",
+      "paragraphs": [
+        "各級主管機關要辦理公共資訊無障礙、輔助科技設備及服務。",
+        "網路、廣播、電視等要提供視、聽、語功能障礙者可用的輔助措施。"
+      ],
+      "source": [
+        "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=52"
+      ],
+      "sourceLabel": "身心障礙者權益保障法第 52 條"
+    },
+    {
+      "heading": "導聾犬",
+      "paragraphs": [
+        "合格導聾犬可以陪同聽覺障礙者進出公共場所，不得拒絕或收費。",
+        "他人不得任意觸摸、餵食、干擾。"
+      ],
+      "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=60",
+      "sourceLabel": "身權法第 60 條"
+    },
+    {
+      "heading": "手語視訊與辨識",
+      "paragraphs": [
+        "課綱列有手語視訊翻譯服務、手語辨識。",
+        "科技倫理：錄影前要告知當事人，也要想科技對手語文化的利弊。"
+      ],
+      "source": "https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt",
+      "sourceLabel": "課綱 Bc-I-4、Bc-V-3、Bc-V-4"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "錄下別人的手語影片前，應該先做什麼？",
+      "choices": [
+        "直接上傳",
+        "刪掉聲音",
+        "等朋友同意",
+        "告知當事人"
+      ],
+      "answer": 3,
+      "explanation": "課綱 Bc-V-4。",
+      "source": "https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt",
+      "id": "access-tech-q1"
+    },
+    {
+      "prompt": "合格導聾犬進餐廳，店家可以？",
+      "choices": [
+        "不能拒絕或收費",
+        "要求留在門外",
+        "收清潔費",
+        "要求簽切結書"
+      ],
+      "answer": 0,
+      "explanation": "身權法第 60 條。",
+      "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=60",
+      "id": "access-tech-q2"
+    },
+    {
+      "prompt": "「手語視訊翻譯」屬於哪一類內容？",
+      "choices": [
+        "網路產業與科技",
+        "天氣",
+        "家庭生活",
+        "運動"
+      ],
+      "answer": 0,
+      "explanation": "Bc-V-3。",
+      "source": "https://www.naer.edu.tw/upload/1/9/doc/3393/十二年國民基本教育課程綱要語文領域-臺灣手語-發布版.odt",
+      "id": "access-tech-q3"
+    }
+  ],
+  "reviewed": false,
+  "notes": "法令：查證日期 2026-12-21。"
+}
