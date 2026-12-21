@@ -56,6 +56,7 @@ export function ButtonLink({
   iconOnly?: boolean;
   children?: ReactNode;
   'aria-label'?: string;
+  'data-testid'?: string;
 }) {
   return (
     <Link to={to} className={btnClass(variant, undefined, iconOnly)} {...rest}>
@@ -177,4 +178,17 @@ export function SectionTitle({ children, id }: { children: ReactNode; id?: strin
 
 export function Muted({ children, small }: { children: ReactNode; small?: boolean }) {
   return <p style={{ color: tokens.color.muted, fontSize: small ? tokens.font.size.small : undefined }}>{children}</p>;
+}
+
+/* ---------- 收起來的備註 ---------- */
+
+/** 辭典原文很長的 notes：預設收起來，點開才看（不是給學的人讀的主要內容） */
+export function CollapsedNotes({ notes, title = '審稿備註' }: { notes?: string; title?: string }) {
+  if (!notes) return null;
+  return (
+    <details className="tsl-notes" data-testid="collapsed-notes">
+      <summary>{title}</summary>
+      <p style={{ color: tokens.color.muted, fontSize: tokens.font.size.small, whiteSpace: 'pre-wrap' }}>{notes}</p>
+    </details>
+  );
 }

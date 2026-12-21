@@ -6,9 +6,10 @@ import { Link } from 'react-router-dom';
 import { useProgress, useServices } from '@/app/services';
 import { tokens } from '@/design/tokens';
 import { ROUTE_LABELS } from '@/contracts/content';
-import type { Lesson, LessonId, UnitId } from '@/contracts/content';
+import type { ExamSet, Lesson, LessonId, UnitId } from '@/contracts/content';
+import type { RoutePlan } from '@/contracts/routes';
 import { paths } from '@/contracts/paths';
-import type { LessonStatus } from '@/contracts/progress';
+import type { LessonStatus, ProgressSnapshot } from '@/contracts/progress';
 import { ButtonLink, Muted, ProgressBar, SectionTitle } from '@/components/basics';
 import { Icon } from '@/components/Icon';
 import { NavPage, PageTitle } from '@/components/layout';
@@ -108,7 +109,7 @@ export function HomePage() {
             <PageTitle display>可以考畢業考了</PageTitle>
             {plan && (
               <div>
-                <ButtonLink to={paths.exam(plan.graduationExamId)} variant="primary">
+                <ButtonLink to={paths.exam(plan.graduationExamId)} variant="primary" data-testid="home-graduation">
                   去考畢業考
                 </ButtonLink>
               </div>
@@ -147,13 +148,28 @@ export function HomePage() {
           )}
         </div>
         <div className="tsl-stat">
-          <span style={{ color: tokens.color.muted, fontSize: tokens.font.size.small }}>目標：{snapshot.goal ? ROUTE_LABELS[snapshot.goal] : '還沒選'}</span>
+          <span data-testid="home-goal" style={{ color: tokens.color.muted, fontSize: tokens.font.size.small }}>目標：{snapshot.goal ? ROUTE_LABELS[snapshot.goal] : '還沒選'}</span>
           <span style={{ fontSize: tokens.font.size.stat, fontWeight: tokens.font.weight.bold }}>
             {completed} / {lessons.length} 課
           </span>
           <ProgressBar value={lessons.length ? completed / lessons.length : 0} label="路線進度" />
+          {plan && (
+            <span data-testid="home-daily" style={{ fontSize: tokens.font.size.small, color: tokens.color.muted }}>
+              每天 {plan.dailyMinutes} 分鐘，複習 {plan.dailyReviewSize} 題
+            </span>
+          )}
         </div>
       </section>
+
+      {plan && (
+        <ExamsSection
+          plan={plan}
+          showGraduation={!!current}
+          remaining={lessons.length - completed}
+          mocks={content.bundle.exams.filter((e) => e.kind === 'mock' && e.routeId === plan.route.id)}
+          record={snapshot.exams}
+        />
+      )}
 
       {units.map((u) => {
         const unit = content.getUnit(u.id);
@@ -186,6 +202,63 @@ export function HomePage() {
         );
       })}
     </NavPage>
+  );
+}
+
+/** 畢業考入口（路線課沒上完時寫原因）和模擬題（A12） */
+function ExamsSection({
+  plan,
+  showGraduation,
+  remaining,
+  mocks,
+  record,
+}: {
+  plan: RoutePlan;
+  showGraduation: boolean;
+  remaining: number;
+  mocks: ExamSet[];
+  record: ProgressSnapshot['exams'];
+}) {
+  const grad = record[plan.graduationExamId];
+  if (!showGraduation && mocks.length === 0) return null;
+  return (
+    <section aria-labelledby="exams-title" data-testid="home-exams" style={{ display: 'flex', flexDirection: 'column' }}>
+      <div style={{ paddingBottom: tokens.space.md }}>
+        <SectionTitle id="exams-title">考試</SectionTitle>
+      </div>
+      <ul style={{ listStyle: 'none', padding: 0, borderTop: `1px solid ${tokens.color.line}` }}>
+        {showGraduation && (
+          <li data-testid="home-graduation-row" data-unlocked={plan.graduationUnlocked}>
+            {plan.graduationUnlocked ? (
+              <Link className="tsl-maprow" to={paths.exam(plan.graduationExamId)} data-testid="home-graduation">
+                <Icon name="flag" size={tokens.icon.sm} />
+                <span style={{ flex: 1, fontWeight: tokens.font.weight.bold }}>畢業考</span>
+                <span style={{ color: tokens.color.accent, fontSize: tokens.font.size.small }}>{grad?.passedAt ? '已過關' : '可以考了'}</span>
+              </Link>
+            ) : (
+              <div className="tsl-maprow" aria-disabled="true" style={{ color: tokens.color.muted }}>
+                <Icon name="lock" size={tokens.icon.sm} />
+                <span style={{ flex: 1 }}>畢業考</span>
+                <span style={{ fontSize: tokens.font.size.small }} data-testid="home-graduation-reason">
+                  路線的課全部完成才開，還差 {remaining} 課
+                </span>
+              </div>
+            )}
+          </li>
+        )}
+        {mocks.map((e) => (
+          <li key={e.id} data-testid="home-mock" data-exam={e.id}>
+            <Link className="tsl-maprow" to={paths.exam(e.id)}>
+              <Icon name="target" size={tokens.icon.sm} />
+              <span style={{ flex: 1 }}>{e.title}</span>
+              <span style={{ color: record[e.id]?.passedAt ? tokens.color.accent : tokens.color.muted, fontSize: tokens.font.size.small }}>
+                模擬題{record[e.id]?.passedAt ? '・已過關' : ''}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

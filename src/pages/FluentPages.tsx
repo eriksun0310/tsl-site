@@ -136,7 +136,7 @@ function LadderPractice({ sentences, onExit }: { sentences: Sentence[]; onExit: 
   );
   const currentId = queue.find((id) => !handled.includes(id));
   const sentence = sentences.find((s) => s.id === currentId);
-  const speed = sentence ? routes.nextLadderSpeed(snapshot, sentence.id) : null;
+  const speed = sentence ? (routes.nextLadderSpeed(snapshot, sentence.id) ?? 'natural') : null;
   const done = !sentence || !speed;
 
   return (
@@ -160,7 +160,7 @@ function LadderPractice({ sentences, onExit }: { sentences: Sentence[]; onExit: 
         </>
       ) : (
         <LadderQuestion
-          key={`${sentence.id}-${speed}`}
+          key={sentence.id}
           sentence={sentence}
           speed={speed}
           others={sentences.filter((s) => s.id !== sentence.id)}
@@ -173,7 +173,7 @@ function LadderPractice({ sentences, onExit }: { sentences: Sentence[]; onExit: 
 
 function LadderQuestion({
   sentence,
-  speed,
+  speed: startSpeed,
   others,
   onNext,
 }: {
@@ -183,6 +183,8 @@ function LadderQuestion({
   onNext: () => void;
 }) {
   const services = useServices();
+  // 這題問的速度在開始時定下來；答對記錄後下一階不能讓這題重來
+  const [speed] = useState<Speed>(startSpeed);
   const recordSpeedLadder = useProgress((s) => s.recordSpeedLadder);
   const playback = usePlayback(true);
   const item = useMemo(() => toPlayback(services, sentence), [services, sentence]);
@@ -365,24 +367,14 @@ function DialogueSession({ dialogue }: { dialogue: Dialogue }) {
   const machine = routes.dialogue;
   const [round, setRound] = useState(0);
   const [state, setState] = useState<DialogueState>(() => machine.start(dialogue));
-  const [showZh, setShowZh] = useState(false);
-  const playback = usePlayback(true);
   const recorded = useRef(false);
 
   const sentence = state.sentenceId ? content.getSentence(state.sentenceId) : undefined;
-  const item = useMemo(() => (sentence ? toPlayback(services, sentence) : null), [services, sentence]);
   const turn = dialogue.turns[state.turnIndex];
   const total = dialogue.turns.length;
   const done = state.phase === 'done';
   const passed = done && machine.isPassed(state);
   const unitReady = q.unitStatus(snapshot, content, dialogue.unit) === 'completed';
-
-  // 換一輪：從頭播、先不顯示中文
-  useEffect(() => {
-    playback.reset(true);
-    setShowZh(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.turnIndex, state.phase, round]);
 
   // 整段結束：記一次紀錄
   useEffect(() => {
@@ -436,7 +428,6 @@ function DialogueSession({ dialogue }: { dialogue: Dialogue }) {
 
   const partner = state.phase === 'partner';
   const prompt = state.phase === 'me-prompt';
-  const reveal = state.phase === 'me-reveal';
   return (
     <FocusPage {...back} progress={state.turnIndex / total} progressText={`第 ${state.turnIndex + 1} 輪，共 ${total} 輪`} width={tokens.layout.narrowWidth}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: tokens.space.xs }}>
@@ -452,6 +443,43 @@ function DialogueSession({ dialogue }: { dialogue: Dialogue }) {
         </div>
       )}
 
+      {sentence && (
+        <TurnBody
+          key={`${round}-${state.turnIndex}-${state.phase}`}
+          sentence={sentence}
+          phase={state.phase}
+          hint={turn?.hint}
+          onAdvance={() => setState(machine.advance(state, dialogue))}
+          onRate={rate}
+        />
+      )}
+    </FocusPage>
+  );
+}
+
+/** 一輪的內容。每輪（換 key）重新掛上，播放和「看中文」都從頭開始 */
+function TurnBody({
+  sentence,
+  phase,
+  hint,
+  onAdvance,
+  onRate,
+}: {
+  sentence: Sentence;
+  phase: DialogueState['phase'];
+  hint?: string;
+  onAdvance: () => void;
+  onRate: (r: SelfRating) => void;
+}) {
+  const services = useServices();
+  const playback = usePlayback(true);
+  const [showZh, setShowZh] = useState(false);
+  const item = useMemo(() => toPlayback(services, sentence), [services, sentence]);
+  const partner = phase === 'partner';
+  const prompt = phase === 'me-prompt';
+  const reveal = phase === 'me-reveal';
+  return (
+    <>
       {partner && (
         <>
           <Stage item={item} playback={playback} loop={false} views={['front']} showMineCaption={false} aspect={tokens.stage.quizAspect} label="對方" />
@@ -463,19 +491,19 @@ function DialogueSession({ dialogue }: { dialogue: Dialogue }) {
               看中文
             </Button>
           </div>
-          {showZh && sentence && <Notice>{sentence.zh}</Notice>}
+          {showZh && <Notice>{sentence.zh}</Notice>}
         </>
       )}
 
-      {prompt && sentence && (
+      {prompt && (
         <Card>
           <span style={{ color: tokens.color.muted, fontSize: tokens.font.size.small }}>請比出這句</span>
           <p style={{ fontSize: tokens.font.size.hero, fontWeight: tokens.font.weight.bold }}>{sentence.zh}</p>
-          {turn?.hint && <Muted>{turn.hint}</Muted>}
+          {hint && <Muted>{hint}</Muted>}
         </Card>
       )}
 
-      {reveal && sentence && (
+      {reveal && (
         <>
           <Stage item={item} playback={playback} loop={false} showMineCaption={false} aspect={tokens.stage.quizAspect} label="答案" />
           <div>
@@ -489,22 +517,22 @@ function DialogueSession({ dialogue }: { dialogue: Dialogue }) {
 
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: tokens.space.sm, flexWrap: 'wrap' }}>
         {partner && (
-          <Button variant="primary" onClick={() => setState(machine.advance(state, dialogue))} autoFocus>
+          <Button variant="primary" onClick={onAdvance} autoFocus>
             看懂了
           </Button>
         )}
         {prompt && (
-          <Button variant="primary" onClick={() => setState(machine.advance(state, dialogue))} autoFocus>
+          <Button variant="primary" onClick={onAdvance} autoFocus>
             比好了
           </Button>
         )}
         {reveal &&
           RATINGS.map((r) => (
-            <Button key={r.value} variant={r.value === 'good' ? 'primary' : 'secondary'} onClick={() => rate(r.value)}>
+            <Button key={r.value} variant={r.value === 'good' ? 'primary' : 'secondary'} onClick={() => onRate(r.value)}>
               {r.label}
             </Button>
           ))}
       </div>
-    </FocusPage>
+    </>
   );
 }

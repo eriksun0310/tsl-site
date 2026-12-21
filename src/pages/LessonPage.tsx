@@ -16,7 +16,7 @@ import { tokens } from '@/design/tokens';
 import type { Lesson, Sentence, Sign } from '@/contracts/content';
 import { paths } from '@/contracts/paths';
 import type { PlaybackItem } from '@/contracts/player';
-import { Button, ButtonLink, Muted, SectionTitle, SourceLink, UnreviewedBadge } from '@/components/basics';
+import { Button, ButtonLink, CollapsedNotes, Muted, SectionTitle, SourceLink, UnreviewedBadge } from '@/components/basics';
 import { HandednessToggle, PlaybackBar, WordTabs } from '@/components/controls';
 import { FocusPage, Notice } from '@/components/layout';
 import { Stage, usePlayback, usePlayerSettings } from '@/components/player';
@@ -201,7 +201,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
             <section style={{ display: 'flex', flexDirection: 'column', gap: tokens.space.md }}>
               <SectionTitle>這句的意思</SectionTitle>
               <p>{entry.sentence.literal ?? entry.sentence.zh}</p>
-              {entry.sentence.notes && <Muted small>{entry.sentence.notes}</Muted>}
+              <CollapsedNotes notes={entry.sentence.notes} />
             </section>
           )}
         </div>
@@ -266,6 +266,7 @@ function HowToSign({ sign }: { sign: Sign }) {
         ))}
       </dl>
       <SourceLink source={sign.source} label={sign.sourceLabel} />
+      <CollapsedNotes notes={sign.notes} />
     </section>
   );
 }

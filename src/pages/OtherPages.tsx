@@ -63,6 +63,7 @@ export function GoalPage() {
                 <button
                   type="button"
                   aria-pressed={selected}
+                  data-testid={`goal-option-${r}`}
                   className={`tsl-choice${selected ? ' tsl-choice--picked' : ''}`}
                   onClick={() => {
                     setGoal(r);
@@ -178,9 +179,11 @@ export function SettingsPage() {
       <PageTitle>設定</PageTitle>
       <Card>
         <SectionTitle>目標</SectionTitle>
-        <p>{goal ? ROUTE_LABELS[goal] : '還沒選'}</p>
+        <p data-testid="settings-goal">{goal ? ROUTE_LABELS[goal] : '還沒選'}</p>
         <div>
-          <ButtonLink to={paths.goal()}>換目標</ButtonLink>
+          <ButtonLink to={paths.goal()} data-testid="settings-change-goal">
+            換目標
+          </ButtonLink>
         </div>
       </Card>
       <Card>
@@ -195,13 +198,24 @@ export function SettingsPage() {
         <SectionTitle>進度檔</SectionTitle>
         <Muted small>進度存在這台電腦的瀏覽器。換電腦時先匯出，再到新電腦匯入。</Muted>
         <div style={{ display: 'flex', gap: tokens.space.sm, flexWrap: 'wrap' }}>
-          <Button variant="primary" onClick={download}>
+          <Button variant="primary" data-testid="settings-export" onClick={download}>
             匯出進度
           </Button>
-          <Button onClick={() => fileRef.current?.click()}>匯入進度</Button>
-          <input ref={fileRef} type="file" accept="application/json,.json" aria-label="選進度檔" hidden onChange={(e) => void upload(e.target.files?.[0])} />
+          <Button data-testid="settings-import" onClick={() => fileRef.current?.click()}>
+            匯入進度
+          </Button>
+          <input ref={fileRef} data-testid="settings-import-file" type="file" accept="application/json,.json" aria-label="選進度檔" hidden onChange={(e) => {
+              const input = e.target;
+              void upload(input.files?.[0]).then(() => {
+                input.value = '';
+              });
+            }} />
         </div>
-        {message && <Notice tone={message.tone}>{message.text}</Notice>}
+        {message && (
+          <div data-testid="settings-message" data-tone={message.tone}>
+            <Notice tone={message.tone}>{message.text}</Notice>
+          </div>
+        )}
       </Card>
     </NavPage>
   );

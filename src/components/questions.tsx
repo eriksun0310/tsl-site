@@ -19,7 +19,7 @@ import type {
 } from '@/contracts/quiz';
 import type { Speed, ViewId } from '@/contracts/player';
 import type { SignId } from '@/contracts/content';
-import { Button } from './basics';
+import { Button, Muted } from './basics';
 import { Icon } from './Icon';
 import { Stage, resolveAnimation, usePlayback, usePlayerSettings } from './player';
 
@@ -292,6 +292,9 @@ function SelfCheckView({
         <Icon name="hand" size={tokens.icon.lg} />
         <span style={{ fontSize: tokens.font.size.hero, fontWeight: tokens.font.weight.bold }}>{question.target}</span>
       </div>
+      {question.type === 'practical' && question.timeLimitSec && (
+        <Muted small>建議在 {question.timeLimitSec} 秒內比完。</Muted>
+      )}
       {question.type === 'practical' && (
         <ul style={{ paddingLeft: tokens.space.xl, color: tokens.color.muted }}>
           {question.rubric.map((r) => (
