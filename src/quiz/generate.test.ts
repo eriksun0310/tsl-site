@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import type { QuestionType } from '@/contracts/content';
 import type { Question } from '@/contracts/quiz';
 import { QUIZ_RULES } from '@/contracts/quiz';
 import { DAY_MS, createSeededRng } from '@/contracts/runtime';
@@ -65,8 +64,8 @@ describe('課後小考', () => {
   });
 
   it('題型有開始的課：1-1 不出找錯、看句子、排順序；1-3 不出排順序', () => {
-    const early = new Set<QuestionType>();
-    const mid = new Set<QuestionType>();
+    const early = new Set<Question['type']>();
+    const mid = new Set<Question['type']>();
     for (let seed = 1; seed <= 30; seed++) {
       typesOf(generateQuiz({ kind: 'lesson', lessonId: '1-1' }, makeCtx({ seed })).questions).forEach((t) => early.add(t));
       typesOf(generateQuiz({ kind: 'lesson', lessonId: '1-3' }, makeCtx({ seed })).questions).forEach((t) => mid.add(t));
