@@ -45,6 +45,10 @@ export default defineConfig({
   testDir: 'tests',
   testMatch: ['smoke/**/*.spec.ts', 'e2e/**/*.spec.ts', 'visual/**/*.spec.ts'],
   fullyParallel: true,
+  // 多個 session 同時跑時機器負載很高（load 15 以上），worker 太多會讓 dev server 第一次編譯逾時
+  workers: process.env.E2E_WORKERS ? Number(process.env.E2E_WORKERS) : 4,
+  // 預設 30 秒在高負載下不夠（冒煙測試第一次 page.goto 就要等 dev server 編譯）
+  timeout: 90_000,
   retries: 0,
   reporter: [['list']],
   use: {
