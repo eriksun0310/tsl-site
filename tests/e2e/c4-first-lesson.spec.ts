@@ -11,6 +11,9 @@ import { expect, test } from '@playwright/test';
 import { DAY1, DAY_MS, lessonStatus, open, primary, savedSnapshot, studyLesson, takeQuiz, waitSaved } from './helpers';
 
 test.describe.configure({ mode: 'serial' });
+// 整段是幾十個換頁、作答步驟，還有 3D 角色載入；Playwright 預設每個測試 30 秒不夠用
+// （單一步驟沒有變慢，是總和超過）。每一步的等待仍是預設的 expect 逾時。
+test.describe.configure({ timeout: 180_000 });
 
 test('C4 第 1 段：選目標 → 0-1 → 1-1 → 小考過 → 解鎖 1-2 → 重新整理還在 → 每日複習', async ({ page }) => {
   const errors: string[] = [];
