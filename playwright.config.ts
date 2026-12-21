@@ -60,7 +60,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npx vite --port ${PORT} --strictPort`,
+    // --bypass-lock：Vite 預設同一個專案只准一個 dev server；測試用自己的 port，不跟開發中的 5173 衝突
+    command: `npx vite --port ${PORT} --strictPort --bypass-lock`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
     timeout: 60_000,

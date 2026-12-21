@@ -6,7 +6,8 @@ S1–S5 同時開工的唯一依據。要改介面寫在自己的 `sessions/S*.s
 | 檔案 | 內容 | 誰實作 | 誰用 |
 |---|---|---|---|
 | `runtime.ts` | `Clock`（`systemClock`、`createFakeClock`）、`Rng`（`createSeededRng`、`shuffle`）、`dateKey`（台灣時間切日）、`FrameClock`（`createRafFrameClock`、`createManualFrameClock`） | S0 | 全部 |
-| `content.ts` | Sign、Pose（HandPose／HandKeyframe／SignMotion）、Sentence、Lesson、Unit、Route、ExamSet、Dialogue 的 zod schema；`CONTENT_LAYOUT`、`assembleContentBundle`、`ContentRepository`、`createContentRepository` | S5 寫資料 | S1、S2、S3、S4 |
+| `content.ts` | Sign、Pose（HandPose／HandKeyframe／SignMotion）、Sentence、Lesson、Unit、Route、ExamSet、Dialogue、KnowledgeArticle 的 zod schema；`CONTENT_LAYOUT`、`assembleContentBundle`、`ContentRepository`（動態載入）、`createContentRepository`、`spellText`、出處輔助 `sourcesOf` 等 | S5 寫資料 | S1、S2、S3、S4 |
+| `curriculum.ts` | 課綱學習內容 74 條、教育部 14 主題、六十基本手勢／注音／字母／數字名單（純資料） | S0b | 內容 session、覆蓋率腳本 |
 | `pose-helpers.ts` | `REST_POSE`、`HANDSHAPES`、`buildSimpleSignMotion`（原型 build()）、`lerpHandPose`、`mirrorHandPose`、`checkMotionTiming` | S0 | S1、S4、S5 |
 | `fixtures.ts` | 範例內容 `FIXTURE_BUNDLE`：我／你／他（原型姿勢）＋ 1-2～1-4 待查詞 | S0 | 測試、stub |
 | `player.ts` | `SignPlayer`（命令式）、`SignPlayerView`（React）、`PlaybackItem`、速度、視角、慣用手、表情、事件、`CreateErrorVariant`、`PlayerModule` | S1（`src/player/index.ts` 匯出 `playerModule`） | S2、S3、S4 |
@@ -35,3 +36,26 @@ S1–S5 同時開工的唯一依據。要改介面寫在自己的 `sessions/S*.s
 `units.json`、`routes.json`、`lessons/<id>.json`（一課一檔）、`signs/*.json`（Sign[]，依單元分檔）、
 `sentences/*.json`（Sentence[]）、`exams/<id>.json`、`dialogues/*.json`（Dialogue[]）。
 `npm run validate-content` 檢查；`npx tsx scripts/validate-content.ts --strict` 是最終驗收模式。
+
+## 第 3 波擴充（S0b，2026-12-21）
+
+分工見 `sessions/WAVE3.md`。舊的 220 詞、53 課不用改就能用（新欄位都有預設值）。
+
+| 項目 | 怎麼寫 |
+|---|---|
+| 基礎手勢 | `Sign.kind`：`word`（預設）／`handshape`／`zhuyin`／`letter`／`number`；非 word 要寫 `symbol`（= `curriculum.ts` 名單裡的名稱）。一課最多 10 個，可加 `Lesson.fingerspell` 指拼練習詞 |
+| 基礎手勢題型 | `handshape-name`（看手形選名稱）、`name-handshape`（看名稱選手形）、`fingerspell`（指拼）；`AnimationRef` 多了 `{ kind: 'spelling', signIds, text }` |
+| 知識課 | `knowledge/<id>.json` 一篇 `KnowledgeArticle`（段落＋至少 3 題選擇題，每段要有 `source`）；課寫 `kind: 'knowledge'`＋`knowledgeId`；錯題本項目 `knowledge:<文章>/<題>` |
+| 學習階段 | `Unit.stage` 多了 `stage-4`、`stage-5`；`Unit.track`：`core`／`basics`／`vocab`／`knowledge` |
+| 課綱條目 | `Unit.curriculum`、`Lesson.curriculum`、`KnowledgeArticle.curriculum`：例 `["A-V-2"]` |
+| 出處 | `Sign.source` 可以是陣列（中正連結放第一個、教育部連結並列）；`Sign.moeCategory`、`moeLevel` |
+| 編號 | 單元 0–999，區段見 `UNIT_ID_RANGES`、`VOCAB_UNIT_RANGES`；課 id 例 `120-3` |
+| 分檔 | 單元可以寫在 `units/*.json`（各 session 各一檔）；詞句檔名一定要 `unit-<N>[-任意].json`，內容要屬於單元 N |
+
+### 動態載入
+
+- 首頁只打包「目錄」（units、lessons、routes、exams、dialogues）；詞、句子依單元切 chunk，知識文章用到才載。
+- `getSign`／`getSentence`／`getKnowledge` 仍是同步，但只查已載入的。要用之前先 `await loadThrough(lessonId)`、`ensureSigns(ids)`、`ensureSentences(ids, { withSigns })`、`loadKnowledge(id)`。
+- 網站裡 `src/app/content-gate.tsx` 在換頁時依網址載好（各頁需求：`lessonNeed`、`progressNeed`、`examNeed`…），**頁面和出題器不用 await**。新頁面要用詞句的話，在 `src/app/router.tsx` 包一層 `ContentGate` 並寫它的需求函式。
+- 測試、腳本：`createContentRepository(bundle)` 不給 loaders = 全部已載入；用真內容（`@/content`）的測試先 `await content.loadAll()`。
+- `npm run coverage` 產生 `sessions/COVERAGE.md`。

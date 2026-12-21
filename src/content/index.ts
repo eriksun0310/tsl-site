@@ -2,7 +2,7 @@
  * 內容模組（S5 擁有內容檔；這個載入檔由 S0b 在第 3 波改成動態載入）。
  *
  * 兩層（見 src/contracts/content.ts 第八節）：
- * 1. 目錄（一開始就打包進首頁）：units.json、routes.json、lessons/、exams/、dialogues/。
+ * 1. 目錄（一開始就打包進首頁）：units.json、units/、routes.json、lessons/、exams/、dialogues/。
  * 2. 依單元動態載入：signs/unit-<N>*.json、sentences/unit-<N>*.json（每個檔案 Vite 會切成自己的 chunk）；
  *    知識文章 knowledge/<id>.json 用到才載。
  * 頁面不用自己 await：src/app/content-gate.tsx 換頁時依網址先載好。
@@ -14,7 +14,7 @@ import { assembleContentBundle, createContentRepository, unitOfContentFile } fro
 import { FIXTURE_BUNDLE } from '@/contracts/fixtures';
 
 /** 目錄：一開始就載 */
-const catalogModules = import.meta.glob(['./units.json', './routes.json', './lessons/*.json', './exams/*.json', './dialogues/*.json'], {
+const catalogModules = import.meta.glob(['./units.json', './units/*.json', './routes.json', './lessons/*.json', './exams/*.json', './dialogues/*.json'], {
   eager: true,
   import: 'default',
 });

@@ -657,9 +657,30 @@ export const UNIT_ID_RANGES = {
   basics: [50, 59],
   /** 知識課：60–99 */
   knowledge: [60, 99],
-  /** 詞彙擴充：100–999（每個教育部主題分 50 號，見 sessions/WAVE3.md） */
+  /** 詞彙擴充：100–999（每個教育部主題 50 號，見 VOCAB_UNIT_RANGES） */
   vocab: [100, 999],
 } as const satisfies Record<string, readonly [number, number]>;
+
+/**
+ * 詞彙擴充單元（track = vocab）依教育部主題分的編號區段，每個主題 50 號。
+ * 詞彙單元的句子只能用「編號比較小的單元」教過的詞（核心 0–29 一定可以用）。
+ */
+export const VOCAB_UNIT_RANGES: Record<MoeCategory, readonly [number, number]> = {
+  人物: [100, 149],
+  '數字、日期': [150, 199],
+  飲食: [200, 249],
+  '動、植物、水果': [250, 299],
+  氣候: [300, 349],
+  '常用地名、國名': [350, 399],
+  日常用品: [400, 449],
+  教育: [450, 499],
+  '醫療、運動': [500, 549],
+  交通: [550, 599],
+  情緒: [600, 649],
+  法律: [650, 699],
+  資訊: [700, 749],
+  其他: [750, 799],
+};
 
 export const UnitSchema = z.object({
   id: UnitIdSchema,
@@ -888,7 +909,8 @@ export function emptyContentBundle(): ContentBundle {
  * 再交給 assembleContentBundle() 組起來。
  *
  * 一開始就載（目錄，首頁要用，要小）：
- * - units.json：Unit[]
+ * - units.json：Unit[]（第 1、2 波的單元 0–11）
+ * - units/*.json：Unit[]（第 3 波起，每個 session 各寫自己的檔，例 "units/basics.json"，避免同一個檔衝突）
  * - routes.json：Route[]
  * - lessons/*.json：每檔一個 Lesson，檔名 "1-4.json"
  * - exams/*.json：每檔一個 ExamSet
@@ -904,6 +926,7 @@ export function emptyContentBundle(): ContentBundle {
  */
 export const CONTENT_LAYOUT = {
   units: 'units.json',
+  unitFiles: 'units/',
   routes: 'routes.json',
   lessons: 'lessons/',
   signs: 'signs/',
@@ -966,7 +989,7 @@ export function assembleContentBundle(files: Record<string, unknown>): { bundle:
     const file = raw.replace(/^\.?\/?/, '');
     const data = files[raw];
     const inDir = (dir: string) => file.startsWith(dir) && file.endsWith('.json') && !file.slice(dir.length).includes('/');
-    if (file === CONTENT_LAYOUT.units) bundle.units.push(...(take(file, z.array(UnitSchema), data) ?? []));
+    if (file === CONTENT_LAYOUT.units || inDir(CONTENT_LAYOUT.unitFiles)) bundle.units.push(...(take(file, z.array(UnitSchema), data) ?? []));
     else if (file === CONTENT_LAYOUT.routes) bundle.routes.push(...(take(file, z.array(RouteSchema), data) ?? []));
     else if (inDir(CONTENT_LAYOUT.lessons)) {
       const l = take(file, LessonSchema, data);

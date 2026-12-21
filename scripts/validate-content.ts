@@ -44,7 +44,7 @@ const allErrors = [...parseErrors, ...issues.map((i) => `${i.file}${i.path}：${
 if (usingFixture) console.log('提醒：src/content/ 還沒有內容檔，先檢查 contracts 的範例內容。');
 console.log(
   `內容：${bundle.units.length} 單元、${bundle.lessons.length} 課、${bundle.signs.length} 詞、${bundle.sentences.length} 句、` +
-    `${bundle.routes.length} 路線、${bundle.exams.length} 考試、${bundle.dialogues.length} 對話${strict ? '（嚴格模式）' : ''}`,
+    `${bundle.routes.length} 路線、${bundle.exams.length} 考試、${bundle.dialogues.length} 對話、${bundle.knowledge.length} 知識文章${strict ? '（嚴格模式）' : ''}`,
 );
 for (const w of warnings) console.log(`  警告  ${w}`);
 for (const e of allErrors) console.log(`  錯誤  ${e}`);
