@@ -2,11 +2,12 @@
  * 首頁（GOAL A2）：目前的課、今日複習、錯題本、目標進度、單元地圖（鎖住／可上／完成）。
  * 主要按鈕只有一個：「繼續上課」（或「開始上課」）。
  */
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useProgress, useServices } from '@/app/services';
 import { tokens } from '@/design/tokens';
-import { ROUTE_LABELS } from '@/contracts/content';
-import type { ExamSet, Lesson, LessonId, UnitId } from '@/contracts/content';
+import { ROUTE_LABELS, STAGE_LABELS, UNIT_TRACK_LABELS } from '@/contracts/content';
+import type { ExamSet, Lesson, LessonId, Unit, UnitId, UnitTrack } from '@/contracts/content';
 import type { RoutePlan } from '@/contracts/routes';
 import { paths } from '@/contracts/paths';
 import type { LessonStatus, ProgressSnapshot } from '@/contracts/progress';
@@ -171,36 +172,14 @@ export function HomePage() {
         />
       )}
 
-      {units.map((u) => {
-        const unit = content.getUnit(u.id);
-        const status = q.unitStatus(snapshot, content, u.id);
-        return (
-          <section key={u.id} aria-labelledby={`unit-${u.id}`} style={{ display: 'flex', flexDirection: 'column' }}>
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'baseline',
-                flexWrap: 'wrap',
-                gap: tokens.space.sm,
-                paddingBottom: tokens.space.md,
-              }}
-            >
-              <SectionTitle id={`unit-${u.id}`}>
-                單元 {u.id}　{unit?.title ?? ''}
-              </SectionTitle>
-              <span style={{ color: tokens.color.muted, fontSize: tokens.font.size.small }}>
-                {status === 'locked' ? '前面的單元過了才會開' : u.id === current?.unit ? '小考答對 80% 才會開下一課' : status === 'completed' ? '已完成' : ''}
-              </span>
-            </div>
-            <ol style={{ listStyle: 'none', padding: 0, borderTop: `1px solid ${tokens.color.line}` }}>
-              {u.lessons.map((l) => (
-                <MapRow key={l.id} lesson={l} status={access.get(l.id)?.status ?? 'locked'} current={l.id === current?.id} />
-              ))}
-            </ol>
-          </section>
-        );
-      })}
+      <UnitMap
+        units={units}
+        currentUnit={current?.unit ?? null}
+        currentLesson={current?.id ?? null}
+        access={access}
+        getUnit={(id) => content.getUnit(id)}
+        unitStatus={(id) => q.unitStatus(snapshot, content, id)}
+      />
     </NavPage>
   );
 }
@@ -284,5 +263,203 @@ function MapRow({ lesson, status, current }: { lesson: Lesson; status: LessonSta
         </Link>
       )}
     </li>
+  );
+}
+
+/* ================================================================
+ * 單元地圖：依 track 分區（主線、基礎手勢、知識、詞彙擴充），可收合
+ * ================================================================ */
+
+type MapUnit = { id: UnitId; lessons: Lesson[] };
+
+/** 地圖上的區段順序：主線、基礎手勢、知識、詞彙擴充 */
+const TRACK_ORDER: readonly UnitTrack[] = ['core', 'basics', 'knowledge', 'vocab'];
+
+/** 區段說明（一行，少字） */
+const TRACK_HINT: Record<UnitTrack, string> = {
+  core: '照順序從頭學',
+  basics: '手形表，點一格就播放',
+  knowledge: '短文＋選擇題',
+  vocab: '依主題選修',
+};
+
+function UnitMap({
+  units,
+  currentUnit,
+  currentLesson,
+  access,
+  getUnit,
+  unitStatus,
+}: {
+  units: MapUnit[];
+  currentUnit: UnitId | null;
+  currentLesson: LessonId | null;
+  access: Map<LessonId, { status: LessonStatus }>;
+  getUnit: (id: UnitId) => Unit | undefined;
+  unitStatus: (id: UnitId) => 'locked' | 'available' | 'completed' | string;
+}) {
+  const byTrack = new Map<UnitTrack, MapUnit[]>();
+  for (const u of units) {
+    const t = getUnit(u.id)?.track ?? 'core';
+    byTrack.set(t, [...(byTrack.get(t) ?? []), u]);
+  }
+  const tracks = TRACK_ORDER.filter((t) => byTrack.has(t));
+  // 只有一個區（沒有其他軌道）時不畫區標題，畫面跟以前一樣
+  const single = tracks.length === 1 && tracks[0] === 'core';
+  return (
+    <>
+      {tracks.map((t) => (
+        <TrackGroup
+          key={t}
+          track={t}
+          plain={single}
+          units={byTrack.get(t)!}
+          currentUnit={currentUnit}
+          currentLesson={currentLesson}
+          access={access}
+          getUnit={getUnit}
+          unitStatus={unitStatus}
+        />
+      ))}
+    </>
+  );
+}
+
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <span style={{ display: 'flex', transform: open ? 'rotate(90deg)' : undefined, transition: `transform ${tokens.motion.fast}` }}>
+      <Icon name="forward" size={tokens.icon.md} />
+    </span>
+  );
+}
+
+function TrackGroup({
+  track,
+  plain,
+  units,
+  currentUnit,
+  currentLesson,
+  access,
+  getUnit,
+  unitStatus,
+}: {
+  track: UnitTrack;
+  plain: boolean;
+  units: MapUnit[];
+  currentUnit: UnitId | null;
+  currentLesson: LessonId | null;
+  access: Map<LessonId, { status: LessonStatus }>;
+  getUnit: (id: UnitId) => Unit | undefined;
+  unitStatus: (id: UnitId) => string;
+}) {
+  const hasCurrent = units.some((u) => u.id === currentUnit);
+  // 主線一直展開；其他區預設收起，除非現在要上的課在裡面
+  const [open, setOpen] = useState(track === 'core' || hasCurrent);
+  const total = units.reduce((n, u) => n + u.lessons.length, 0);
+  const done = units.reduce((n, u) => n + u.lessons.filter((l) => access.get(l.id)?.status === 'completed').length, 0);
+  const list = (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: tokens.space.xl }}>
+      {units.map((u) => (
+        <UnitSection
+          key={u.id}
+          unit={getUnit(u.id)}
+          unitId={u.id}
+          lessons={u.lessons}
+          status={unitStatus(u.id)}
+          isCurrentUnit={u.id === currentUnit}
+          currentLesson={currentLesson}
+          access={access}
+          // 主線的單元一直展開；其他軌道單元多，各自可收合
+          collapsible={track !== 'core'}
+        />
+      ))}
+    </div>
+  );
+  if (plain) return list;
+  return (
+    <section data-testid={`unit-track-${track}`} data-open={open} aria-label={UNIT_TRACK_LABELS[track]} style={{ display: 'flex', flexDirection: 'column', gap: tokens.space.md }}>
+      <button
+        type="button"
+        className="tsl-collapse"
+        aria-expanded={open}
+        data-testid={`unit-track-toggle-${track}`}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <Chevron open={open} />
+        <span style={{ fontSize: tokens.font.size.title, fontWeight: tokens.font.weight.bold, lineHeight: tokens.font.lineHeightTight }}>{UNIT_TRACK_LABELS[track]}</span>
+        <span style={{ color: tokens.color.muted, fontSize: tokens.font.size.small, flex: 1 }}>{TRACK_HINT[track]}</span>
+        <span style={{ color: tokens.color.muted, fontSize: tokens.font.size.small }}>
+          {done} / {total} 課
+        </span>
+      </button>
+      {open && list}
+    </section>
+  );
+}
+
+function UnitSection({
+  unit,
+  unitId,
+  lessons,
+  status,
+  isCurrentUnit,
+  currentLesson,
+  access,
+  collapsible,
+}: {
+  unit: Unit | undefined;
+  unitId: UnitId;
+  lessons: Lesson[];
+  status: string;
+  isCurrentUnit: boolean;
+  currentLesson: LessonId | null;
+  access: Map<LessonId, { status: LessonStatus }>;
+  collapsible: boolean;
+}) {
+  const [open, setOpen] = useState(!collapsible || isCurrentUnit);
+  const done = lessons.filter((l) => access.get(l.id)?.status === 'completed').length;
+  const stage = unit && unit.stage !== 'intro' ? STAGE_LABELS[unit.stage] : null;
+  const note =
+    status === 'locked' ? '前面的單元過了才會開' : isCurrentUnit ? '小考答對 80% 才會開下一課' : status === 'completed' ? '已完成' : '';
+  const title = (
+    <>
+      單元 {unitId}　{unit?.title ?? ''}
+    </>
+  );
+  return (
+    <section aria-labelledby={`unit-${unitId}`} data-testid={`unit-${unitId}`} data-open={open} style={{ display: 'flex', flexDirection: 'column' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'baseline',
+          flexWrap: 'wrap',
+          gap: tokens.space.sm,
+          paddingBottom: collapsible && !open ? 0 : tokens.space.md,
+        }}
+      >
+        {collapsible ? (
+          <button type="button" className="tsl-collapse" style={{ width: 'auto', flex: '1 1 auto' }} aria-expanded={open} data-testid={`unit-toggle-${unitId}`} onClick={() => setOpen((o) => !o)}>
+            <Chevron open={open} />
+            <h2 id={`unit-${unitId}`} style={{ fontSize: tokens.font.size.title, fontWeight: tokens.font.weight.bold, lineHeight: tokens.font.lineHeightTight }}>
+              {title}
+            </h2>
+          </button>
+        ) : (
+          <SectionTitle id={`unit-${unitId}`}>{title}</SectionTitle>
+        )}
+        <span style={{ color: tokens.color.muted, fontSize: tokens.font.size.small }}>
+          {stage && <span data-testid="unit-stage">{stage}　</span>}
+          {collapsible && !open ? `${done} / ${lessons.length} 課` : note}
+        </span>
+      </div>
+      {open && (
+        <ol style={{ listStyle: 'none', padding: 0, borderTop: `1px solid ${tokens.color.line}` }}>
+          {lessons.map((l) => (
+            <MapRow key={l.id} lesson={l} status={access.get(l.id)?.status ?? 'locked'} current={l.id === currentLesson} />
+          ))}
+        </ol>
+      )}
+    </section>
   );
 }

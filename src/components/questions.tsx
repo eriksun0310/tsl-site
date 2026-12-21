@@ -10,7 +10,10 @@ import { useServices } from '@/app/services';
 import type {
   Answer,
   AnimationRef,
+  FingerspellQuestion,
   GradeResult,
+  HandshapeNameQuestion,
+  NameHandshapeQuestion,
   OrderQuestion,
   PracticalQuestion,
   ProduceQuestion,
@@ -19,7 +22,7 @@ import type {
 } from '@/contracts/quiz';
 import type { Speed, ViewId } from '@/contracts/player';
 import type { SignId } from '@/contracts/content';
-import { Button, Muted } from './basics';
+import { Button, Muted, ProgressBar } from './basics';
 import { Icon } from './Icon';
 import { Stage, resolveAnimation, usePlayback, usePlayerSettings } from './player';
 
@@ -39,7 +42,18 @@ export interface QuestionViewProps {
 const NO_LOOP_VIEWS: ViewId[] = ['front'];
 
 /** 題目的動畫：只用對方視角、播完不重播，旁邊有「重播」「慢速重播」 */
-function QuestionStage({ animation, views = NO_LOOP_VIEWS, label }: { animation: AnimationRef; views?: ViewId[]; label?: string }) {
+function QuestionStage({
+  animation,
+  views = NO_LOOP_VIEWS,
+  label,
+  progress,
+}: {
+  animation: AnimationRef;
+  views?: ViewId[];
+  label?: string;
+  /** 舞台下方的額外內容（指拼題的進度），收得到播放狀態 */
+  progress?: (playback: ReturnType<typeof usePlayback>) => ReactNode;
+}) {
   const { content } = useServices();
   const settings = usePlayerSettings();
   const playback = usePlayback(true);
@@ -49,6 +63,7 @@ function QuestionStage({ animation, views = NO_LOOP_VIEWS, label }: { animation:
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: tokens.space.sm }}>
       <Stage item={item} views={views} playback={playback} loop={false} label={label} speed={speed} showMineCaption={false} aspect={tokens.stage.quizAspect} />
+      {progress?.(playback)}
       <div style={{ display: 'flex', gap: tokens.space.sm, flexWrap: 'wrap' }}>
         <Button
           icon="replay"
@@ -88,14 +103,22 @@ function ChoiceList({
   answerIndex,
   answered,
   onAnswer,
+  glyph,
 }: {
   labels: ReactNode[];
   answerIndex: number;
   answered: Answered | null;
   onAnswer: (a: Answer) => void;
+  /** 手形題：選項用大字、兩欄排 */
+  glyph?: boolean;
 }) {
   return (
-    <div role="radiogroup" aria-label="選項" style={{ display: 'flex', flexDirection: 'column', gap: tokens.space.sm }}>
+    <div
+      role="radiogroup"
+      aria-label="選項"
+      className={glyph ? 'tsl-choice-grid' : undefined}
+      style={glyph ? undefined : { display: 'flex', flexDirection: 'column', gap: tokens.space.sm }}
+    >
       {labels.map((l, i) => {
         const st = choiceState(i, answerIndex, answered);
         const picked = answered?.answer.kind === 'choice' && answered.answer.index === i;
@@ -105,11 +128,19 @@ function ChoiceList({
             type="button"
             role="radio"
             aria-checked={picked}
-            className={`tsl-choice ${st.cls}`}
+            className={`tsl-choice ${st.cls}${glyph ? ' tsl-choice--glyph' : ''}`}
             disabled={!!answered}
             onClick={() => onAnswer({ kind: 'choice', index: i })}
           >
-            <span>{l}</span>
+            {glyph && typeof l === 'string' && /^.+（.+）$/.test(l) ? (
+              // 「ㄇㄠ（貓）」：拼的字放大，括號裡的意思縮小放下面
+              <>
+                <span style={{ overflowWrap: 'anywhere' }}>{l.slice(0, l.indexOf('（'))}</span>
+                <span style={{ fontSize: tokens.font.size.body, color: tokens.color.muted, fontWeight: tokens.font.weight.regular }}>{l.slice(l.indexOf('（'))}</span>
+              </>
+            ) : (
+              <span style={glyph ? { overflowWrap: 'anywhere' } : undefined}>{l}</span>
+            )}
             {st.note && (
               <span
                 style={{
@@ -345,17 +376,86 @@ function SelfCheckView({
   );
 }
 
+/* ---------- 基礎手勢題（第 3 波） ---------- */
+
+/** 看手形選名稱：播手勢，選項用大字 */
+function HandshapeNameView({ question, answered, onAnswer }: { question: HandshapeNameQuestion; answered: Answered | null; onAnswer: (a: Answer) => void }) {
+  return (
+    <>
+      <QuestionStage animation={question.stimulus} />
+      <ChoiceList glyph labels={question.choices.map((c) => c.label)} answerIndex={question.answerIndex} answered={answered} onAnswer={onAnswer} />
+    </>
+  );
+}
+
+/** 看名稱選手形：名稱放大放在題目卡，下面幾段手勢挑一段 */
+function NameHandshapeView({ question, answered, onAnswer }: { question: NameHandshapeQuestion; answered: Answered | null; onAnswer: (a: Answer) => void }) {
+  return (
+    <>
+      <div
+        style={{
+          padding: `${tokens.space.xl} ${tokens.space.xl}`,
+          background: tokens.color.panel,
+          border: `1px solid ${tokens.color.line}`,
+          borderRadius: tokens.radius.lg,
+          display: 'flex',
+          alignItems: 'center',
+          gap: tokens.space.lg,
+        }}
+      >
+        <Icon name="hand" size={tokens.icon.lg} />
+        <span style={{ color: tokens.color.muted }}>要找的手勢</span>
+        <strong data-testid="name-handshape-target" style={{ fontSize: tokens.font.size.glyph, lineHeight: tokens.font.lineHeightTight }}>
+          {question.target}
+        </strong>
+      </div>
+      <ClipChoice clips={question.choices} answerIndex={question.answerIndex} answered={answered} onAnswer={onAnswer} />
+    </>
+  );
+}
+
+/** 指拼進度：拼了幾個字（不顯示是哪些字，不然就是答案） */
+function SpellingProgress({ total, playback, done }: { total: number; playback: ReturnType<typeof usePlayback>; done: boolean }) {
+  const { time, duration, ended } = playback;
+  const spelled = done || ended ? total : duration > 0 ? Math.min(total, Math.floor((time / duration) * total)) : 0;
+  return (
+    <div data-testid="fingerspell-progress" data-spelled={spelled} data-total={total} aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: tokens.space.xs }}>
+      <span style={{ display: 'flex', alignItems: 'center', gap: tokens.space.md }}>
+        <span style={{ fontSize: tokens.font.size.title, fontWeight: tokens.font.weight.bold }}>
+          拼了 {spelled} / {total} 個字
+        </span>
+      </span>
+      <ProgressBar value={total > 0 ? spelled / total : 0} label="指拼進度" />
+    </div>
+  );
+}
+
+/** 指拼：連續播一串注音／字母，顯示拼了幾個字，選拼的是哪個詞 */
+function FingerspellView({ question, answered, onAnswer }: { question: FingerspellQuestion; answered: Answered | null; onAnswer: (a: Answer) => void }) {
+  return (
+    <>
+      <QuestionStage
+        animation={question.stimulus}
+        progress={(pb) => <SpellingProgress total={question.stimulus.signIds.length} playback={pb} done={!!answered} />}
+      />
+      <ChoiceList glyph labels={question.choices.map((c) => c.label)} answerIndex={question.answerIndex} answered={answered} onAnswer={onAnswer} />
+    </>
+  );
+}
+
 /* ---------- 入口 ---------- */
 
 export function QuestionView({ question: q, answered, onAnswer }: QuestionViewProps) {
-  // 第 3 波基礎手勢題（handshape-name、fingerspell、name-handshape）先沿用既有版面：
-  // 「播一段＋文字選項」和「題目寫名稱、從幾段動畫挑」；之後畫面 session 可以換成專用版面。
   switch (q.type) {
+    case 'handshape-name':
+      return <HandshapeNameView question={q} answered={answered} onAnswer={onAnswer} />;
+    case 'fingerspell':
+      return <FingerspellView question={q} answered={answered} onAnswer={onAnswer} />;
+    case 'name-handshape':
+      return <NameHandshapeView question={q} answered={answered} onAnswer={onAnswer} />;
     case 'recognize':
     case 'direction':
     case 'sentence':
-    case 'handshape-name':
-    case 'fingerspell':
       return (
         <>
           <QuestionStage animation={q.stimulus} />
@@ -365,7 +465,6 @@ export function QuestionView({ question: q, answered, onAnswer }: QuestionViewPr
     case 'written':
       return <ChoiceList labels={q.choices.map((c) => c.label)} answerIndex={q.answerIndex} answered={answered} onAnswer={onAnswer} />;
     case 'pick-sign':
-    case 'name-handshape':
       return (
         <>
           <p style={{ fontSize: tokens.font.size.title }}>
