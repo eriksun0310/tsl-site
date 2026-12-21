@@ -10,7 +10,8 @@ import { tokens } from '@/design/tokens';
 import type { ExamSection, Lesson } from '@/contracts/content';
 import { paths } from '@/contracts/paths';
 import type { Answer, Question, Quiz, QuizRequest, QuizResponse, QuizSummary } from '@/contracts/quiz';
-import { parseItemId } from '@/contracts/progress';
+import { itemLabel, parseItemId } from '@/contracts/progress';
+import type { ItemId } from '@/contracts/progress';
 import { Button, ButtonLink, Muted, SectionTitle, UnreviewedBadge } from '@/components/basics';
 import { Card, FocusPage, Notice, PageTitle } from '@/components/layout';
 import { Icon } from '@/components/Icon';
@@ -146,10 +147,7 @@ function QuizRound({ request, back, backLabel, next, onFinish, onRetry }: QuizRu
     const pct = Math.round(summary.ratio * 100);
     const wrongItems = Object.entries(summary.byItem)
       .filter(([, v]) => v.wrong > 0)
-      .map(([id]) => {
-        const p = parseItemId(id as Parameters<typeof parseItemId>[0]);
-        return p.kind === 'sign' ? content.getSign(p.id)?.gloss : content.getSentence(p.id)?.zh;
-      })
+      .map(([id]) => itemLabel(content, id as ItemId))
       .filter(Boolean);
     return (
       <FocusPage back={back} backLabel={backLabel} backIcon="close" progress={1} progressText="考完了" width={tokens.layout.narrowWidth}>

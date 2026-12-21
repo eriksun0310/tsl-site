@@ -18,6 +18,9 @@ import { QUIZ_RULES } from '@/contracts/quiz';
 import { generateQuiz } from './generate';
 import { T0 } from './testing';
 
+// 第 3 波起詞和句子依單元動態載入；這裡要用全部內容，先全部載完（top-level await）
+await content.loadAll();
+
 const SEEDS = [1, 2, 3, 4, 5];
 const ctx = (seed: number): QuizContext => ({
   content,

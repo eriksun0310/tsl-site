@@ -18,13 +18,16 @@ export function grade(q: Question, a: Answer): GradeResult {
     case 'recognize':
     case 'sentence':
     case 'written':
-    case 'direction': {
+    case 'direction':
+    case 'handshape-name':
+    case 'fingerspell': {
       const correct = choiceIs(a, q.answerIndex);
       const label = q.choices[q.answerIndex]?.label ?? '';
       const extra = q.type === 'written' && q.explanation ? `。${q.explanation}` : '';
       return { correct, feedback: `正確答案：${label}${extra}` };
     }
     case 'pick-sign':
+    case 'name-handshape':
       return { correct: choiceIs(a, q.answerIndex), feedback: `「${q.target}」是第 ${q.answerIndex + 1} 段` };
     case 'spot-error':
       return {

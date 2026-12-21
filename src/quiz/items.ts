@@ -24,6 +24,8 @@ export function itemFromId(content: ContentRepository, id: ItemId): Item | null 
     const s = content.getSign(p.id);
     return s ? signToItem(s) : null;
   }
+  // 知識題（第 3 波）：出題器 session 會接上；現在先略過，不出題、不報錯
+  if (p.kind === 'knowledge') return null;
   const s = content.getSentence(p.id);
   return s ? sentenceToItem(s) : null;
 }

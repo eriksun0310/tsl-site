@@ -268,4 +268,6 @@ export const FIXTURE_BUNDLE: ContentBundle = {
   routes: ROUTE_INPUTS.map((r): Route => RouteSchema.parse(r)),
   exams: EXAM_INPUTS.map((e): ExamSet => ExamSetSchema.parse(e)),
   dialogues: DIALOGUE_INPUTS.map((d): Dialogue => DialogueSchema.parse(d)),
+  /** 知識課（第 3 波）：範例內容沒有 */
+  knowledge: [],
 };

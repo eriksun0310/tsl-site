@@ -8,7 +8,7 @@ import { tokens } from '@/design/tokens';
 import { ROUTE_IDS, ROUTE_LABELS } from '@/contracts/content';
 import type { RouteId } from '@/contracts/content';
 import { paths } from '@/contracts/paths';
-import { MASTERY_LABELS, parseItemId } from '@/contracts/progress';
+import { MASTERY_LABELS, itemLabel } from '@/contracts/progress';
 import type { MistakeEntry } from '@/contracts/progress';
 import { dateKey } from '@/contracts/runtime';
 import { Button, ButtonLink, Muted, SectionTitle } from '@/components/basics';
@@ -112,10 +112,7 @@ export function MistakesPage() {
     .filter((m): m is MistakeEntry => !!m)
     .sort((a, b) => a.dueAt - b.dueAt);
   const due = progressQueries.dueMistakes(snapshot, now);
-  const label = (m: MistakeEntry) => {
-    const p = parseItemId(m.itemId);
-    return p.kind === 'sign' ? (content.getSign(p.id)?.gloss ?? p.id) : (content.getSentence(p.id)?.zh ?? p.id);
-  };
+  const label = (m: MistakeEntry) => itemLabel(content, m.itemId);
   return (
     <NavPage>
       <PageTitle>錯題本</PageTitle>

@@ -5,7 +5,8 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { tokens } from '@/design/tokens';
-import { SOURCE_PENDING } from '@/contracts/content';
+import { SOURCE_PENDING, isSourcePending, sourceKindOf, sourcesOf } from '@/contracts/content';
+import type { SourceList } from '@/contracts/content';
 import { Icon } from './Icon';
 import type { IconName } from './Icon';
 
@@ -147,21 +148,34 @@ export function UnreviewedBadge({ title = '比法還沒有人審過，請對照�
 
 /* ---------- 出處 ---------- */
 
-export function SourceLink({ source, label, prefix = '比法出處' }: { source: string; label?: string; prefix?: string }) {
+/**
+ * 出處連結。source 可以是一個或多個（第 3 波：中正＋教育部並列）。
+ * 第一個用 label（沒給就依網址顯示辭典名）；其餘依網址顯示「台灣手語線上辭典」或「教育部常用手語辭典」。
+ */
+export function SourceLink({ source, label, prefix = '比法出處' }: { source: SourceList; label?: string; prefix?: string }) {
   const style = { fontSize: tokens.font.size.small, color: tokens.color.muted };
-  if (source === SOURCE_PENDING) return <p style={style}>{prefix}：待查</p>;
-  const isUrl = /^https?:\/\//.test(source);
+  if (isSourcePending(source)) return <p style={style}>{prefix}：待查</p>;
+  const list = sourcesOf(source).filter((x) => x !== SOURCE_PENDING);
+  const nameOf = (url: string) => (sourceKindOf(url) === 'moe' ? '教育部常用手語辭典' : '台灣手語線上辭典');
   return (
     <p style={style}>
       {prefix}：
-      {isUrl ? (
-        <a href={source} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: tokens.space.xs }}>
-          {label ?? '台灣手語線上辭典'}
-          <Icon name="external" size={tokens.icon.sm} />
-        </a>
-      ) : (
-        (label ?? source)
-      )}
+      {list.map((src, i) => {
+        const text = i === 0 && label ? label : /^https?:\/\//.test(src) ? nameOf(src) : src;
+        return (
+          <span key={src}>
+            {i > 0 ? '、' : null}
+            {/^https?:\/\//.test(src) ? (
+              <a href={src} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: tokens.space.xs }}>
+                {text}
+                <Icon name="external" size={tokens.icon.sm} />
+              </a>
+            ) : (
+              text
+            )}
+          </span>
+        );
+      })}
     </p>
   );
 }

@@ -8,7 +8,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { useProgress, useServices } from '@/app/services';
 import type { DominantHand, MineCamera, PlaybackItem, PlayerEvent, SignPlayer, Speed, ViewId } from '@/contracts/player';
 import type { AnimationRef } from '@/contracts/quiz';
-import type { ContentRepository, Sign } from '@/contracts/content';
+import type { ContentRepository, Sentence, Sign } from '@/contracts/content';
 import { tokens } from '@/design/tokens';
 import { Notice } from './layout';
 
@@ -85,6 +85,21 @@ export function resolveAnimation(content: ContentRepository, ref: AnimationRef):
     const sign = content.getSign(ref.signId);
     if (!sign) return null;
     return { kind: 'sign', sign, variant: ref.variant, seed: ref.seed };
+  }
+  if (ref.kind === 'spelling') {
+    // 指拼（第 3 波）：把一串注音／字母手勢當成一句連播。臨時句子只給播放器用，不進內容。
+    const signs = ref.signIds.map((id) => content.getSign(id)).filter((s): s is Sign => !!s);
+    if (signs.length === 0) return null;
+    const sentence: Sentence = {
+      id: 's-spelling',
+      zh: ref.text,
+      gloss: ref.signIds,
+      lesson: signs[0]!.lesson,
+      type: 'statement',
+      source: '指拼（由注音／字母手勢組成）',
+      reviewed: signs.every((s) => s.reviewed),
+    };
+    return { kind: 'sentence', sentence, signs };
   }
   const sentence = content.getSentence(ref.sentenceId);
   if (!sentence) return null;

@@ -55,7 +55,11 @@ export const QUIZ_RULES = {
   animationChoices: 3,
 } as const;
 
-/** 每種題型從哪一課開始出（含） */
+/**
+ * 每種題型從哪一課開始出（含）。
+ * 基礎手勢題（handshape-name、name-handshape、fingerspell）不看課序，看「學過的詞裡有沒有 kind ≠ word 的」，
+ * 所以從 '0-1' 起就允許；fingerspell 另外要課的 fingerspell 練習詞拼得出來（spellText 不是 null）。
+ */
 export const QUESTION_TYPE_FROM: Record<QuestionType, LessonId> = {
   recognize: '1-1',
   'pick-sign': '1-1',
@@ -64,6 +68,9 @@ export const QUESTION_TYPE_FROM: Record<QuestionType, LessonId> = {
   sentence: '1-3',
   order: '1-4',
   produce: '1-1',
+  'handshape-name': '0-1',
+  'name-handshape': '0-1',
+  fingerspell: '0-1',
 };
 
 /* ---------- 題目 ---------- */
@@ -71,7 +78,12 @@ export const QUESTION_TYPE_FROM: Record<QuestionType, LessonId> = {
 /** 題目裡要播的動畫（畫面端用 ContentRepository 查出 Sign/Sentence 再交給播放器） */
 export type AnimationRef =
   | { kind: 'sign'; signId: SignId; variant?: ErrorVariantKind; seed?: number }
-  | { kind: 'sentence'; sentenceId: SentenceId };
+  | { kind: 'sentence'; sentenceId: SentenceId }
+  /**
+   * 指拼（第 3 波）：連續播一串基礎手勢（注音／字母）。text 是拼的文字（答案顯示用）。
+   * 畫面端把它當成一句來播（src/components/player.tsx 的 resolveAnimation 組一個臨時 Sentence）。
+   */
+  | { kind: 'spelling'; signIds: SignId[]; text: string };
 
 export interface TextChoice {
   /** 顯示的中文 */
@@ -160,7 +172,36 @@ export interface ProduceQuestion extends QuestionBase {
   reference: AnimationRef;
 }
 
-/** 學科選擇題（檢定路線模擬題、畢業考），來自 ExamSet 的 written 區塊 */
+/** 看手形選名稱（第 3 波）：播一個基礎手勢（kind ≠ word），選它的名稱（Sign.gloss／symbol） */
+export interface HandshapeNameQuestion extends QuestionBase {
+  type: 'handshape-name';
+  stimulus: AnimationRef & { kind: 'sign' };
+  choices: TextChoice[];
+  answerIndex: number;
+}
+
+/** 看名稱選手形（第 3 波）：題目寫名稱（例「ㄅ」），從 3 段基礎手勢動畫挑 */
+export interface NameHandshapeQuestion extends QuestionBase {
+  type: 'name-handshape';
+  /** 要找的名稱 */
+  target: string;
+  choices: (AnimationRef & { kind: 'sign' })[];
+  answerIndex: number;
+}
+
+/**
+ * 指拼（第 3 波）：連續播一串注音／字母手勢，選拼的是哪個詞。
+ * itemId = null（整串不進錯題本）；個別注音／字母的熟練度由 handshape-name／name-handshape 題追蹤。
+ */
+export interface FingerspellQuestion extends QuestionBase {
+  type: 'fingerspell';
+  stimulus: AnimationRef & { kind: 'spelling' };
+  /** 選項：拼的文字（label），正確那個有 zh 時 label 寫「ㄇㄠ（貓）」 */
+  choices: TextChoice[];
+  answerIndex: number;
+}
+
+/** 學科選擇題（檢定路線模擬題、畢業考，或知識課的課後題），來自 ExamSet 的 written 區塊或 KnowledgeArticle.questions */
 export interface WrittenQuestion extends QuestionBase {
   type: 'written';
   choices: TextChoice[];
@@ -187,8 +228,11 @@ export type CoreQuestion =
   | OrderQuestion
   | ProduceQuestion;
 
-/** 所有題目（含檢定用的學科、術科） */
-export type Question = CoreQuestion | WrittenQuestion | PracticalQuestion;
+/** 基礎手勢題型（第 3 波） */
+export type BasicsQuestion = HandshapeNameQuestion | NameHandshapeQuestion | FingerspellQuestion;
+
+/** 所有題目（含基礎手勢題、檢定用的學科、術科） */
+export type Question = CoreQuestion | BasicsQuestion | WrittenQuestion | PracticalQuestion;
 
 /* ---------- 作答 ---------- */
 
@@ -196,7 +240,7 @@ export type Question = CoreQuestion | WrittenQuestion | PracticalQuestion;
 export type SelfRating = 'good' | 'unsure' | 'wrong';
 
 export type Answer =
-  /** 選擇題（recognize、pick-sign、direction、spot-error、sentence、written） */
+  /** 選擇題（recognize、pick-sign、direction、spot-error、sentence、written、handshape-name、name-handshape、fingerspell） */
   | { kind: 'choice'; index: number }
   /** 排順序 */
   | { kind: 'order'; order: SignId[] }
@@ -219,7 +263,10 @@ export interface QuizResponse {
 /* ---------- 出題 ---------- */
 
 export type QuizRequest =
-  /** 課後小考 */
+  /**
+   * 課後小考。課是 knowledge 類時，題目從 KnowledgeArticle.questions 出（written 題型），
+   * 呼叫前要先 await content.loadKnowledge(lesson.knowledgeId)。
+   */
   | { kind: 'lesson'; lessonId: LessonId }
   /** 單元考（lessonId 是那個單元 kind = unit-exam 的課） */
   | { kind: 'unit-exam'; unit: UnitId; lessonId: LessonId }
@@ -235,6 +282,11 @@ export type QuizRequest =
   | { kind: 'exam'; examId: string };
 
 export interface QuizContext {
+  /**
+   * 內容。generateQuiz 是同步的，只看得到「已載入」的詞句：
+   * 呼叫端（src/app/content-gate.tsx 依網址）要先 loadThrough／ensureSigns／loadKnowledge。
+   * 出題器遇到 getSign 回傳 undefined 的詞要略過，不能丟錯。
+   */
   content: ContentRepository;
   progress: ProgressSnapshot;
   /** 現在時間（判斷錯題本到期、每日複習） */

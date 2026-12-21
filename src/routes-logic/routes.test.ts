@@ -18,7 +18,19 @@ describe('路線計畫', () => {
     expect(plan.lessons).toEqual(['0-1', '1-1', '1-2', '1-3', '1-4', '1-5']);
     expect(plan.dailyMinutes).toBe(10);
     expect(plan.dailyReviewSize).toBe(10);
-    expect(plan.questionWeights).toEqual({ recognize: 2, 'pick-sign': 1, direction: 2, 'spot-error': 1, sentence: 1, order: 1, produce: 1 });
+    expect(plan.questionWeights).toEqual({
+      recognize: 2,
+      'pick-sign': 1,
+      direction: 2,
+      'spot-error': 1,
+      sentence: 1,
+      order: 1,
+      produce: 1,
+      // 第 3 波的基礎手勢題型，路線沒加重就是 1
+      'handshape-name': 1,
+      'name-handshape': 1,
+      fingerspell: 1,
+    });
     expect(plan.graduationExamId).toBe('grad-hobby');
     expect(plan.graduationUnlocked).toBe(false);
   });

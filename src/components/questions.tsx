@@ -348,10 +348,14 @@ function SelfCheckView({
 /* ---------- 入口 ---------- */
 
 export function QuestionView({ question: q, answered, onAnswer }: QuestionViewProps) {
+  // 第 3 波基礎手勢題（handshape-name、fingerspell、name-handshape）先沿用既有版面：
+  // 「播一段＋文字選項」和「題目寫名稱、從幾段動畫挑」；之後畫面 session 可以換成專用版面。
   switch (q.type) {
     case 'recognize':
     case 'direction':
     case 'sentence':
+    case 'handshape-name':
+    case 'fingerspell':
       return (
         <>
           <QuestionStage animation={q.stimulus} />
@@ -361,6 +365,7 @@ export function QuestionView({ question: q, answered, onAnswer }: QuestionViewPr
     case 'written':
       return <ChoiceList labels={q.choices.map((c) => c.label)} answerIndex={q.answerIndex} answered={answered} onAnswer={onAnswer} />;
     case 'pick-sign':
+    case 'name-handshape':
       return (
         <>
           <p style={{ fontSize: tokens.font.size.title }}>

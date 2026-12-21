@@ -3,7 +3,7 @@
  * 格式（zod）由 assembleContentBundle 檢查；這裡檢查「內容之間對不對得起來」。
  */
 import type { ContentBundle } from '../src/contracts/content';
-import { SOURCE_PENDING, compareLessons, parseLessonId } from '../src/contracts/content';
+import { SOURCE_PENDING, compareLessons, isSourcePending, parseLessonId, sourcesOf } from '../src/contracts/content';
 import { checkMotionTiming } from '../src/contracts/pose-helpers';
 
 export interface RuleResult {
@@ -100,9 +100,10 @@ export function checkContent(b: ContentBundle, opts: RuleOptions = {}): RuleResu
   for (const s of b.signs) {
     if (!lessons.has(s.lesson)) errors.push(`詞 ${s.id} 的課 ${s.lesson} 不存在`);
     else if (!firstLesson.has(s.id)) errors.push(`詞 ${s.id} 沒有列在課 ${s.lesson} 的新詞`);
-    if (!s.source.trim()) errors.push(`詞 ${s.id} 沒有 source`);
-    if (s.source.trim() === SOURCE_PENDING) pendingSources++;
-    if (s.source.trim() === SOURCE_PENDING && s.reviewed) errors.push(`詞 ${s.id} 出處待查卻標成已審`);
+    if (sourcesOf(s.source).length === 0) errors.push(`詞 ${s.id} 沒有 source`);
+    else if (isSourcePending(s.source)) pendingSources++;
+    if (isSourcePending(s.source) && s.reviewed) errors.push(`詞 ${s.id} 出處待查卻標成已審`);
+    if (s.kind !== 'word' && !s.symbol) errors.push(`詞 ${s.id}（${s.kind}）要寫 symbol`);
     for (const c of s.confusables) {
       if (c.signId === s.id) errors.push(`詞 ${s.id} 的易混淆詞不能是自己`);
       else if (!signs.has(c.signId)) errors.push(`詞 ${s.id} 的易混淆詞 ${c.signId} 不存在`);

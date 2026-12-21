@@ -27,15 +27,38 @@ import type { QuizRequest } from './quiz';
 
 /* ---------- 項目 ---------- */
 
-/** 被追蹤熟練度的項目：詞或句子 */
-export type ItemId = `sign:${SignId}` | `sentence:${SentenceId}`;
+/**
+ * 被追蹤熟練度的項目：詞、句子，或知識課的一題（第 3 波）。
+ * 知識題的 id 是「文章 id/題目 id」，例 "knowledge:deaf-culture-1/q2"。
+ */
+export type ItemId = `sign:${SignId}` | `sentence:${SentenceId}` | `knowledge:${string}`;
+export type ItemKind = 'sign' | 'sentence' | 'knowledge';
 export const signItem = (id: SignId): ItemId => `sign:${id}`;
 export const sentenceItem = (id: SentenceId): ItemId => `sentence:${id}`;
-export function parseItemId(id: ItemId): { kind: 'sign' | 'sentence'; id: string } {
+export const knowledgeItem = (articleId: string, questionId: string): ItemId => `knowledge:${articleId}/${questionId}`;
+export function parseItemId(id: ItemId): { kind: ItemKind; id: string } {
   const i = id.indexOf(':');
-  return { kind: id.slice(0, i) as 'sign' | 'sentence', id: id.slice(i + 1) };
+  return { kind: id.slice(0, i) as ItemKind, id: id.slice(i + 1) };
 }
-const ItemIdSchema = z.string().regex(/^(sign|sentence):.+$/) as unknown as z.ZodType<ItemId>;
+/**
+ * 項目的中文名稱（錯題本、考完的「答錯的」清單用）。內容還沒載入時退回 id。
+ * 詞 → gloss；句子 → 中文；知識題 → 題目文字（文章要先 loadKnowledge）。
+ */
+export function itemLabel(content: ContentRepository, item: ItemId): string {
+  const p = parseItemId(item);
+  if (p.kind === 'sign') return content.getSign(p.id)?.gloss ?? p.id;
+  if (p.kind === 'sentence') return content.getSentence(p.id)?.zh ?? p.id;
+  const k = parseKnowledgeItem(p.id);
+  const art = content.getKnowledge(k.articleId);
+  return art?.questions.find((q) => q.id === k.questionId)?.prompt ?? art?.title ?? p.id;
+}
+
+/** 知識題 item 的 id 拆成文章和題目 */
+export function parseKnowledgeItem(id: string): { articleId: string; questionId: string } {
+  const i = id.indexOf('/');
+  return { articleId: id.slice(0, i), questionId: id.slice(i + 1) };
+}
+const ItemIdSchema = z.string().regex(/^(sign|sentence|knowledge):.+$/) as unknown as z.ZodType<ItemId>;
 
 /** 熟練度 0–4 */
 export type MasteryLevel = 0 | 1 | 2 | 3 | 4;
