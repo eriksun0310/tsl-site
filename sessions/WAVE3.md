@@ -119,7 +119,17 @@
 
 ## 批次 2、3：詞彙擴充（V1–V8）
 
-依教育部 14 個主題拆。**只做中正辭典有文字說明的詞**，依據 `docs/research/ccu-coverage.json`（欄位：`詞`、`教育部分類`、`中正詞條id`、`有文字說明`、`文字說明`、`手形`、`位置`、`例句數`）；研究員還在產，S6 在批次 2 開工前確認。
+依教育部 14 個主題拆。**只做中正辭典有文字說明的詞**，依據 `docs/research/ccu-coverage.json`（欄位：`詞`、`教育部分類`、`中正詞條id`、`有文字說明`、`文字說明`、`手形`、`位置`、`例句數`、`所有詞條id`）。
+
+### 批次 2 開工條件（S6 合併 3a 確認，2026-12-21）
+
+- [x] `docs/research/ccu-coverage.json` 已產出：5788 詞比對完成，1268 個有文字說明（21.9%）；已 commit 到 `main`（22b4849），worktree 讀得到。總覽在 `ccu-coverage.md`。
+- [x] 合併 3a 完成，`main` verify 連 2 次全綠；V 系列從 `main` 最新的 commit 開分支。
+- [x] `validate-content --strict` 規則：出處待查的詞可以 `motion: null`（只列警告）；**有出處（中正連結）卻沒有動作＝錯誤**。所以下面第 3 點改了：做不出動作的詞不要放進課。
+- 注意 `教育部分類` 是多個主題用「、」連起來的字串（例 `人物、教育、法律`），而且「數字、日期」「醫療、運動」「動、植物、水果」「常用地名、國名」本身就是一個主題名稱。**歸屬：照下表 V1→V8 的順序，第一個對得上的 session 做**（`split('、')` 後比對關鍵字）。
+- 各 session 能做的新詞（有文字說明、網站還沒有，gloss 字面比對，S6 估算）：V1 181、V2 194、V3 246、V4 151、V5 107；批次 3：V6 92、V7 31、V8 69。合計約 1071。
+- **句子很少**：中正例句裡「每個詞都做得出來」的只有 12 句（`ccu-doable-sentences.json`）。V 系列的課大多會 0 句；validate 只會警告，不擋。不要為了湊句數自己編。
+- 路線：V 系列**不要改 `routes.json`**，S6 在合併 3b 排（chat、grade-c、grade-b、teach）。一個單元裡任何一課出不了題（0 題）就不能排進路線（`src/routes-logic/real-routes.test.ts` 會擋），所以每課的詞都要有動作。
 
 | Session | 主題（`moeCategory`） | 單元編號 | 常用詞數（教育部） |
 |---|---|---|---:|
@@ -132,7 +142,7 @@
 | V7 | 法律、資訊 | 650–699、700–749 | 977＋325 |
 | V8 | 其他 | 750–799 | 961 |
 
-（實際能做的詞＝上表 × 中正有文字說明的比例，等 ccu-coverage.json 才知道。）
+（實際能做的詞見上面「開工條件」：約 1071 個。）
 
 **每個 V session 擁有**：自己區段的 `src/content/units/vocab-<主題代號>.json`、`lessons/<區段>-*.json`、`signs/unit-<區段>*.json`、`sentences/unit-<區段>*.json`、`sessions/V*.status.md`。
 
@@ -140,7 +150,7 @@
 
 1. 從 `ccu-coverage.json` 篩自己主題、`有文字說明: true`、**網站還沒有**的詞（`npm run coverage` 的對照方式：gloss 字面相同）。同一個詞出現在多個主題時，歸給上表排前面的 session，避免兩邊都做。
 2. 依意思分小主題排成單元（`track: "vocab"`、`moeCategory`、`stage` 照課綱難度），每課 4–6 詞、每單元最後一課是單元考。
-3. 每個詞：`source: ["<中正連結>", "<教育部連結>"]`、`moeCategory`、`moeLevel: "common"`、五要素、易混淆詞（同單元或更早的詞）、`motion` 照中正文字說明做（做不出來的 `motion: null`）、`reviewed: false`。
+3. 每個詞：`source: ["<中正連結>", "<教育部連結>"]`、`moeCategory`、`moeLevel: "common"`、五要素、易混淆詞（同單元或更早的詞）、`motion` 照中正文字說明做、`reviewed: false`。**做不出動作的詞不要放進課**（有出處沒動作在嚴格模式是錯誤），列在 status。
 4. 句子：只用中正辭典例句（`例句數 > 0` 的詞），詞序照例句；句子裡的詞都要在本課或更早的單元學過。找不到就不放，寫進 status。
 5. 量很大：每做完一個單元就 commit、跑 `npm run validate-content`；一個 session 一次做不完就在 status 寫做到哪，下一輪接著做。
 6. 不要改別人的詞檔；發現核心詞有錯，寫 status。
