@@ -5,6 +5,7 @@ import type { PageRegistry } from '@/contracts/pages';
 import { HomePage } from './HomePage';
 import { LessonPage } from './LessonPage';
 import { ExamPage, LessonQuizPage, ReviewPage, UnitExamPage } from './QuizPages';
+import { DialoguePage, SpeedLadderPage } from './FluentPages';
 import { GoalPage, MistakesPage, SettingsPage, makeComingSoon } from './OtherPages';
 
 export const pages: PageRegistry = {
@@ -17,7 +18,7 @@ export const pages: PageRegistry = {
   SettingsPage,
   UnitExamPage,
   ExamPage,
-  DialoguePage: makeComingSoon('對話練習'),
-  SpeedLadderPage: makeComingSoon('速度階梯'),
+  DialoguePage,
+  SpeedLadderPage,
   NotFoundPage: makeComingSoon('找不到這一頁'),
 };

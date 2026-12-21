@@ -56,6 +56,8 @@ a.tsl-maprow:hover { background: ${c.soft}; color: inherit; }
 
 .tsl-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: ${t.space.xxxl}; }
 .tsl-player { width: 100%; }
+.tsl-notes summary { cursor: pointer; color: ${c.muted}; font-size: ${t.font.size.small}; min-height: ${t.control.sm}; display: flex; align-items: center; }
+.tsl-notes[open] summary { color: ${c.ink}; }
 ${mobile} {
   .tsl-sidebar { max-width: none; flex-basis: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; padding: ${t.space.md} ${t.space.lg}; border-right: none; border-bottom: 1px solid ${c.line}; }
   .tsl-sidebar .tsl-brand { flex-basis: 100%; padding-bottom: ${t.space.xs}; }

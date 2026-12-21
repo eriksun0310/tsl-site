@@ -98,7 +98,7 @@ describe('上課頁（A3）', () => {
     }
     expect(screen.getByText(/步驟 1 \/ 3/)).toBeTruthy();
     expect(screen.getByRole('radiogroup', { name: '速度' })).toBeTruthy();
-    expect(screen.getByRole('progressbar')).toBeTruthy();
+    expect(screen.getAllByRole('progressbar').length).toBeGreaterThan(0);
     expect(primaryButtons(c)).toHaveLength(1);
   });
 

@@ -4,15 +4,15 @@
  * 版面照 reference/ui/CalmQuiz：頂部關閉＋進度條＋「第 4 題，共 10 題」，題目、選項、說明、「下一題」。
  */
 import { useMemo, useRef, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useProgress, useServices } from '@/app/services';
 import { tokens } from '@/design/tokens';
-import type { Lesson } from '@/contracts/content';
+import type { ExamSection, Lesson } from '@/contracts/content';
 import { paths } from '@/contracts/paths';
 import type { Answer, Question, Quiz, QuizRequest, QuizResponse, QuizSummary } from '@/contracts/quiz';
 import { parseItemId } from '@/contracts/progress';
-import { Button, ButtonLink, Muted, SectionTitle } from '@/components/basics';
-import { Card, FocusPage, PageTitle } from '@/components/layout';
+import { Button, ButtonLink, Muted, SectionTitle, UnreviewedBadge } from '@/components/basics';
+import { Card, FocusPage, Notice, PageTitle } from '@/components/layout';
 import { Icon } from '@/components/Icon';
 import { QuestionView } from '@/components/questions';
 import type { Answered } from '@/components/questions';
@@ -45,6 +45,27 @@ function explain(services: ReturnType<typeof useServices>, q: Question, a: Answe
     }
   }
   return { title: '差一點' };
+}
+
+/** 考試裡有對話模擬區塊：考完接著去練（A12、流利聊天畢業考） */
+function DialogueFollowUp({ ids }: { ids?: string[] }) {
+  const { content } = useServices();
+  if (!ids || ids.length === 0) return null;
+  return (
+    <Card gap={tokens.space.sm}>
+      <SectionTitle>接著做對話模擬</SectionTitle>
+      <ul data-testid="exam-dialogues" style={{ listStyle: 'none', padding: 0 }}>
+        {ids.map((id) => (
+          <li key={id}>
+            <Link className="tsl-maprow" to={paths.dialogue(id)}>
+              <span style={{ flex: 1 }}>{content.getDialogue(id)?.title ?? id}</span>
+              <Icon name="forward" size={tokens.icon.sm} />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
 }
 
 export function QuizRunner(props: QuizRunnerProps) {
@@ -111,6 +132,7 @@ function QuizRound({ request, back, backLabel, next, onFinish, onRetry }: QuizRu
       <FocusPage back={back} backLabel={backLabel} backIcon="close" width={tokens.layout.narrowWidth}>
         <PageTitle>現在沒有題目</PageTitle>
         <Muted>{quiz.shortfall ?? '先去上課，學過的詞才會出題。'}</Muted>
+        <DialogueFollowUp ids={quiz.dialogueIds} />
         <div>
           <ButtonLink to={back} variant="primary">
             回去
@@ -135,13 +157,14 @@ function QuizRound({ request, back, backLabel, next, onFinish, onRetry }: QuizRu
           答對 {summary.correct} 題，共 {summary.total} 題
         </PageTitle>
         <Card>
-          <div style={{ display: 'flex', alignItems: 'center', gap: tokens.space.md, color: summary.passed ? tokens.color.accent : tokens.color.dangerInk }}>
+          <div data-testid="quiz-result" data-passed={summary.passed} style={{ display: 'flex', alignItems: 'center', gap: tokens.space.md, color: summary.passed ? tokens.color.accent : tokens.color.dangerInk }}>
             <Icon name={summary.passed ? 'check' : 'replay'} size={tokens.icon.lg} />
             <SectionTitle>{summary.passed ? `${pct}%，過關了` : `${pct}%，還差一點`}</SectionTitle>
           </div>
           <p>{summary.passed ? (request.kind === 'lesson' || request.kind === 'unit-exam' ? '下一課已經打開。' : '做得很好。') : `答對 ${Math.round(quiz.passRatio * 100)}% 才會過關，可以回去再看一次。`}</p>
           {wrongItems.length > 0 && <Muted small>答錯的「{wrongItems.join('」「')}」放進錯題本了，明天會再考。</Muted>}
         </Card>
+        <DialogueFollowUp ids={quiz.dialogueIds} />
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: tokens.space.md, flexWrap: 'wrap' }}>
           {summary.passed ? (
             <>
@@ -319,17 +342,92 @@ export function MistakesPracticeRunner() {
   return <QuizRunner request={MISTAKES} back={paths.mistakes()} backLabel="回錯題本" next={{ to: paths.mistakes(), label: '回錯題本' }} />;
 }
 
+const SECTION_LABELS: Record<ExamSection['kind'], string> = { generated: '出題器自動出題', written: '學科（選擇題）', practical: '術科（自己比）', dialogue: '對話模擬' };
+
+function sectionSummary(sec: ExamSection): string {
+  switch (sec.kind) {
+    case 'generated':
+      return `${sec.count} 題`;
+    case 'written':
+      return `${sec.items.length} 題`;
+    case 'practical': {
+      const limit = sec.items.find((i) => i.timeLimitSec)?.timeLimitSec;
+      return `${sec.items.length} 題${limit ? `，每題建議 ${limit} 秒` : ''}`;
+    }
+    case 'dialogue':
+      return `${sec.dialogueIds.length} 段`;
+  }
+}
+
+/** 畢業考、模擬題（A12）：先看說明，按「開始考試」才出題 */
 export function ExamPage() {
   const { examId = '' } = useParams();
-  const { content } = useServices();
+  const { content, routes, progress, progressQueries } = useServices();
+  const record = useProgress((s) => s.snapshot.exams[examId]);
+  const [started, setStarted] = useState(false);
   const exam = content.getExam(examId);
   const request = useMemo<QuizRequest>(() => ({ kind: 'exam', examId }), [examId]);
   if (!exam) {
     return (
       <FocusPage back={paths.home()} backLabel="回首頁" backIcon="close" width={tokens.layout.narrowWidth}>
         <PageTitle>找不到這份考試</PageTitle>
+        <div>
+          <ButtonLink to={paths.home()} variant="primary">
+            回首頁
+          </ButtonLink>
+        </div>
       </FocusPage>
     );
   }
-  return <QuizRunner request={request} back={paths.home()} backLabel="回首頁" next={{ to: paths.home(), label: '回首頁' }} />;
+  if (started) {
+    return <QuizRunner request={request} back={paths.home()} backLabel="回首頁" next={{ to: paths.home(), label: '回首頁' }} />;
+  }
+  const isGrad = exam.kind === 'graduation';
+  const plan = routes.routePlan(exam.routeId, progress.getState().snapshot, content);
+  const notReady = isGrad && plan && !plan.graduationUnlocked;
+  return (
+    <FocusPage back={paths.home()} backLabel="回首頁" backIcon="close" width={tokens.layout.narrowWidth}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: tokens.space.xs }}>
+        <span style={{ color: tokens.color.muted }}>{isGrad ? '畢業考' : '模擬題'}</span>
+        <PageTitle>
+          {exam.title} {!exam.reviewed && <UnreviewedBadge title="題目還沒有人審過" />}
+        </PageTitle>
+      </div>
+      <Muted>
+        答對 {Math.round(exam.passRatio * 100)}% 才算過。
+        {exam.timeLimitSec ? `建議在 ${Math.round(exam.timeLimitSec / 60)} 分鐘內完成（不會強制結束）。` : ''}
+        題目{exam.source === '自編' ? '是自己出的，不是檢定題庫原文。' : `出處：${exam.source}。`}
+      </Muted>
+      {notReady && (
+        <Notice tone="warn">
+          <span data-testid="exam-not-ready">路線的課還沒全部完成（還差 {plan.lessons.length - plan.lessons.filter((id) => progressQueries.lessonAccess(progress.getState().snapshot, content, id).status === 'completed').length} 課）。現在考會比較吃力，建議先上完。</span>
+        </Notice>
+      )}
+      <Card gap={tokens.space.sm}>
+        <SectionTitle>考試內容</SectionTitle>
+        <ol data-testid="exam-sections" style={{ listStyle: 'none', padding: 0 }}>
+          {exam.sections.map((sec, i) => (
+            <li key={i} className="tsl-maprow" data-kind={sec.kind}>
+              <span style={{ flex: 1 }}>
+                <strong>{sec.title}</strong>
+                <span style={{ color: tokens.color.muted, fontSize: tokens.font.size.small }}>　{SECTION_LABELS[sec.kind]}</span>
+              </span>
+              <span style={{ color: tokens.color.muted, fontSize: tokens.font.size.small }}>{sectionSummary(sec)}</span>
+            </li>
+          ))}
+        </ol>
+        {exam.sections.some((x) => x.kind === 'practical') && <Muted small>術科：先自己比，再看答案對照，依評分項目自評。</Muted>}
+      </Card>
+      {record && (
+        <Muted small>
+          考過 {record.attempts} 次，最高 {record.bestRatio !== null ? Math.round(record.bestRatio * 100) : 0}%{record.passedAt ? '，已過關' : ''}。
+        </Muted>
+      )}
+      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <Button variant="primary" data-testid="exam-start" onClick={() => setStarted(true)}>
+          開始考試
+        </Button>
+      </div>
+    </FocusPage>
+  );
 }
