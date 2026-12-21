@@ -1,13 +1,14 @@
 /**
  * 播放器測試台（只在 vite 開發伺服器用，不會進 build）：
  *   /src/player/harness/index.html?word=wo&t=1&hand=right&cam=shoulder   定格（手動時鐘＋固定畫面），給截圖比對
+ *   ...&expr=negation|question-yn|question-wh|emphasis  強制表情
  *   /src/player/harness/index.html?mode=view&word=ta                      真的 SignPlayerView，自動播放（手機測試）
  *   /src/player/harness/index.html?mode=view&sentence=wo,ni,ta            句子連播
  * window.__player 是 SignPlayer，window.__clock 是手動時鐘。
  */
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import type { MineCamera, Sentence, Sign } from '@/contracts/content';
+import type { FaceExpression, MineCamera, Sentence, Sign } from '@/contracts/content';
 import { FIXTURE_BUNDLE } from '@/contracts/fixtures';
 import type { DominantHand, PlaybackItem, SignPlayer, Speed } from '@/contracts/player';
 import { createManualFrameClock } from '@/contracts/runtime';
@@ -80,6 +81,9 @@ if (q.get('mode') === 'view') {
   player.setDominantHand(hand);
   player.setMineCamera(cam);
   player.load(item, { autoplay: false });
+  // ?expr=negation：強制表情（A6 表情截圖用）
+  const expr = q.get('expr');
+  if (expr) player.setExpression(expr as FaceExpression);
   void player.attach({ front, mine }).then(() => {
     player.seek(Number(q.get('t') ?? '1'));
     clock.tick(0);
