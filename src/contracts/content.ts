@@ -266,7 +266,7 @@ export const FACE_EXPRESSION_LABELS: Record<FaceExpression, string> = {
 export const FaceChannelsSchema = z.object({
   /** 眉毛：-1 皺眉往下，1 上揚 */
   brows: z.number().min(-1).max(1),
-  /** 眼睛：-1 瞇眼，1 睜大 */
+  /** 眼睛：-0.8 左右是瞇眼，-1 是閉眼（-0.85 以下開始閉上），1 睜大 */
   eyes: z.number().min(-1).max(1),
   /** 嘴型 */
   mouth: z.enum(['neutral', 'closed-tight', 'open', 'corners-down', 'smile', 'pursed', 'puffed']),

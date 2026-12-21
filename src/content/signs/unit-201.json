@@ -6831,7 +6831,7 @@
       "location": "嘴巴",
       "movement": "一手拇指伸直放於嘴角，嘴巴做嚼檳榔狀",
       "orientation": "辭典沒寫掌心方向（示範用預設）",
-      "face": "辭典未註明（先用自然表情）"
+      "face": "嘴巴做嚼檳榔狀（嘴巴一開一合）"
     },
     "handshapeTag": "一指",
     "hands": "one",
@@ -7113,6 +7113,77 @@
           "start": 1.85,
           "end": 2.7
         }
+      ],
+      "face": [
+        {
+          "t": 0.45,
+          "expression": "neutral",
+          "weight": 0.6,
+          "channels": {
+            "mouth": "closed-tight"
+          }
+        },
+        {
+          "t": 0.65,
+          "expression": "neutral",
+          "weight": 0.6,
+          "channels": {
+            "mouth": "open"
+          }
+        },
+        {
+          "t": 0.85,
+          "expression": "neutral",
+          "weight": 0.6,
+          "channels": {
+            "mouth": "closed-tight"
+          }
+        },
+        {
+          "t": 1.05,
+          "expression": "neutral",
+          "weight": 0.6,
+          "channels": {
+            "mouth": "open"
+          }
+        },
+        {
+          "t": 1.25,
+          "expression": "neutral",
+          "weight": 0.6,
+          "channels": {
+            "mouth": "closed-tight"
+          }
+        },
+        {
+          "t": 1.45,
+          "expression": "neutral",
+          "weight": 0.6,
+          "channels": {
+            "mouth": "open"
+          }
+        },
+        {
+          "t": 1.65,
+          "expression": "neutral",
+          "weight": 0.6,
+          "channels": {
+            "mouth": "closed-tight"
+          }
+        },
+        {
+          "t": 1.85,
+          "expression": "neutral",
+          "weight": 0.6,
+          "channels": {
+            "mouth": "open"
+          }
+        },
+        {
+          "t": 2.05,
+          "expression": "neutral",
+          "weight": 0
+        }
       ]
     },
     "source": [
@@ -7123,7 +7194,7 @@
     "moeCategory": "飲食",
     "moeLevel": "common",
     "reviewed": false,
-    "notes": "辭典說明：「一手拇指伸直放於嘴角，嘴巴做嚼檳榔狀。」。五要素由辭典文字說明和手形、位置代碼整理；動作由 AI 照文字說明做成，辭典沒寫的掌心方向、幅度是預設，請對照辭典影片審稿。"
+    "notes": "辭典說明：「一手拇指伸直放於嘴角，嘴巴做嚼檳榔狀。」。五要素由辭典文字說明和手形、位置代碼整理；動作由 AI 照文字說明做成，辭典沒寫的掌心方向、幅度是預設，請對照辭典影片審稿。 S6 合併 3b 補臉部：嘴巴做嚼檳榔狀（嘴巴一開一合）（用表情通道覆寫）。"
   },
   {
     "id": "v2-395",

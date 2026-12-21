@@ -2528,7 +2528,7 @@
       "location": "眼睛",
       "movement": "一手食指與中指指向雙眼，雙眼閉起",
       "orientation": "辭典沒另外註明（照動作說明）",
-      "face": "辭典未註明（先用自然表情）"
+      "face": "雙眼閉起"
     },
     "handshapeTag": "二指",
     "hands": "one",
@@ -2733,6 +2733,29 @@
           "start": 1.75,
           "end": 2.6
         }
+      ],
+      "face": [
+        {
+          "t": 0.45,
+          "expression": "neutral",
+          "weight": 1,
+          "channels": {
+            "eyes": -1
+          }
+        },
+        {
+          "t": 1.75,
+          "expression": "neutral",
+          "weight": 1,
+          "channels": {
+            "eyes": -1
+          }
+        },
+        {
+          "t": 2.0,
+          "expression": "neutral",
+          "weight": 0
+        }
       ]
     },
     "source": [
@@ -2743,7 +2766,7 @@
     "moeCategory": "教育",
     "moeLevel": "common",
     "reviewed": false,
-    "notes": "辭典說明：「一手食指與中指指向雙眼，雙眼閉起。」動作由 AI 照這段文字做，沒有看辭典影片；手形、朝向、幅度請對照辭典審稿。"
+    "notes": "辭典說明：「一手食指與中指指向雙眼，雙眼閉起。」動作由 AI 照這段文字做，沒有看辭典影片；手形、朝向、幅度請對照辭典審稿。 S6 合併 3b 補臉部：雙眼閉起（用表情通道覆寫）。"
   },
   {
     "id": "edu-huaiyun",

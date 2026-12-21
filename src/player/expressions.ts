@@ -129,6 +129,8 @@ export function faceMorphWeights(f: FaceState): Record<string, number> {
     ...both('BrowDown', neg(f.brows) * 0.9),
     ...both('EyeWide', pos(f.eyes) * 0.8),
     ...both('EyeSquint', neg(f.eyes) * 0.8),
+    // eyes 低於 -0.85 才開始閉眼（既有表情最低 -0.8，不受影響）；-1 是完全閉上（例：視障「雙眼閉起」）
+    ...both('EyeBlink', Math.min(1, Math.max(0, (neg(f.eyes) - 0.85) / 0.15))),
     ...both('MouthPress', m['closed-tight'] * 0.8),
     MouthRollLower: m['closed-tight'] * 0.3,
     JawOpen: m.open * 0.35,

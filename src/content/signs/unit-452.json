@@ -5531,7 +5531,7 @@
       "location": "臉頰",
       "movement": "一手食指重複輕觸鼓起之臉頰",
       "orientation": "辭典沒另外註明（照動作說明）",
-      "face": "辭典未註明（先用自然表情）"
+      "face": "鼓起之臉頰"
     },
     "handshapeTag": "一指",
     "hands": "one",
@@ -5813,6 +5813,29 @@
           "start": 1.55,
           "end": 2.4
         }
+      ],
+      "face": [
+        {
+          "t": 0.45,
+          "expression": "neutral",
+          "weight": 1,
+          "channels": {
+            "mouth": "puffed"
+          }
+        },
+        {
+          "t": 1.55,
+          "expression": "neutral",
+          "weight": 1,
+          "channels": {
+            "mouth": "puffed"
+          }
+        },
+        {
+          "t": 1.8,
+          "expression": "neutral",
+          "weight": 0
+        }
       ]
     },
     "source": [
@@ -5823,7 +5846,7 @@
     "moeCategory": "教育",
     "moeLevel": "common",
     "reviewed": false,
-    "notes": "辭典說明：「一手食指重複輕觸鼓起之臉頰。」動作由 AI 照這段文字做，沒有看辭典影片；手形、朝向、幅度請對照辭典審稿。"
+    "notes": "辭典說明：「一手食指重複輕觸鼓起之臉頰。」動作由 AI 照這段文字做，沒有看辭典影片；手形、朝向、幅度請對照辭典審稿。 S6 合併 3b 補臉部：鼓起之臉頰（用表情通道覆寫）。"
   },
   {
     "id": "edu-chaojia",

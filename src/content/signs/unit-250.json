@@ -2882,7 +2882,7 @@
       "location": "另一手的手背",
       "movement": "一手手指彎曲重複抓另一手手背，嘴巴嘟起",
       "orientation": "一手手指彎曲重複抓另一手手背",
-      "face": "辭典未註明（先用自然表情）"
+      "face": "嘴巴嘟起"
     },
     "handshapeTag": "五指",
     "hands": "two",
@@ -3472,6 +3472,29 @@
           "start": 1.65,
           "end": 2.5
         }
+      ],
+      "face": [
+        {
+          "t": 0.45,
+          "expression": "neutral",
+          "weight": 1,
+          "channels": {
+            "mouth": "pursed"
+          }
+        },
+        {
+          "t": 1.65,
+          "expression": "neutral",
+          "weight": 1,
+          "channels": {
+            "mouth": "pursed"
+          }
+        },
+        {
+          "t": 1.9,
+          "expression": "neutral",
+          "weight": 0
+        }
       ]
     },
     "source": [
@@ -3482,7 +3505,7 @@
     "moeCategory": "動、植物、水果",
     "moeLevel": "common",
     "reviewed": false,
-    "notes": "辭典說明：「一手手指彎曲重複抓另一手手背，嘴巴嘟起。」。五要素由辭典文字說明和手形、位置代碼整理；動作由 AI 照文字說明做成，辭典沒寫的掌心方向、幅度是預設，請對照辭典影片審稿。"
+    "notes": "辭典說明：「一手手指彎曲重複抓另一手手背，嘴巴嘟起。」。五要素由辭典文字說明和手形、位置代碼整理；動作由 AI 照文字說明做成，辭典沒寫的掌心方向、幅度是預設，請對照辭典影片審稿。 S6 合併 3b 補臉部：嘴巴嘟起（用表情通道覆寫）。"
   },
   {
     "id": "v2-1548",

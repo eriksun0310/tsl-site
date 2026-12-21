@@ -147,6 +147,14 @@ describe('表情（A6）', () => {
     expect(e.EyeSquintLeft).toBeGreaterThan(0.5);
     expect(e.MouthPressLeft).toBeGreaterThan(0.5);
   });
+  it('閉眼（eyes = -1）、嘟嘴、鼓頰用通道覆寫做得出來；既有表情不會閉眼', () => {
+    const closed = faceMorphWeights({ ...faceStateOf('neutral'), eyes: -1 });
+    expect(closed.EyeBlinkLeft).toBe(1);
+    expect(closed.EyeBlinkRight).toBe(1);
+    for (const ex of ['emphasis', 'sad', 'happy', 'question-wh'] as const) expect(faceMorphWeights(faceStateOf(ex)).EyeBlinkLeft).toBe(0);
+    expect(faceMorphWeights({ ...faceStateOf('neutral'), mouth: { ...faceStateOf('neutral').mouth, pursed: 1 } }).MouthPucker).toBeGreaterThan(0.5);
+    expect(faceMorphWeights({ ...faceStateOf('neutral'), mouth: { ...faceStateOf('neutral').mouth, puffed: 1 } }).CheekPuff).toBeGreaterThan(0.5);
+  });
 });
 
 /* ---------- 命令式播放器（用假的 engine，不需要 WebGL） ---------- */
