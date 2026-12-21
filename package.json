@@ -14,7 +14,8 @@
     "validate-content": "tsx scripts/validate-content.ts --strict",
     "e2e": "playwright test",
     "verify": "npm run typecheck && npm run lint && npm run test && npm run validate-content && npm run build && npm run size && npm run e2e",
-    "size": "tsx scripts/check-size.ts"
+    "size": "tsx scripts/check-size.ts",
+    "editor": "vite --open /tools/pose-editor/index.html"
   },
   "dependencies": {
     "idb": "^8.0.4",
