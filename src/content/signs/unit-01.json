@@ -1,0 +1,1211 @@
+[
+  {
+    "id": "wo",
+    "gloss": "我",
+    "lesson": "1-1",
+    "elements": {
+      "handshape": "握拳，食指伸出",
+      "location": "胸口中間",
+      "movement": "拳頭貼上胸口，食指點一下",
+      "orientation": "手背朝外，指尖朝向自己",
+      "face": "自然"
+    },
+    "handshapeTag": "食指",
+    "hands": "one",
+    "referent": "self",
+    "confusables": [
+      {
+        "signId": "ni",
+        "diff": "三個詞都用食指：「我」指自己胸口，「你」指正前方的人。"
+      }
+    ],
+    "mineCaption": {
+      "shoulder": "從自己{慣用}肩後看：拳頭貼在胸口中間，食指往內點自己。",
+      "eyes": "你看到自己{慣用}手的手背貼在胸前，食指往內點胸口，前臂幾乎水平，手肘在腰側。",
+      "top": "從正上方看（畫面上方是前方）：你的{慣用}手放在胸口正前方，食指往內點自己的胸口。"
+    },
+    "motion": {
+      "timing": {
+        "duration": 2.3,
+        "coreStart": 0.65,
+        "coreEnd": 1.45
+      },
+      "dominant": {
+        "keys": [
+          {
+            "t": 0,
+            "pose": "rest"
+          },
+          {
+            "t": 0.25,
+            "pose": "rest"
+          },
+          {
+            "t": 0.45,
+            "pose": {
+              "position": [
+                -0.17300000000000001,
+                -0.2975,
+                0.35
+              ],
+              "fingerDir": [
+                0.7639993577332336,
+                -0.6423857968263343,
+                0.060377722870294664
+              ],
+              "palmNormal": [
+                0.7071067811865475,
+                0,
+                -0.7071067811865475
+              ],
+              "shape": {
+                "thumb": 0.625,
+                "index": [
+                  1.00375,
+                  0.35624999999999996,
+                  0.2175
+                ],
+                "middle": 0.69,
+                "ring": 0.71,
+                "pinky": 0.73
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 0.65,
+            "pose": {
+              "position": [
+                -0.09,
+                -0.15,
+                0.225
+              ],
+              "fingerDir": [
+                0.9889363528682975,
+                0.14834045293024462,
+                0
+              ],
+              "palmNormal": [
+                0,
+                0,
+                -1
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": [
+                  1.5,
+                  0.1,
+                  0.05
+                ],
+                "middle": 1,
+                "ring": 1,
+                "pinky": 1
+              }
+            }
+          },
+          {
+            "t": 0.8,
+            "pose": {
+              "position": [
+                -0.09,
+                -0.15,
+                0.195
+              ],
+              "fingerDir": [
+                0.9889363528682975,
+                0.14834045293024462,
+                0
+              ],
+              "palmNormal": [
+                0,
+                0,
+                -1
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": [
+                  1.5,
+                  0.1,
+                  0.05
+                ],
+                "middle": 1,
+                "ring": 1,
+                "pinky": 1
+              }
+            }
+          },
+          {
+            "t": 1.45,
+            "pose": {
+              "position": [
+                -0.09,
+                -0.15,
+                0.195
+              ],
+              "fingerDir": [
+                0.9889363528682975,
+                0.14834045293024462,
+                0
+              ],
+              "palmNormal": [
+                0,
+                0,
+                -1
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": [
+                  1.5,
+                  0.1,
+                  0.05
+                ],
+                "middle": 1,
+                "ring": 1,
+                "pinky": 1
+              }
+            }
+          },
+          {
+            "t": 1.7,
+            "pose": {
+              "position": [
+                -0.17300000000000001,
+                -0.2975,
+                0.335
+              ],
+              "fingerDir": [
+                0.7639993577332336,
+                -0.6423857968263343,
+                0.060377722870294664
+              ],
+              "palmNormal": [
+                0.7071067811865475,
+                0,
+                -0.7071067811865475
+              ],
+              "shape": {
+                "thumb": 0.625,
+                "index": [
+                  1.00375,
+                  0.35624999999999996,
+                  0.21750000000000003
+                ],
+                "middle": 0.69,
+                "ring": 0.71,
+                "pinky": 0.73
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 1.95,
+            "pose": "rest"
+          },
+          {
+            "t": 2.3,
+            "pose": "rest"
+          }
+        ]
+      },
+      "nonDominant": {
+        "mode": "rest"
+      },
+      "segments": [
+        {
+          "kind": "prepare",
+          "start": 0,
+          "end": 0.65
+        },
+        {
+          "kind": "stroke",
+          "start": 0.65,
+          "end": 0.8
+        },
+        {
+          "kind": "hold",
+          "start": 0.8,
+          "end": 1.45
+        },
+        {
+          "kind": "retract",
+          "start": 1.45,
+          "end": 2.3
+        }
+      ],
+      "markers": [
+        {
+          "kind": "ring",
+          "position": [
+            -0.01,
+            -0.13,
+            0.13
+          ],
+          "from": 0.6,
+          "to": 1.6
+        }
+      ]
+    },
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/1050",
+    "sourceLabel": "台灣手語線上辭典「我_B」",
+    "reviewed": false,
+    "notes": "辭典說明：「一手食指指著胸口。」姿勢與五要素沿用原型（contracts/fixtures.ts）。"
+  },
+  {
+    "id": "ni",
+    "gloss": "你",
+    "lesson": "1-1",
+    "elements": {
+      "handshape": "握拳，食指伸出",
+      "location": "下巴高度、靠近身體",
+      "movement": "食指朝對方指一下",
+      "orientation": "指尖朝向對方",
+      "face": "自然"
+    },
+    "handshapeTag": "食指",
+    "hands": "one",
+    "referent": "addressee",
+    "confusables": [
+      {
+        "signId": "ta",
+        "diff": "「你」指正前方的人，「他」往側邊指、頭也轉過去。"
+      },
+      {
+        "signId": "wo",
+        "diff": "「我」指自己胸口，「你」指正前方的人。"
+      }
+    ],
+    "mineCaption": {
+      "shoulder": "從自己{慣用}肩後看：食指指向前面的人（藍色）。",
+      "eyes": "手抬到下巴前方，食指往正前方指出去，手在畫面{慣用}邊。",
+      "top": "從正上方看（畫面上方是前方）：食指從{慣用}手往正前方指出去。"
+    },
+    "motion": {
+      "timing": {
+        "duration": 2.3,
+        "coreStart": 0.65,
+        "coreEnd": 1.45
+      },
+      "dominant": {
+        "keys": [
+          {
+            "t": 0,
+            "pose": "rest"
+          },
+          {
+            "t": 0.25,
+            "pose": "rest"
+          },
+          {
+            "t": 0.45,
+            "pose": {
+              "position": [
+                -0.14099165561734323,
+                -0.2548799734816238,
+                0.24266688765313527
+              ],
+              "fingerDir": [
+                0.05013021294992196,
+                -0.6328868035992775,
+                0.7726197354323049
+              ],
+              "palmNormal": [
+                0.8061097014871343,
+                -0.5885146402428552,
+                0.06194890949924792
+              ],
+              "shape": {
+                "thumb": 0.625,
+                "index": 0.175,
+                "middle": 0.69,
+                "ring": 0.71,
+                "pinky": 0.73
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 0.65,
+            "pose": {
+              "position": [
+                -0.08198331123468648,
+                -0.06475994696324754,
+                0.2903337753062705
+              ],
+              "fingerDir": [
+                0.04958278086716189,
+                0.11899867408118853,
+                0.9916556173432378
+              ],
+              "palmNormal": [
+                0.29962570166335345,
+                -0.9488147219339526,
+                0.09987523388778449
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": 0,
+                "middle": 1,
+                "ring": 1,
+                "pinky": 1
+              }
+            }
+          },
+          {
+            "t": 0.8,
+            "pose": {
+              "position": [
+                -0.08,
+                -0.06,
+                0.33
+              ],
+              "fingerDir": [
+                0.04958278086716189,
+                0.11899867408118853,
+                0.9916556173432378
+              ],
+              "palmNormal": [
+                0.29962570166335345,
+                -0.9488147219339526,
+                0.09987523388778449
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": 0,
+                "middle": 1,
+                "ring": 1,
+                "pinky": 1
+              }
+            }
+          },
+          {
+            "t": 1.45,
+            "pose": {
+              "position": [
+                -0.08,
+                -0.06,
+                0.33
+              ],
+              "fingerDir": [
+                0.04958278086716189,
+                0.11899867408118853,
+                0.9916556173432378
+              ],
+              "palmNormal": [
+                0.29962570166335345,
+                -0.9488147219339526,
+                0.09987523388778449
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": 0,
+                "middle": 1,
+                "ring": 1,
+                "pinky": 1
+              }
+            }
+          },
+          {
+            "t": 1.7,
+            "pose": {
+              "position": [
+                -0.14,
+                -0.2525,
+                0.2625
+              ],
+              "fingerDir": [
+                0.05013021294992197,
+                -0.6328868035992776,
+                0.7726197354323049
+              ],
+              "palmNormal": [
+                0.8061097014871343,
+                -0.5885146402428552,
+                0.06194890949924792
+              ],
+              "shape": {
+                "thumb": 0.625,
+                "index": 0.175,
+                "middle": 0.69,
+                "ring": 0.71,
+                "pinky": 0.73
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 1.95,
+            "pose": "rest"
+          },
+          {
+            "t": 2.3,
+            "pose": "rest"
+          }
+        ]
+      },
+      "nonDominant": {
+        "mode": "rest"
+      },
+      "segments": [
+        {
+          "kind": "prepare",
+          "start": 0,
+          "end": 0.65
+        },
+        {
+          "kind": "stroke",
+          "start": 0.65,
+          "end": 0.8
+        },
+        {
+          "kind": "hold",
+          "start": 0.8,
+          "end": 1.45
+        },
+        {
+          "kind": "retract",
+          "start": 1.45,
+          "end": 2.3
+        }
+      ],
+      "markers": [
+        {
+          "kind": "arrow",
+          "length": 0.07,
+          "from": 0.6,
+          "to": 1.6
+        }
+      ]
+    },
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/2499",
+    "sourceLabel": "台灣手語線上辭典「你」",
+    "reviewed": false,
+    "notes": "辭典說明：「一手食指指向對方。」姿勢與五要素沿用原型（contracts/fixtures.ts）。"
+  },
+  {
+    "id": "ta",
+    "gloss": "他",
+    "lesson": "1-1",
+    "elements": {
+      "handshape": "握拳，食指伸出",
+      "location": "慣用手那側、肩膀高度",
+      "movement": "食指水平往旁邊指，頭跟著轉過去",
+      "orientation": "手背朝上，指尖朝旁邊",
+      "face": "自然"
+    },
+    "handshapeTag": "食指",
+    "hands": "one",
+    "referent": "third",
+    "confusables": [
+      {
+        "signId": "ni",
+        "diff": "「你」指正前方的人，「他」往側邊指、頭也轉過去。"
+      }
+    ],
+    "mineCaption": {
+      "shoulder": "從自己{慣用}肩後看：食指水平指向{慣用}邊的人（黃色），頭也轉過去看。",
+      "eyes": "手抬到{慣用}肩高度，食指水平往你的{慣用}邊指出去。（比的時候頭也要轉過去看，這裡畫面固定朝前，方便看清楚方向）",
+      "top": "手抬到{慣用}肩高度，食指水平往你的{慣用}邊指出去。（比的時候頭也要轉過去看，這裡畫面固定朝前，方便看清楚方向）"
+    },
+    "framing": "wide",
+    "motion": {
+      "timing": {
+        "duration": 2.3,
+        "coreStart": 0.65,
+        "coreEnd": 1.45
+      },
+      "dominant": {
+        "keys": [
+          {
+            "t": 0,
+            "pose": "rest"
+          },
+          {
+            "t": 0.25,
+            "pose": "rest"
+          },
+          {
+            "t": 0.45,
+            "pose": {
+              "position": [
+                -0.24751228700429628,
+                -0.2507295119979782,
+                0.24235655500126357
+              ],
+              "fingerDir": [
+                -0.7846011443894023,
+                -0.5373059002998861,
+                0.30935968342007497
+              ],
+              "palmNormal": [
+                0.7410848690470696,
+                -0.6639831034977851,
+                0.09959746552466776
+              ],
+              "shape": {
+                "thumb": 0.625,
+                "index": 0.175,
+                "middle": 0.69,
+                "ring": 0.71,
+                "pinky": 0.73
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 0.65,
+            "pose": {
+              "position": [
+                -0.2950245740085925,
+                -0.05645902399595647,
+                0.2897131100025272
+              ],
+              "fingerDir": [
+                -0.8743856497851874,
+                0.41147559989891175,
+                0.2571722499368198
+              ],
+              "palmNormal": [
+                0.0984135662610246,
+                -0.9841356626102459,
+                0.14762034939153687
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": 0,
+                "middle": 1,
+                "ring": 1,
+                "pinky": 1
+              }
+            }
+          },
+          {
+            "t": 0.8,
+            "pose": {
+              "position": [
+                -0.33,
+                -0.04,
+                0.3
+              ],
+              "fingerDir": [
+                -0.8743856497851874,
+                0.41147559989891175,
+                0.2571722499368198
+              ],
+              "palmNormal": [
+                0.0984135662610246,
+                -0.9841356626102459,
+                0.14762034939153687
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": 0,
+                "middle": 1,
+                "ring": 1,
+                "pinky": 1
+              }
+            }
+          },
+          {
+            "t": 1.45,
+            "pose": {
+              "position": [
+                -0.33,
+                -0.04,
+                0.3
+              ],
+              "fingerDir": [
+                -0.8743856497851874,
+                0.41147559989891175,
+                0.2571722499368198
+              ],
+              "palmNormal": [
+                0.0984135662610246,
+                -0.9841356626102459,
+                0.14762034939153687
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": 0,
+                "middle": 1,
+                "ring": 1,
+                "pinky": 1
+              }
+            }
+          },
+          {
+            "t": 1.7,
+            "pose": {
+              "position": [
+                -0.265,
+                -0.24250000000000002,
+                0.2475
+              ],
+              "fingerDir": [
+                -0.7846011443894023,
+                -0.537305900299886,
+                0.30935968342007497
+              ],
+              "palmNormal": [
+                0.7410848690470696,
+                -0.6639831034977851,
+                0.09959746552466776
+              ],
+              "shape": {
+                "thumb": 0.625,
+                "index": 0.175,
+                "middle": 0.69,
+                "ring": 0.71,
+                "pinky": 0.73
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 1.95,
+            "pose": "rest"
+          },
+          {
+            "t": 2.3,
+            "pose": "rest"
+          }
+        ],
+        "elbowPole": [
+          -0.8,
+          -0.8,
+          -0.1
+        ]
+      },
+      "nonDominant": {
+        "mode": "rest"
+      },
+      "head": [
+        {
+          "t": 0,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0
+        },
+        {
+          "t": 0.4,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0
+        },
+        {
+          "t": 0.8,
+          "yaw": -0.55,
+          "pitch": 0,
+          "roll": 0
+        },
+        {
+          "t": 1.45,
+          "yaw": -0.55,
+          "pitch": 0,
+          "roll": 0
+        },
+        {
+          "t": 1.85,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0
+        },
+        {
+          "t": 2.3,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0
+        }
+      ],
+      "segments": [
+        {
+          "kind": "prepare",
+          "start": 0,
+          "end": 0.65
+        },
+        {
+          "kind": "stroke",
+          "start": 0.65,
+          "end": 0.8
+        },
+        {
+          "kind": "hold",
+          "start": 0.8,
+          "end": 1.45
+        },
+        {
+          "kind": "retract",
+          "start": 1.45,
+          "end": 2.3
+        }
+      ],
+      "markers": [
+        {
+          "kind": "arrow",
+          "length": 0.2,
+          "from": 0.6,
+          "to": 1.6
+        }
+      ]
+    },
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/972",
+    "sourceLabel": "台灣手語線上辭典「他_A」",
+    "reviewed": false,
+    "notes": "辭典說明：「一手食指指向他方。」姿勢與五要素沿用原型（contracts/fixtures.ts）。"
+  },
+  {
+    "id": "zhe",
+    "gloss": "這",
+    "lesson": "1-1",
+    "elements": {
+      "handshape": "一手食指伸直（辭典手形「一」 b 型）",
+      "location": "身體前方",
+      "movement": "在身前向下指",
+      "orientation": "辭典文字未寫，請對照辭典影片",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "一",
+    "hands": "one",
+    "confusables": [
+      {
+        "signId": "ni",
+        "diff": "手形「一」、位置（身體前方）都一樣，差在動作：「這」一手食指伸直，在身前向下指；「你」一手食指指向對方。"
+      },
+      {
+        "signId": "ta",
+        "diff": "手形「一」、位置（身體前方）都一樣，差在動作：「這」一手食指伸直，在身前向下指；「他」一手食指指向他方。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/2221",
+    "sourceLabel": "台灣手語線上辭典「這」",
+    "reviewed": false,
+    "notes": "辭典說明：「一手食指伸直，在身前向下指。」五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  },
+  {
+    "id": "women",
+    "gloss": "我們",
+    "lesson": "1-2",
+    "elements": {
+      "handshape": "辭典手形「一」 b 型",
+      "location": "胸口 → 身體前方",
+      "movement": "一手食指先指胸口後在身前劃一圈",
+      "orientation": "辭典文字未寫，請對照辭典影片",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "一",
+    "hands": "one",
+    "confusables": [
+      {
+        "signId": "wo",
+        "diff": "手形「一」、位置（胸口）都一樣，差在動作：「我們」一手食指先指胸口後在身前劃一圈；「我」一手食指指著胸口。"
+      },
+      {
+        "signId": "nimen",
+        "diff": "兩個都用手形「一」，「我們」在胸口，「你們」在身體前方。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/2416",
+    "sourceLabel": "台灣手語線上辭典「我們」",
+    "reviewed": false,
+    "notes": "辭典說明：「一手食指先指胸口後在身前劃一圈。」五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  },
+  {
+    "id": "nimen",
+    "gloss": "你們",
+    "lesson": "1-2",
+    "elements": {
+      "handshape": "辭典手形「一」 b 型",
+      "location": "身體前方",
+      "movement": "一手食指在身前重複畫圈",
+      "orientation": "辭典文字未寫，請對照辭典影片",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "一",
+    "hands": "one",
+    "confusables": [
+      {
+        "signId": "tamen",
+        "diff": "手形「一」、位置（身體前方）都一樣，差在動作：「你們」一手食指在身前重複畫圈；「他們」一手食指指向外邊並繞圈。"
+      },
+      {
+        "signId": "dajia",
+        "diff": "手形「一」、位置（身體前方）都一樣，差在動作：「你們」一手食指在身前重複畫圈；「大家」一手食指向下繞圈。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/2500",
+    "sourceLabel": "台灣手語線上辭典「你們」",
+    "reviewed": false,
+    "notes": "辭典說明：「一手食指在身前重複畫圈。」五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  },
+  {
+    "id": "tamen",
+    "gloss": "他們",
+    "lesson": "1-2",
+    "elements": {
+      "handshape": "辭典手形「一」 b 型",
+      "location": "身體前方",
+      "movement": "一手食指指向外邊並繞圈",
+      "orientation": "辭典文字未寫，請對照辭典影片",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "一",
+    "hands": "one",
+    "confusables": [
+      {
+        "signId": "nimen",
+        "diff": "手形「一」、位置（身體前方）都一樣，差在動作：「他們」一手食指指向外邊並繞圈；「你們」一手食指在身前重複畫圈。"
+      },
+      {
+        "signId": "dajia",
+        "diff": "手形「一」、位置（身體前方）都一樣，差在動作：「他們」一手食指指向外邊並繞圈；「大家」一手食指向下繞圈。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/2211",
+    "sourceLabel": "台灣手語線上辭典「他們」",
+    "reviewed": false,
+    "notes": "辭典說明：「一手食指指向外邊並繞圈。」五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  },
+  {
+    "id": "dajia",
+    "gloss": "大家",
+    "lesson": "1-2",
+    "elements": {
+      "handshape": "辭典手形「一」",
+      "location": "身體前方",
+      "movement": "一手食指向下繞圈",
+      "orientation": "辭典文字未寫，請對照辭典影片",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "一",
+    "hands": "one",
+    "confusables": [
+      {
+        "signId": "nimen",
+        "diff": "手形「一」、位置（身體前方）都一樣，差在動作：「大家」一手食指向下繞圈；「你們」一手食指在身前重複畫圈。"
+      },
+      {
+        "signId": "tamen",
+        "diff": "手形「一」、位置（身體前方）都一樣，差在動作：「大家」一手食指向下繞圈；「他們」一手食指指向外邊並繞圈。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/2909",
+    "sourceLabel": "台灣手語線上辭典「大家」",
+    "reviewed": false,
+    "notes": "辭典說明：「一手食指向下繞圈。」五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  },
+  {
+    "id": "mingzi",
+    "gloss": "名字",
+    "lesson": "1-3",
+    "elements": {
+      "handshape": "辭典手形「男」，另一手手形「手」",
+      "location": "身體前方",
+      "movement": "一手拇指伸直碰另一手手掌心",
+      "orientation": "辭典文字未寫，請對照辭典影片",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "男",
+    "hands": "two",
+    "confusables": [
+      {
+        "signId": "ren",
+        "diff": "兩個都在身體前方，「名字」用手形「男」，「人」用手形「一」。"
+      },
+      {
+        "signId": "ta-b",
+        "diff": "兩個都在身體前方，「名字」用手形「男」，「他」用手形「一」。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/1388",
+    "sourceLabel": "台灣手語線上辭典「名字_N」",
+    "reviewed": false,
+    "notes": "辭典說明：「一手拇指伸直碰另一手手掌心。」辭典另有 名字_S 的比法，本站先教「名字_N」。條目名的 _N／_S 推測是北部／南部比法，待審。五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  },
+  {
+    "id": "shenme",
+    "gloss": "什麼",
+    "lesson": "1-3",
+    "elements": {
+      "handshape": "辭典手形「一」",
+      "location": "身體前方",
+      "movement": "一手食指向上伸直在身體前左右幌動",
+      "orientation": "辭典文字未寫，請對照辭典影片",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "一",
+    "hands": "one",
+    "confusables": [
+      {
+        "signId": "na",
+        "diff": "手形「一」、位置（身體前方）都一樣，差在動作：「什麼」一手食指向上伸直在身體前左右幌動；「那」一手食指伸直，指尖向外點。"
+      },
+      {
+        "signId": "ren",
+        "diff": "「什麼」是單手詞，「人」是雙手詞；手形「一」、位置（身體前方）都一樣，差在動作：「什麼」一手食指向上伸直在身體前左右幌動；「人」雙手食指伸直做「人」字形。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/2446",
+    "sourceLabel": "台灣手語線上辭典「什麼_A」",
+    "reviewed": false,
+    "notes": "辭典說明：「一手食指向上伸直在身體前左右幌動。」辭典另有 什麼_B 的比法，本站先教「什麼_A」。五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  },
+  {
+    "id": "shei",
+    "gloss": "誰",
+    "lesson": "1-3",
+    "elements": {
+      "handshape": "一手拇指伸直，其餘四指指背貼臉頰（辭典手形「九」 a 型）",
+      "location": "臉頰",
+      "movement": "一手拇指伸直，其餘四指指背貼臉頰",
+      "orientation": "辭典文字未寫，請對照辭典影片",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "九",
+    "hands": "one",
+    "confusables": [
+      {
+        "signId": "shenme",
+        "diff": "「誰」用手形「九」在臉頰，「什麼」用手形「一」在身體前方。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/2450",
+    "sourceLabel": "台灣手語線上辭典「誰」",
+    "reviewed": false,
+    "notes": "辭典說明：「一手拇指伸直，其餘四指指背貼臉頰。」五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  },
+  {
+    "id": "na",
+    "gloss": "那",
+    "lesson": "1-3",
+    "elements": {
+      "handshape": "一手食指伸直（辭典手形「一」 b 型）",
+      "location": "身體前方",
+      "movement": "指尖向外點",
+      "orientation": "辭典文字未寫，請對照辭典影片",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "一",
+    "hands": "one",
+    "confusables": [
+      {
+        "signId": "shenme",
+        "diff": "手形「一」、位置（身體前方）都一樣，差在動作：「那」一手食指伸直，指尖向外點；「什麼」一手食指向上伸直在身體前左右幌動。"
+      },
+      {
+        "signId": "ren",
+        "diff": "「那」是單手詞，「人」是雙手詞；手形「一」、位置（身體前方）都一樣，差在動作：「那」一手食指伸直，指尖向外點；「人」雙手食指伸直做「人」字形。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/2207",
+    "sourceLabel": "台灣手語線上辭典「那」",
+    "reviewed": false,
+    "notes": "辭典說明：「一手食指伸直，指尖向外點。」五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  },
+  {
+    "id": "ren",
+    "gloss": "人",
+    "lesson": "1-3",
+    "elements": {
+      "handshape": "雙手食指伸直做「人」字形（辭典手形「一」）",
+      "location": "身體前方",
+      "movement": "雙手食指伸直做「人」字形",
+      "orientation": "辭典文字未寫，請對照辭典影片",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "一",
+    "hands": "two",
+    "confusables": [
+      {
+        "signId": "ta-b",
+        "diff": "手形「一」、位置（身體前方）都一樣，差在動作：「人」雙手食指伸直做「人」字形；「他」一手食指指向另一手拇指。"
+      },
+      {
+        "signId": "shenme",
+        "diff": "「人」是雙手詞，「什麼」是單手詞；手形「一」、位置（身體前方）都一樣，差在動作：「人」雙手食指伸直做「人」字形；「什麼」一手食指向上伸直在身體前左右幌動。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/1611",
+    "sourceLabel": "台灣手語線上辭典「人_A」",
+    "reviewed": false,
+    "notes": "辭典說明：「雙手食指伸直做「人」字形。」辭典另有 人、人_B 的比法，本站先教「人_A」。五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  },
+  {
+    "id": "ta-b",
+    "gloss": "他",
+    "lesson": "1-3",
+    "elements": {
+      "handshape": "辭典手形「一」 b 型，另一手手形「男」",
+      "location": "身體前方",
+      "movement": "一手食指指向另一手拇指",
+      "orientation": "辭典文字未寫，請對照辭典影片",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "一",
+    "hands": "two",
+    "confusables": [
+      {
+        "signId": "ren",
+        "diff": "手形「一」、位置（身體前方）都一樣，差在動作：「他」一手食指指向另一手拇指；「人」雙手食指伸直做「人」字形。"
+      },
+      {
+        "signId": "shenme",
+        "diff": "「他」是雙手詞，「什麼」是單手詞；手形「一」、位置（身體前方）都一樣，差在動作：「他」一手食指指向另一手拇指；「什麼」一手食指向上伸直在身體前左右幌動。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/971",
+    "sourceLabel": "台灣手語線上辭典「他_B」",
+    "reviewed": false,
+    "notes": "辭典說明：「一手食指指向另一手拇指。」辭典另有 他_A 的比法，本站先教「他_B」。五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  },
+  {
+    "id": "pengyou",
+    "gloss": "朋友",
+    "lesson": "1-4",
+    "elements": {
+      "handshape": "辭典手形「九」 b 型",
+      "location": "身體前方",
+      "movement": "雙手相握輕搖",
+      "orientation": "辭典文字未寫，請對照辭典影片",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "九",
+    "hands": "two",
+    "confusables": [
+      {
+        "signId": "bushi",
+        "diff": "兩個都在身體前方，「朋友」用手形「九」，「不是」用手形「六」。"
+      },
+      {
+        "signId": "xuesheng",
+        "diff": "兩個都在身體前方，「朋友」用手形「九」，「學生」用手形「手」。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/849",
+    "sourceLabel": "台灣手語線上辭典「朋友」",
+    "reviewed": false,
+    "notes": "辭典說明：「雙手相握輕搖。」五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  },
+  {
+    "id": "shi",
+    "gloss": "是",
+    "lesson": "1-4",
+    "elements": {
+      "handshape": "一手拇指貼於掌心（辭典手形「胡」）",
+      "location": "下巴",
+      "movement": "其餘伸直觸下顎",
+      "orientation": "辭典文字未寫，請對照辭典影片",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "胡",
+    "hands": "one",
+    "confusables": [
+      {
+        "signId": "zhen",
+        "diff": "「是」用手形「胡」在下巴，「真」用手形「男」在胸口。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/163",
+    "sourceLabel": "台灣手語線上辭典「是」",
+    "reviewed": false,
+    "notes": "辭典說明：「一手拇指貼於掌心，其餘伸直觸下顎。」五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  },
+  {
+    "id": "bushi",
+    "gloss": "不是",
+    "lesson": "1-4",
+    "elements": {
+      "handshape": "雙手拇指與食指伸直（辭典手形「六」）",
+      "location": "身體前方",
+      "movement": "手腕左右轉動",
+      "orientation": "辭典文字未寫，請對照辭典影片",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "六",
+    "hands": "two",
+    "confusables": [
+      {
+        "signId": "pengyou",
+        "diff": "兩個都在身體前方，「不是」用手形「六」，「朋友」用手形「九」。"
+      },
+      {
+        "signId": "xuesheng",
+        "diff": "兩個都在身體前方，「不是」用手形「六」，「學生」用手形「手」。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/1454",
+    "sourceLabel": "台灣手語線上辭典「不是_A」",
+    "reviewed": false,
+    "notes": "辭典說明：「雙手拇指與食指伸直，手腕左右轉動。」辭典另有 不是_B 的比法，本站先教「不是_A」。五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  },
+  {
+    "id": "zhen",
+    "gloss": "真",
+    "lesson": "1-4",
+    "elements": {
+      "handshape": "辭典手形「男」",
+      "location": "胸口",
+      "movement": "一手拇指伸直在胸前由下往上移動",
+      "orientation": "辭典文字未寫，請對照辭典影片",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "男",
+    "hands": "one",
+    "confusables": [
+      {
+        "signId": "women",
+        "diff": "兩個都在胸口，「真」用手形「男」，「我們」用手形「一」。"
+      },
+      {
+        "signId": "wo",
+        "diff": "兩個都在胸口，「真」用手形「男」，「我」用手形「一」。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/2286",
+    "sourceLabel": "台灣手語線上辭典「真」",
+    "reviewed": false,
+    "notes": "辭典說明：「一手拇指伸直在胸前由下往上移動。」五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  },
+  {
+    "id": "xuesheng",
+    "gloss": "學生",
+    "lesson": "1-4",
+    "elements": {
+      "handshape": "其餘緊閉（辭典手形「手」）",
+      "location": "身體前方",
+      "movement": "兩手向外拉開成拇指和小指伸直",
+      "orientation": "雙手手掌心朝內相靠",
+      "face": "辭典未註明（先用自然表情）"
+    },
+    "handshapeTag": "手",
+    "hands": "two",
+    "confusables": [
+      {
+        "signId": "pengyou",
+        "diff": "兩個都在身體前方，「學生」用手形「手」，「朋友」用手形「九」。"
+      },
+      {
+        "signId": "bushi",
+        "diff": "兩個都在身體前方，「學生」用手形「手」，「不是」用手形「六」。"
+      }
+    ],
+    "motion": null,
+    "source": "https://twtsl.ccu.edu.tw/TSL/word/2081",
+    "sourceLabel": "台灣手語線上辭典「學生」",
+    "reviewed": false,
+    "notes": "辭典說明：「雙手手掌心朝內相靠，兩手向外拉開成拇指和小指伸直，其餘緊閉。」五要素由辭典文字說明和手形、位置代碼整理，請對照辭典影片審稿。"
+  }
+]
