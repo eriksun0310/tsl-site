@@ -1,0 +1,71 @@
+{
+  "passRatio": 0.8,
+  "id": "mock-grade-b-1",
+  "routeId": "grade-b",
+  "title": "乙級模擬題 1",
+  "kind": "mock",
+  "timeLimitSec": 900,
+  "sections": [
+    {
+      "kind": "practical",
+      "title": "長篇：中文翻成手語",
+      "items": [
+        {
+          "id": "mgb-1",
+          "prompt": "你認識我的老師嗎？我是學生。歡迎再度來到台灣。",
+          "sentenceIds": [
+            "s-2-3-3",
+            "s-1-4-1",
+            "s-2-3-2"
+          ],
+          "rubric": [
+            "詞序跟答案一樣",
+            "每個詞的手形、位置、動作正確",
+            "問句、否定的表情有做出來",
+            "詞與詞之間連貫，不回垂手"
+          ],
+          "timeLimitSec": 90
+        },
+        {
+          "id": "mgb-2",
+          "prompt": "你知道我的眼鏡在哪裡嗎？我完全不知道這件事。你剛剛說了什麼？",
+          "sentenceIds": [
+            "s-7-1-1",
+            "s-7-3-2",
+            "s-7-3-1"
+          ],
+          "rubric": [
+            "詞序跟答案一樣",
+            "每個詞的手形、位置、動作正確",
+            "問句、否定的表情有做出來",
+            "詞與詞之間連貫，不回垂手"
+          ],
+          "timeLimitSec": 90
+        }
+      ]
+    },
+    {
+      "kind": "generated",
+      "title": "長句理解",
+      "questionTypes": [
+        "sentence"
+      ],
+      "units": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "count": 6
+    }
+  ],
+  "source": "自編",
+  "reviewed": false
+}

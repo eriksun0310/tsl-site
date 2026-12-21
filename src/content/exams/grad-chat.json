@@ -1,0 +1,105 @@
+{
+  "passRatio": 0.8,
+  "id": "grad-chat",
+  "routeId": "chat",
+  "title": "流利聊天結業考：對話模擬",
+  "kind": "graduation",
+  "sections": [
+    {
+      "kind": "generated",
+      "title": "連續句理解",
+      "questionTypes": [
+        "sentence",
+        "order"
+      ],
+      "units": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "count": 10
+    },
+    {
+      "kind": "dialogue",
+      "title": "對話模擬",
+      "dialogueIds": [
+        "d-8-hobby",
+        "d-9-wait",
+        "d-10-busy",
+        "d-11-plan"
+      ]
+    },
+    {
+      "kind": "practical",
+      "title": "看中文回一句",
+      "items": [
+        {
+          "id": "pc-1",
+          "prompt": "朋友說他想出去玩，你提議一起去買飲料。",
+          "sentenceIds": [
+            "s-8-4-2"
+          ],
+          "rubric": [
+            "詞序跟答案一樣",
+            "每個詞的手形、位置、動作正確",
+            "問句、否定的表情有做出來",
+            "詞與詞之間連貫，不回垂手"
+          ],
+          "timeLimitSec": 20
+        },
+        {
+          "id": "pc-2",
+          "prompt": "告訴朋友：下雨不能出門。",
+          "sentenceIds": [
+            "s-11-3-3"
+          ],
+          "rubric": [
+            "詞序跟答案一樣",
+            "每個詞的手形、位置、動作正確",
+            "問句、否定的表情有做出來",
+            "詞與詞之間連貫，不回垂手"
+          ],
+          "timeLimitSec": 20
+        },
+        {
+          "id": "pc-3",
+          "prompt": "問朋友：你剛剛說了什麼？",
+          "sentenceIds": [
+            "s-7-3-1"
+          ],
+          "rubric": [
+            "詞序跟答案一樣",
+            "每個詞的手形、位置、動作正確",
+            "問句、否定的表情有做出來",
+            "詞與詞之間連貫，不回垂手"
+          ],
+          "timeLimitSec": 20
+        },
+        {
+          "id": "pc-4",
+          "prompt": "告訴朋友：我忙得沒時間吃飯。",
+          "sentenceIds": [
+            "s-10-2-3"
+          ],
+          "rubric": [
+            "詞序跟答案一樣",
+            "每個詞的手形、位置、動作正確",
+            "問句、否定的表情有做出來",
+            "詞與詞之間連貫，不回垂手"
+          ],
+          "timeLimitSec": 20
+        }
+      ]
+    }
+  ],
+  "source": "自編",
+  "reviewed": false
+}
