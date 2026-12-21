@@ -11,7 +11,7 @@ import { createStubServices } from '@/app/stubs';
 import { createFakeClock } from '@/contracts/runtime';
 import { createEmptySnapshot } from '@/contracts/progress';
 import type { AppServices } from '@/contracts/services';
-import type { Answer, Question } from '@/contracts/quiz';
+import type { Answer, Question, Quiz } from '@/contracts/quiz';
 import { routePatterns } from '@/contracts/paths';
 import { pages } from './index';
 import { QuestionView } from '@/components/questions';
@@ -21,7 +21,20 @@ async function setup(path: string, opts: { passed?: string[] } = {}) {
   const snap = createEmptySnapshot(clock.now());
   snap.goal = 'hobby';
   for (const id of opts.passed ?? []) snap.lessons[id] = { viewedAt: 1, bestRatio: 1, passedAt: 1, attempts: 1 };
-  const services = createStubServices({ clock, snapshot: snap });
+  const base = createStubServices({ clock, snapshot: snap });
+  // S6 合併 1：記下真的出題器出的考卷，測試照答案作答（不再靠 stub 的畫面文字）
+  const quizzes: Quiz[] = [];
+  const services: AppServices = {
+    ...base,
+    quiz: {
+      ...base.quiz,
+      generateQuiz: (req, ctx) => {
+        const q = base.quiz.generateQuiz(req, ctx);
+        quizzes.push(q);
+        return q;
+      },
+    },
+  };
   await services.progress.getState().hydrate();
   const P = pages;
   const ui = render(
@@ -37,7 +50,7 @@ async function setup(path: string, opts: { passed?: string[] } = {}) {
       </MemoryRouter>
     </ServicesProvider>,
   );
-  return { services, ui };
+  return { services, ui, quizzes };
 }
 
 const primaryButtons = (c: HTMLElement) => c.querySelectorAll('.tsl-btn--primary');
@@ -114,16 +127,32 @@ describe('上課頁（A3）', () => {
   });
 });
 
+/** 照答案點畫面作答（answerRight = false 時故意答錯） */
+function answerOnScreen(q: Question, answerRight = true) {
+  if (q.type === 'produce' || q.type === 'practical') {
+    fireEvent.click(screen.getByRole('button', { name: '比好了，看答案' }));
+    fireEvent.click(screen.getByRole('radio', { name: answerRight ? '比對了' : '比錯了' }));
+    return;
+  }
+  if (q.type === 'order') {
+    const want = answerRight ? q.answer : [...q.answer].reverse();
+    for (const id of want) fireEvent.click(screen.getByRole('button', { name: q.cards.find((c) => c.signId === id)!.label }));
+    fireEvent.click(screen.getByRole('button', { name: '確定' }));
+    return;
+  }
+  const radios = within(screen.getByRole('radiogroup', { name: '選項' })).getAllByRole('radio');
+  const i = answerRight ? q.answerIndex : (q.answerIndex + 1) % radios.length;
+  fireEvent.click(radios[i]!);
+}
+
 describe('小考', () => {
   it('全部答對：寫進度、過關、解鎖下一課', async () => {
-    const { services } = await setup('/lesson/1-1/quiz', { passed: ['0-1'] });
+    const { services, quizzes } = await setup('/lesson/1-1/quiz', { passed: ['0-1'] });
+    const quiz = quizzes.at(-1)!;
+    expect(quiz.questions).toHaveLength(10);
     for (let i = 0; i < 10; i++) {
       expect(screen.getByText(`第 ${i + 1} 題，共 10 題`)).toBeTruthy();
-      const choices = screen.getAllByRole('radio');
-      // stub 只出看手語選意思：播放器 stub 會把詞名寫在畫面上，拿來找正確選項
-      const label = screen.getByLabelText(/對方視角/).textContent ?? '';
-      const right = choices.find((b) => label.includes(b.textContent ?? '@@'))!;
-      fireEvent.click(right);
+      answerOnScreen(quiz.questions[i]!);
       expect(screen.getByText('答對了')).toBeTruthy();
       fireEvent.click(screen.getByRole('button', { name: i < 9 ? '下一題' : '看成績' }));
     }
@@ -134,10 +163,8 @@ describe('小考', () => {
   });
 
   it('答錯會說明差在哪、放進錯題本', async () => {
-    const { services } = await setup('/lesson/1-1/quiz');
-    const label = screen.getByLabelText(/對方視角/).textContent ?? '';
-    const wrong = screen.getAllByRole('radio').find((b) => !label.includes(b.textContent ?? ''))!;
-    fireEvent.click(wrong);
+    const { services, quizzes } = await setup('/lesson/1-1/quiz');
+    answerOnScreen(quizzes.at(-1)!.questions[0]!, false);
     expect(screen.getByText('這題放進錯題本了，明天會再考一次。')).toBeTruthy();
     expect(Object.keys(services.progress.getState().snapshot.mistakes)).toHaveLength(1);
   });
