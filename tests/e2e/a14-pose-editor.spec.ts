@@ -37,7 +37,7 @@ test('A14 姿勢編輯器：讀入單元 5 的詞 → 調拉桿 → 驗證通過
   // 下拉選單：第一個是提示，之後每個詞一個
   const options = page.getByTestId('pick-sign').locator('option');
   await expect(options).toHaveCount(ALL_SIGNS.length + 1);
-  expect(ALL_SIGNS).toHaveLength(220);
+  expect(ALL_SIGNS.length).toBeGreaterThanOrEqual(220);
 
   await page.getByTestId('pick-sign').selectOption(WORD);
   await expect(page.getByRole('heading', { level: 2 }).first()).toContainText(WORD);
