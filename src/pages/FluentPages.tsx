@@ -4,7 +4,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { useProgress, useServices } from '@/app/services';
 import { tokens } from '@/design/tokens';
 import type { Dialogue, Sentence, SentenceId, Sign } from '@/contracts/content';
@@ -67,7 +67,12 @@ export function SpeedLadderPage() {
   const { routes } = useServices();
   const snapshot = useProgress((s) => s.snapshot);
   const sentences = useLadderSentences();
-  const [practicing, setPracticing] = useState(false);
+  // 練習中＝「按開始時的那一筆瀏覽紀錄」。按上方「離開練習」（連到同一個網址）會換一筆紀錄，
+  // 就自動回到清單；只用 true/false 的話網址沒變、元件沒重掛，會一直停在練習畫面（S6 合併 2 修）
+  const location = useLocation();
+  const [practiceKey, setPracticeKey] = useState<string | null>(null);
+  const practicing = practiceKey === location.key;
+  const setPracticing = (on: boolean) => setPracticeKey(on ? location.key : null);
   const pending = sentences.filter((s) => routes.nextLadderSpeed(snapshot, s.id) !== null);
   const shown = pending.slice(0, LADDER_ROUND);
 
