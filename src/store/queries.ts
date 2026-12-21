@@ -8,7 +8,7 @@
  * - 單元考沒有上課內容，能考才能打開。
  * - 選了路線時，只在路線的課之間排先後（路線跳過的單元不會擋住後面）。
  */
-import type { ContentRepository, Lesson, LessonId } from '@/contracts/content';
+import type { ContentRepository, Lesson, LessonId, RouteId } from '@/contracts/content';
 import type { ItemId, LessonAccess, LessonStatus, MistakeEntry, ProgressQueries, ProgressSnapshot } from '@/contracts/progress';
 import { sentenceItem, signItem } from '@/contracts/progress';
 import { DAY_MS, dateKey } from '@/contracts/runtime';
@@ -25,7 +25,7 @@ interface GoalOrder {
 }
 const goalOrderCache = new WeakMap<ContentRepository, Map<string, GoalOrder & { size: number }>>();
 
-function goalOrder(goal: string | null, content: ContentRepository): GoalOrder {
+function goalOrder(goal: RouteId | null, content: ContentRepository): GoalOrder {
   const size = content.bundle.lessons.length;
   let perRepo = goalOrderCache.get(content);
   if (!perRepo) goalOrderCache.set(content, (perRepo = new Map()));
