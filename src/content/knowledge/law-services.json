@@ -1,0 +1,93 @@
+{
+  "id": "law-services",
+  "title": "服務、優待與無障礙",
+  "topic": "law",
+  "summary": "手語翻譯、交通優待、導聾犬、資訊無障礙",
+  "curriculum": [
+    "Bb-V-1",
+    "Ba-IV-3"
+  ],
+  "exams": [
+    "grade-c",
+    "grade-b",
+    "teach"
+  ],
+  "sections": [
+    {
+      "heading": "手語翻譯與聽打",
+      "paragraphs": [
+        "政府要設手語翻譯服務窗口，並得提供同步聽打。",
+        "手語翻譯由技術士合格者擔任。"
+      ],
+      "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=61",
+      "sourceLabel": "身權法第 61 條"
+    },
+    {
+      "heading": "交通和場所優待",
+      "paragraphs": [
+        "搭國內大眾運輸工具，憑身心障礙證明半價。",
+        "進入公營風景區等收費場所免費；民營半價。"
+      ],
+      "source": [
+        "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=58",
+        "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=59"
+      ],
+      "sourceLabel": "身權法第 58、59 條"
+    },
+    {
+      "heading": "導聾犬與資訊無障礙",
+      "paragraphs": [
+        "合格導聾犬可陪同進出公共場所。",
+        "公共資訊要提供視、聽、語障礙者可用的輔助。"
+      ],
+      "source": [
+        "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=60",
+        "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=52"
+      ],
+      "sourceLabel": "身權法第 60、52 條"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "身心障礙者搭國內大眾運輸工具，依法可以？",
+      "choices": [
+        "半價優待",
+        "加價",
+        "免費",
+        "不得搭乘"
+      ],
+      "answer": 0,
+      "explanation": "第 58 條。",
+      "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=58",
+      "id": "law-services-q1"
+    },
+    {
+      "prompt": "進入收費的「公營」風景區，依法可以？",
+      "choices": [
+        "免費",
+        "全額",
+        "禁止",
+        "半價"
+      ],
+      "answer": 0,
+      "explanation": "第 59 條（民營半價）。",
+      "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=59",
+      "id": "law-services-q2"
+    },
+    {
+      "prompt": "手語翻譯服務窗口依法由誰設置？",
+      "choices": [
+        "社區",
+        "企業",
+        "直轄市、縣（市）政府",
+        "學校"
+      ],
+      "answer": 2,
+      "explanation": "第 61 條。",
+      "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=61",
+      "id": "law-services-q3"
+    }
+  ],
+  "reviewed": false,
+  "notes": "法令：出處查證日期 2026-12-21（全國法規資料庫，身心障礙者權益保障法最新修正 114 年 8 月 1 日；整編資料截止 115 年 12 月 11 日）。條文日後可能修正，審稿與使用前請再查。"
+}

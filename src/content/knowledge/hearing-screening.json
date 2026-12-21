@@ -1,0 +1,89 @@
+{
+  "id": "hearing-screening",
+  "title": "新生兒聽力篩檢與障礙程度",
+  "topic": "hearing-loss",
+  "summary": "早期發現、鑑定、輕中重度",
+  "curriculum": [
+    "Ba-III-2",
+    "Bb-V-5"
+  ],
+  "exams": [
+    "grade-c",
+    "grade-b",
+    "teach"
+  ],
+  "sections": [
+    {
+      "heading": "新生兒聽力篩檢",
+      "paragraphs": [
+        "新生兒先天性聽損發生率約千分之三至四。",
+        "3 個月前確診、6 個月前開始配戴輔具和療育，發展可接近正常。"
+      ],
+      "source": "https://mohw.gov.tw/cp-3202-21960-1.html",
+      "sourceLabel": "衛福部國健署新聞：新生兒聽力篩檢上路"
+    },
+    {
+      "heading": "怎麼鑑定",
+      "paragraphs": [
+        "身心障礙證明要經專業團隊鑑定評估。",
+        "聽力鑑定用純音聽力閾值：500、1000、2000、4000 赫茲四個頻率平均，再換算障礙比率。"
+      ],
+      "source": [
+        "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=5",
+        "https://health.tainan.gov.tw/lasthealthweb/warehouse/%7B931B75C5-2C6D-4C42-AE10-3A01958AD24C%7D/%E7%AC%AC10%E7%89%88%E9%91%91%E5%AE%9A%E8%A1%A8.pdf"
+      ],
+      "sourceLabel": "身權法第 5 條；身心障礙鑑定表（第 10 版）"
+    },
+    {
+      "heading": "輕度、中度、重度",
+      "paragraphs": [
+        "鑑定表用「雙耳整體障礙比率」分級：約 45%–70% 輕度、70.1%–90% 中度、90.1% 以上重度。"
+      ],
+      "source": "https://health.tainan.gov.tw/lasthealthweb/warehouse/%7B931B75C5-2C6D-4C42-AE10-3A01958AD24C%7D/%E7%AC%AC10%E7%89%88%E9%91%91%E5%AE%9A%E8%A1%A8.pdf",
+      "sourceLabel": "同上"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "先天性聽損最好幾個月前確診？",
+      "choices": [
+        "12 個月",
+        "36 個月",
+        "24 個月",
+        "3 個月"
+      ],
+      "answer": 3,
+      "explanation": "3 個月前確診、6 個月前介入。",
+      "source": "https://mohw.gov.tw/cp-3202-21960-1.html",
+      "id": "hearing-screening-q1"
+    },
+    {
+      "prompt": "聽力鑑定的平均閾值取哪四個頻率？",
+      "choices": [
+        "100、200、300、400 赫茲",
+        "500、1000、2000、4000 赫茲",
+        "只取 1000 赫茲",
+        "8000 赫茲以上"
+      ],
+      "answer": 1,
+      "explanation": "PTA。",
+      "source": "https://health.tainan.gov.tw/lasthealthweb/warehouse/%7B931B75C5-2C6D-4C42-AE10-3A01958AD24C%7D/%E7%AC%AC10%E7%89%88%E9%91%91%E5%AE%9A%E8%A1%A8.pdf",
+      "id": "hearing-screening-q2"
+    },
+    {
+      "prompt": "身心障礙證明要由誰鑑定評估？",
+      "choices": [
+        "鄰居證明",
+        "網路測驗",
+        "專業團隊",
+        "自己申報"
+      ],
+      "answer": 2,
+      "explanation": "身權法第 5 條。",
+      "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=5",
+      "id": "hearing-screening-q3"
+    }
+  ],
+  "reviewed": false,
+  "notes": "法令類：查證日期 2026-12-21。鑑定基準曾修正（新聞稱輕度標準放寬），這裡引用台南市政府公布的第 10 版鑑定表（111 年 1 月 1 日生效）。審稿請對照現行「身心障礙者鑑定作業辦法」。"
+}
