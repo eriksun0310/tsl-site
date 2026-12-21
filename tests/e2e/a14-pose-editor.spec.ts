@@ -1,7 +1,7 @@
 /**
  * GOAL A14：姿勢編輯器 `tools/pose-editor`（S4）。S6 合併 S4 時補的 e2e。
  *
- * 開編輯器 → 下拉選單有 src/content/signs 裡的全部詞（數量從內容算，不寫死） → 讀入單元 5 的「明天」→ 選停住的那一格
+ * 開編輯器 → 下拉選單有 src/content/signs 裡全部有動作的詞（數量從內容算，不寫死） → 讀入單元 5 的「明天」→ 選停住的那一格
  * → 拉「左右」拉桿 → 兩個視角都重畫、顯示「驗證通過」→ 匯出的 motion JSON 用
  * `SignMotionSchema`＋`checkMotionTiming`（src/contracts）在 Node 這邊再驗一次，而且手的位置真的改了。
  * 只在 desktop 跑（編輯器是桌面工具）。
@@ -17,7 +17,9 @@ import { checkMotionTiming } from '../../src/contracts/pose-helpers';
 const SIGN_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../src/content/signs');
 const ALL_SIGNS = readdirSync(SIGN_DIR)
   .filter((f) => f.endsWith('.json'))
-  .flatMap((f) => JSON.parse(readFileSync(join(SIGN_DIR, f), 'utf8')) as { id: string; lesson: string }[]);
+  .flatMap((f) => JSON.parse(readFileSync(join(SIGN_DIR, f), 'utf8')) as { id: string; lesson: string; motion: unknown }[])
+  // 編輯器只列有動作的詞（motion: null 的讀進來也沒東西可調）
+  .filter((s) => s.motion);
 const WORD = 'mingtian'; // 單元 5「明天」
 const posOf = (p: PoseRef | undefined): HandPose['position'] => {
   if (!p || p === 'rest') throw new Error('這一格是放鬆姿勢');
