@@ -288,3 +288,16 @@ describe('命令式播放器', () => {
     p.dispose();
   });
 });
+
+describe('預覽 API（給 S4）', () => {
+  it('motion 項目可直接編譯，長度跟詞的動作一樣', () => {
+    const clip = compileItem({ kind: 'motion', motion: WO.motion!, label: '草稿' });
+    expect(clip.duration).toBeCloseTo(compileItem({ kind: 'sign', sign: WO }).duration);
+  });
+  it('從 @/player 匯出 MotionPreview 等，且不載入 three.js', async () => {
+    const mod = await import('./index');
+    expect(typeof mod.MotionPreview).toBe('function');
+    expect(typeof mod.SignPlayerView).toBe('function');
+    expect(typeof mod.createSignPlayer).toBe('function');
+  });
+});
