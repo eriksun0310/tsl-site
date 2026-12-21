@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手語雙視角</title>
+<meta name="claude:search" content="3D 手語學習原型。同一個 3D 角色同時從「對方視角」和「我的視角」播放手勢，可調速、逐格、鏡像，並用顏色和文字標出左右手。目前有「我、你、他」三個詞，適合左右手容易搞混的初學者。也可稱為手語第一人稱視角、手語鏡像教學。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F5F2; --panel:#FFFFFF; --ink:#1F2A27; --muted:#55635E; --line:#DCE1DD; --soft:#E3ECE8;
+  --accent:#2E6B5B; --accent-ink:#FFFFFF; --right:#E98A3F; --left:#7FA8E6; --stage:#E6EBE8;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,select{font:inherit;color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{border-bottom:1px solid var(--line)}
+.top .in{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.back{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--panel);display:inline-flex;align-items:center;justify-content:center}
+.top .ttl{font-weight:700;flex:1;min-width:160px}
+.top .stp{font-size:15px;color:var(--muted)}
+.meter{width:160px;height:6px;border-radius:3px;background:#E3E7E4;display:block}
+.meter i{display:block;height:6px;border-radius:3px;background:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 24px 56px;display:flex;flex-direction:column;gap:22px}
+.row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.words{display:flex;gap:8px;flex-wrap:wrap}
+.words button{height:48px;min-width:64px;padding:0 22px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:19px;cursor:pointer}
+.words button[aria-pressed="true"]{border:2px solid var(--accent);background:var(--soft);font-weight:700}
+.hint{font-size:15px;color:var(--muted)}
+.seg{display:inline-flex;gap:4px}
+.seg button{height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:15px;cursor:pointer}
+.seg button[aria-pressed="true"]{border:2px solid var(--accent);background:var(--soft);font-weight:500}
+.stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;align-items:start}
+.view{background:#FFFFFF;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.view.main h2 .badge{font-size:13px;font-weight:500;background:var(--soft);color:var(--accent);border-radius:6px;padding:1px 8px;margin-left:8px}
+.view h2{margin:0;padding:10px 14px 10px 18px;font-size:15px;font-weight:500;color:var(--ink);display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:52px}
+.view h2 small{font-weight:400;color:var(--muted);font-size:14px}
+.seg.mini button{height:34px;padding:0 12px;border:none;background:transparent;color:var(--muted);font-size:14px}
+.seg.mini button[aria-pressed="true"]{background:var(--soft);color:var(--ink);font-weight:500;border:none}
+.canvaswrap{position:relative;aspect-ratio:4/3;background:var(--stage);overflow:hidden}
+.canvaswrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.view.mirrored canvas{transform:scaleX(-1)}
+.tag{position:absolute;transform:translate(-50%,-100%);padding:1px 9px;border-radius:6px;font-size:14px;font-weight:500;color:#1F2A27;pointer-events:none;white-space:nowrap}
+.tag.r{background:var(--right)} .tag.l{background:var(--left)}
+.tag.dom::after{content:"・慣用";font-weight:400}
+.cap{margin:0;padding:12px 18px;font-size:15px;color:var(--ink);background:#FFFFFF;border-top:1px solid var(--line);min-height:3.6em}
+.loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px;pointer-events:none}
+.nogl{padding:24px;text-align:center;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.btn{height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:15px;cursor:pointer}
+.btn.primary{height:44px;min-width:88px;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:500}
+select{height:40px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:0 10px;font-size:15px}
+.scrub{flex:1 1 220px;display:flex;align-items:center;gap:10px;min-width:200px}
+.scrub input{flex:1;accent-color:var(--accent)}
+.scrub output{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;min-width:7.5em;text-align:right}
+.lab{font-size:15px;color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:15px;color:var(--muted)}
+label.chk{display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:40px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:40px;padding-top:6px}
+.how h2{margin:0 0 10px;font-size:22px;font-weight:700}
+.steps{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.step b{color:var(--muted);font-weight:400}
+.note{font-size:14px;color:var(--muted);line-height:1.8}
+.note p{margin:0 0 8px}
+.note a{color:var(--accent)}
+.foot{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line)}
+.foot .go{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:10px;background:var(--accent);color:#FFFFFF;font-weight:500;text-decoration:none}
+html[data-stage="mid"] .canvaswrap{background:#66736D}
+html[data-stage="dark"] .canvaswrap{background:#2C3833}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="back" href="#" aria-label="回課程首頁"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="#1F2A27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <span class="ttl">第 1 課　我、你、他</span>
+  <span class="stp">步驟 2 / 3　照著比</span>
+  <span class="meter" aria-hidden="true"><i style="width:66%"></i></span>
+</div></header>
+
+<div class="wrap">
+  <div class="row">
+    <div class="words" id="words" role="group" aria-label="這一課的詞">
+      <button type="button" data-w="wo" aria-pressed="true">我</button>
+      <button type="button" data-w="ni" aria-pressed="false">你</button>
+      <button type="button" data-w="ta" aria-pressed="false">他</button>
+    </div>
+  </div>
+
+  <section class="stage" aria-label="兩個視角">
+    <article class="view" id="viewFront">
+      <h2>對方視角 <small>面對面看到的樣子</small></h2>
+      <div class="canvaswrap"><canvas id="cvFront" aria-label="對方視角的 3D 畫面"></canvas><div class="loading" id="load1">角色載入中…</div></div>
+      <p class="cap" id="capFront" hidden></p>
+    </article>
+    <article class="view main" id="viewMine">
+      <h2><span>我的視角<span class="badge">照這邊比</span></span> <span class="seg mini" id="camSel" role="group" aria-label="我的視角的位置"><button type="button" data-c="shoulder" aria-pressed="true">肩後</button><button type="button" data-c="eye" aria-pressed="false">眼睛</button><button type="button" data-c="back" aria-pressed="false">俯視</button></span></h2>
+      <div class="canvaswrap"><canvas id="cvMine" aria-label="我的視角的 3D 畫面"></canvas><div class="loading" id="load2">角色載入中…</div></div>
+      <p class="cap" id="capMine"></p>
+    </article>
+  </section>
+  <div class="nogl" id="err" hidden>這個瀏覽器無法顯示 3D 畫面，請改用較新的 Chrome、Safari 或 Edge。</div>
+
+  <section class="bar" aria-label="播放控制">
+    <button type="button" class="btn primary" id="play">暫停</button>
+    <div class="scrub"><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="播放進度"><output id="timeOut" hidden>0.00 / 0.00 秒</output></div>
+    <button type="button" class="btn" id="stepBack" aria-label="倒退一格" hidden>◀ 一格</button>
+    <button type="button" class="btn" id="stepFwd" aria-label="前進一格" hidden>一格 ▶</button>
+    <select id="speed" aria-label="播放速度">
+      <option value="0.25">很慢</option>
+      <option value="0.5" selected>慢</option>
+      <option value="1">正常速度</option>
+    </select>
+  </section>
+
+  <div class="opts">
+    <span style="display:inline-flex;align-items:center;gap:8px"><span class="lab">慣用手</span>
+      <span class="seg" id="dom" role="group" aria-label="選擇慣用手">
+        <button type="button" data-d="R" aria-pressed="true">右手</button>
+        <button type="button" data-d="L" aria-pressed="false">左手</button>
+      </span></span>
+    <div hidden><span style="display:inline-flex;align-items:center;gap:8px"><span class="lab">舞台背景</span>
+      <span class="seg" id="bgSel" role="group" aria-label="舞台背景亮度">
+        <button type="button" data-b="light" aria-pressed="false">淺</button>
+        <button type="button" data-b="mid" aria-pressed="true">中</button>
+        <button type="button" data-b="dark" aria-pressed="false">深</button>
+      </span></span>
+    <label class="chk"><input type="checkbox" id="mirror"> 左邊畫面改成鏡子</label>
+    <label class="chk"><input type="checkbox" id="tags" checked> 顯示左右手標籤</label>
+  </div></div>
+
+  <div class="how">
+    <section><h2 id="howTitle">怎麼比</h2><div class="steps" id="steps" aria-label="這個詞怎麼比"></div><p class="note" id="src" style="margin:10px 0 0"></p></section>
+    <section class="note">
+      <h2 style="color:var(--ink);font-size:22px;margin:0 0 10px">我、你、他怎麼分</h2>
+      <p style="color:var(--ink);font-size:17px">三個詞都用食指：「我」指自己胸口，「你」指正前方的人，「他」往側邊指、頭也轉過去。</p>
+    </section>
+  </div>
+
+  <div class="foot"><a class="go" href="#">我比好了，去小考</a></div>
+  <p class="note" style="margin:0">原型：比法依 <a href="https://twtsl.ccu.edu.tw/TSL/en.php" target="_blank" rel="noopener">台灣手語線上辭典</a> 手工調整，仍以辭典和聾人老師示範為準。角色：Microsoft Rocketbox Male_Adult_20（MIT 授權）。</p>
+</div>
+
+<script src="three.min.js"></script>
+<script src="fflate.min.js"></script>
+<script src="FBXLoader.js"></script>
+<script src="avatar_fbx.js"></script>
+<script>
+(function(){
+"use strict";
+if(!window.THREE||!THREE.FBXLoader){document.getElementById("err").hidden=false;return;}
+var T=THREE;
+var V=function(x,y,z){return new T.Vector3(x,y,z);};
+var el=function(id){return document.getElementById(id);};
+
+/* ---------- 場景 ---------- */
+var scene=new T.Scene();
+/* 燈光：正面主光＋側補光＋背後輪廓光，讓對方視角和肩後視角都夠亮 */
+scene.add(new T.HemisphereLight(0xffffff,0xb3a894,1.05));scene.add(new T.AmbientLight(0xffffff,0.3));
+var sun=new T.DirectionalLight(0xfff6ec,1.0);sun.position.set(0.6,2.4,2.2);scene.add(sun);
+var fill=new T.DirectionalLight(0xeaf2ff,0.45);fill.position.set(-2.2,1.2,1.4);scene.add(fill);
+var rim=new T.DirectionalLight(0xffffff,0.55);rim.position.set(0.4,2.0,-2.6);scene.add(rim);
+
+/* 指向標示 */
+var rayMat=new T.MeshBasicMaterial({color:0xe0a100,transparent:true,opacity:0.9,depthTest:false});
+var rayGeo=new T.CylinderGeometry(0.004,0.004,1,8);rayGeo.translate(0,0.5,0);
+var ray=new T.Mesh(rayGeo,rayMat);ray.renderOrder=5;ray.visible=false;scene.add(ray);
+var rayHead=new T.Mesh(new T.ConeGeometry(0.014,0.035,12),rayMat);rayHead.renderOrder=5;rayHead.visible=false;scene.add(rayHead);
+var ring=new T.Mesh(new T.RingGeometry(0.022,0.032,32),new T.MeshBasicMaterial({color:0xe0a100,transparent:true,opacity:0.95,side:T.DoubleSide,depthTest:false}));ring.renderOrder=5;ring.visible=false;scene.add(ring);
+/* 參考物（只在「我的視角」出現）：地板格線、前方的對方、旁邊的第三人 */
+var REF=2,grid=new T.GridHelper(8,32,0x8e9c96,0xb2bdb8);grid.layers.set(REF);scene.add(grid);
+/* 舞台背景：淺／中／深，可切換比較 */
+var GRIDC={light:[0x8e9c96,0xb2bdb8],mid:[0x7f8d87,0x717e78],dark:[0x52625b,0x3b4842]};
+function setStage(b){
+  document.documentElement.setAttribute("data-stage",b);
+  scene.remove(grid);grid.geometry.dispose();grid.material.dispose();
+  grid=new T.GridHelper(8,32,GRIDC[b][0],GRIDC[b][1]);grid.layers.set(REF);scene.add(grid);
+  setPressed("bgSel","data-b",b);
+}
+document.getElementById("bgSel").addEventListener("click",function(e){var t=e.target.closest("button");if(t)setStage(t.getAttribute("data-b"));});
+function person(label,color){
+  var g=new T.Group(),m=new T.MeshLambertMaterial({color:color,transparent:true,opacity:0.6,depthWrite:true});
+  var body=new T.Mesh(new T.CylinderGeometry(0.17,0.14,0.75,20),m);body.position.y=1.0;g.add(body);
+  var legs=new T.Mesh(new T.CylinderGeometry(0.13,0.1,0.8,16),m);legs.position.y=0.4;g.add(legs);
+  var hd=new T.Mesh(new T.SphereGeometry(0.11,20,14),m);hd.position.y=1.52;g.add(hd);
+  var cv=document.createElement("canvas");cv.width=256;cv.height=64;var c=cv.getContext("2d");
+  c.fillStyle="rgba(31,42,39,0.78)";c.fillRect(0,0,256,64);c.fillStyle="#fff";c.font="bold 34px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(label,128,33);
+  var sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),transparent:true,depthTest:false}));sp.scale.set(0.42,0.105,1);sp.position.y=1.8;g.add(sp);
+  g.traverse(function(o){o.layers.set(REF);});g.userData.m=m;scene.add(g);return g;
+}
+var pYou=person("對方（你）",0x2a64c4),pHe=person("他",0xc77a12);
+
+/* ---------- 姿勢資料：以兩肩中點為原點，x 負＝角色右邊，y 向上，z 向前（面對對方）。全部以「右手」寫，左手自動鏡像 ---------- */
+/* 手指：數字 0~1 是整根一起彎；陣列 [指根, 中節, 末節] 可以分節指定角度（弧度） */
+function fc(c){var o={t:c.t};["i","m","r","p"].forEach(function(k){var v=c[k];o[k]=Array.isArray(v)?v.slice():[1.45*v,1.75*v,1.1*v];});return o;}
+function P(p,f,n,c){return {p:V(p[0],p[1],p[2]),f:V(f[0],f[1],f[2]).normalize(),n:V(n[0],n[1],n[2]).normalize(),c:fc(c)};}
+var POINT={i:0,m:1,r:1,p:1,t:1};
+/* 放鬆：雙手自然垂在大腿兩側，手心朝向身體 */
+var REST=P([-0.168,-0.445,0.035],[0.02,-1,0.08],[1,0,0],{i:0.35,m:0.38,r:0.42,p:0.46,t:0.25});
+function moved(a,d){return {p:a.p.clone().add(d.isVector3?d:a.f.clone().multiplyScalar(d)),f:a.f,n:a.n,c:a.c};}
+/* 對照辭典影片：手快速抬起（約 0.4 秒）→ 碰到或指出去一下 → 停住約半秒 → 放下 */
+/* 抬手和放下時走弧線：中途把手往前帶，才不會穿過身體 */
+function arcMid(x,y,dz){var m=lerpPose(x,y,0.5);m.p.z+=dz;m.p.x-=dz*0.2;m.via=true;return m;}
+function build(pose,jab,arc){
+  arc=arc===undefined?0.08:arc;
+  var a=moved(pose,jab);
+  return [{t:0,pose:REST},{t:0.25,pose:REST},{t:0.45,pose:arcMid(REST,a,arc)},{t:0.65,pose:a},{t:0.8,pose:pose},{t:1.45,pose:pose},{t:1.7,pose:arcMid(pose,REST,arc)},{t:1.95,pose:REST},{t:2.3,pose:REST}];
+}
+/* 頭轉向的時間權重（和手的出現同步） */
+function presence(t){function ss(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);}return ss(0.4,0.8,t)*(1-ss(1.45,1.85,t));}
+var CHEST=V(-0.01,-0.13,0.13);
+var WORDS={
+  /* 我（辭典 我_B）：手在胸口正前方，手背朝外，食指從指根往內彎，指尖點胸口 */
+  wo:{keys:build(P([-0.09,-0.15,0.195],[1,0.15,0],[0,0,-1],{i:[1.5,0.1,0.05],m:1,r:1,p:1,t:1}),V(0,0,0.03),0.22)},
+  /* 你：手抬到約下巴高度、靠近身體，食指直指對方 */
+  ni:{keys:build(P([-0.08,-0.06,0.33],[0.05,0.12,1],[0.3,-0.95,0.1],POINT),-0.04)},
+  /* 他（辭典 他_A）：手抬到肩膀側前方，手背朝上，食指水平往旁邊指 */
+  ta:{keys:build(P([-0.33,-0.04,0.3],[-0.85,0.4,0.25],[0.1,-1,0.15],POINT),-0.04),head:-0.55,pole:[-0.8,-0.8,-0.1]}
+};
+function lerpPose(a,b,u){
+  var c={t:a.c.t+(b.c.t-a.c.t)*u};["i","m","r","p"].forEach(function(k){c[k]=a.c[k].map(function(x,i){return x+(b.c[k][i]-x)*u;});});
+  return {p:a.p.clone().lerp(b.p,u),f:a.f.clone().lerp(b.f,u).normalize(),n:a.n.clone().lerp(b.n,u).normalize(),c:c};
+}
+function sample(keys,t){
+  if(t<=keys[0].t)return keys[0].pose;
+  for(var i=0;i<keys.length-1;i++){
+    if(t<=keys[i+1].t){
+      var A0=keys[i],A1=keys[i+1];
+      /* 經過弧線中點：把前後兩段當成一段平順的曲線，中途不停頓 */
+      if(A1.pose.via||A0.pose.via){
+        var s0=A0.pose.via?keys[i-1]:A0,mid=A0.pose.via?A0:A1,s1=A0.pose.via?A1:keys[i+2];
+        var U0=(t-s0.t)/(s1.t-s0.t);
+        /* 抬手：手先快速往上，手掌跟著轉，其他手指先握，食指快到位才伸出來。
+           放下：食指先收，再轉手掌、放下 */
+        var up=s0.pose===REST,cl=function(x){return Math.min(1,Math.max(0,x));},sm=function(x){x=cl(x);return x*x*(3-2*x);};
+        var U,Uo,Uc,Ui;
+        if(up){U=1-Math.pow(1-U0,2.2);Uo=sm(U0/0.75);Uc=sm(U0/0.6);Ui=sm((U0-0.45)/0.5);}
+        else{U=sm(U0);Ui=sm(U0/0.4);Uc=sm((U0-0.2)/0.6);Uo=sm((U0-0.2)/0.7);}
+        var r=lerpPose(s0.pose,s1.pose,Uo);r.c=lerpPose(s0.pose,s1.pose,Uc).c;
+        r.c.i=lerpPose(s0.pose,s1.pose,Ui).c.i;
+        var C=mid.pose.p.clone().multiplyScalar(2).sub(s0.pose.p.clone().add(s1.pose.p).multiplyScalar(0.5));
+        r.p=s0.pose.p.clone().multiplyScalar((1-U)*(1-U)).add(C.multiplyScalar(2*U*(1-U))).add(s1.pose.p.clone().multiplyScalar(U*U));
+        return r;
+      }
+      var u=(t-A0.t)/(A1.t-A0.t);u=u*u*(3-2*u);return lerpPose(A0.pose,A1.pose,u);
+    }
+  }
+  return keys[keys.length-1].pose;
+}
+function mirrorPose(a){
+  return {p:V(-a.p.x,a.p.y,a.p.z),f:V(-a.f.x,a.f.y,a.f.z),n:V(-a.n.x,a.n.y,a.n.z),c:a.c};
+}
+function orient(f,n){
+  f=f.clone().normalize();
+  n=n.clone().sub(f.clone().multiplyScalar(n.dot(f))).normalize();
+  var x=new T.Vector3().crossVectors(f,n);
+  return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,f,n));
+}
+
+/* ---------- 角色骨架控制 ---------- */
+var floorY=0,model=null,O=V(0,0,0),K=1,arms={},headB=null,blinkM=[],eyeOff=V(0,0.2,0.1),neckP=V(0,0,0);
+var FINGERS=["Index","Middle","Ring","Little"],FK={Index:"i",Middle:"m",Ring:"r",Little:"p"};
+var SPREAD={Index:-0.04,Middle:0,Ring:0.03,Little:0.07};
+/* Rocketbox（3ds Max Biped）骨架名稱對應 */
+var BC={},BM={spine:"Bip01_Spine",chest:"Bip01_Spine1",neck:"Bip01_Neck",head:"Bip01_Head",pelvis:"Bip01_Pelvis",leftEye:"Bip01_LEye",rightEye:"Bip01_REye"};
+function bone(n){
+  if(BC[n])return BC[n];
+  var nm=BM[n],m;
+  if(!nm&&(m=n.match(/^(right|left)(UpperArm|LowerArm|Hand)$/)))nm="Bip01_"+(m[1]==="right"?"R":"L")+"_"+({UpperArm:"UpperArm",LowerArm:"Forearm",Hand:"Hand"})[m[2]];
+  if(!nm&&(m=n.match(/^(right|left)(Thumb|Index|Middle|Ring|Little)(Proximal|Intermediate|Distal)$/)))nm="Bip01_"+(m[1]==="right"?"R":"L")+"_Finger"+({Thumb:0,Index:1,Middle:2,Ring:3,Little:4})[m[2]]+({Proximal:"",Intermediate:"1",Distal:"2"})[m[3]];
+  var b=model.getObjectByName(nm)||model.getObjectByName(nm.replace(/_/g," "));
+  if(!b)throw new Error("找不到骨頭 "+nm);
+  BC[n]=b;return b;
+}
+/* 繞世界座標軸轉一根骨頭（在它的靜止姿勢上） */
+function rotWorld(b,rest,wq){
+  var pq=wquat(b.parent);
+  b.quaternion.copy(pq.clone().invert().multiply(wq).multiply(pq).multiply(rest));
+}
+function wpos(o){return o.getWorldPosition(new T.Vector3());}
+function wquat(o){return o.getWorldQuaternion(new T.Quaternion());}
+
+function setupArm(side){ /* side: "right" / "left" */
+  var up=bone(side+"UpperArm"),lo=bone(side+"LowerArm"),hd=bone(side+"Hand");
+  var A={side:side,up:up,lo:lo,hd:hd,L1:wpos(lo).distanceTo(wpos(up)),L2:wpos(hd).distanceTo(wpos(lo))};
+  A.upDir=lo.position.clone().normalize();A.loDir=hd.position.clone().normalize();
+  A.upRest=up.quaternion.clone();A.loRest=lo.quaternion.clone();A.hdRest=hd.quaternion.clone();
+  /* 手在靜止時的「手指方向」與「手心方向」 */
+  var H=wpos(hd),Mid=wpos(bone(side+"MiddleProximal")),Idx=wpos(bone(side+"IndexProximal")),Lit=wpos(bone(side+"LittleProximal"));
+  var f0=Mid.clone().sub(H).normalize();
+  var across=Idx.clone().sub(Lit).normalize();
+  var n0=new T.Vector3().crossVectors(across,f0).normalize();
+  if(side==="left")n0.negate();
+  if(n0.y>0)n0.negate(); /* T 字姿勢時手心朝下 */
+  A.handRestW=wquat(hd);
+  A.restFrameInv=orient(f0,n0).invert();
+  A.palmN0=n0;
+  /* 每節手指：靜止姿勢與「往手心彎」的軸（骨頭自己的座標） */
+  A.F={};
+  FINGERS.concat(["Thumb"]).forEach(function(fn){
+    var segs=["Proximal","Intermediate","Distal"].map(function(s){return bone(side+fn+s);});
+    A.F[fn]=segs.map(function(b,i){
+      var nxt=segs[i+1];
+      var d=nxt?wpos(nxt).sub(wpos(b)).normalize():wpos(b).sub(wpos(segs[i-1])).normalize();
+      var curlW=new T.Vector3().crossVectors(d,n0).normalize();
+      var bq=wquat(b).invert();
+      return {b:b,rest:b.quaternion.clone(),curl:curlW.applyQuaternion(bq).normalize(),spread:n0.clone().applyQuaternion(bq).normalize()};
+    });
+  });
+  /* 拇指收進拳頭的角度：在這個角色的手上搜尋，讓拇指尖落在食指、中指指根前方 */
+  var th=A.F.Thumb,kk=(A.L1+A.L2)/0.468;
+  var tgtP=Idx.clone().add(Mid).multiplyScalar(0.5).add(n0.clone().multiplyScalar(0.03*kk)).sub(f0.clone().multiplyScalar(0.005*kk));
+  var p1=V(0,0,0),p2=V(0,0,0);
+  function tipAt(a,b,c,e){setJ(th[0],a,b);setJ(th[1],c);setJ(th[2],e);th[0].b.updateMatrixWorld(true);th[1].b.getWorldPosition(p1);th[2].b.getWorldPosition(p2);return p2.clone().add(p2.clone().sub(p1).multiplyScalar(0.9));}
+  var best=null,bc=1e9;
+  for(var a=-1.5;a<=1.51;a+=0.15)for(var b=-1.5;b<=1.51;b+=0.15)for(var c=0;c<=1.41;c+=0.28)for(var e=0;e<=1.41;e+=0.28){
+    var err=tipAt(a,b,c,e).distanceTo(tgtP)+0.003*kk*(Math.abs(a)+Math.abs(b));
+    if(err<bc){bc=err;best=[a,b,c,e];}
+  }
+  A.TP=best;setJ(th[0],0,0);setJ(th[1],0);setJ(th[2],0);th[0].b.updateMatrixWorld(true);
+  return A;
+}
+var qa=new T.Quaternion(),qb=new T.Quaternion();
+function setJ(j,curl,spread){
+  qa.setFromAxisAngle(j.curl,curl);qb.setFromAxisAngle(j.spread,spread||0);
+  j.b.quaternion.copy(j.rest).multiply(qb).multiply(qa);
+}
+function aimBone(b,restQ,dirLocal,target){
+  b.quaternion.copy(restQ);b.updateMatrixWorld(true);
+  var wq=wquat(b),cur=dirLocal.clone().applyQuaternion(wq);
+  var delta=new T.Quaternion().setFromUnitVectors(cur,target.clone().normalize());
+  var pq=wquat(b.parent);
+  b.quaternion.copy(pq.invert().multiply(delta.multiply(wq)));
+  b.updateMatrixWorld(true);
+}
+function applyArm(A,pose,pw){
+  var mirror=A.side==="left";
+  var tgt=mirror?mirrorPose(pose):pose;
+  var S=wpos(A.up),W=O.clone().add(tgt.p.clone().multiplyScalar(K));
+  var d=W.clone().sub(S),dist=d.length(),maxd=A.L1+A.L2-0.002;
+  if(dist>maxd){d.setLength(maxd);dist=maxd;W=S.clone().add(d);}
+  var u=d.clone().divideScalar(dist);
+  var h=(A.L1*A.L1-A.L2*A.L2+dist*dist)/(2*dist);
+  var r=Math.sqrt(Math.max(A.L1*A.L1-h*h,0));
+  /* 手肘方向：預設往下、稍往後；個別詞可以指定（例如「他」手肘往外打開），依手抬起的程度混合 */
+  var pole=V(-0.4,-1,-0.3);
+  if(pw&&pw.v)pole.lerp(V(pw.v[0],pw.v[1],pw.v[2]),pw.w);
+  if(mirror)pole.x=-pole.x;
+  pole.sub(u.clone().multiplyScalar(pole.dot(u))).normalize();
+  var E=S.clone().add(u.clone().multiplyScalar(h)).add(pole.multiplyScalar(r));
+  aimBone(A.up,A.upRest,A.upDir,E.clone().sub(S));
+  aimBone(A.lo,A.loRest,A.loDir,W.clone().sub(E));
+  /* 手腕朝向：手掌和前臂的夾角最多約 45 度，超過時讓手順著前臂，不硬折手腕 */
+  var fa=W.clone().sub(E).normalize(),ff=tgt.f.clone(),ang=Math.acos(Math.max(-1,Math.min(1,fa.dot(ff)))),MAXW=0.8;
+  if(ang>MAXW){var axw=new T.Vector3().crossVectors(fa,ff);if(axw.lengthSq()<1e-8)axw.set(0,1,0);axw.normalize();ff=fa.clone().applyAxisAngle(axw,MAXW);}
+  var want=orient(ff,tgt.n).multiply(A.restFrameInv).multiply(A.handRestW);
+  /* 手掌翻轉（沿前臂的扭轉）交給前臂來做，手腕只負責小幅彎曲，避免手腕被扭折 */
+  A.hd.quaternion.copy(A.hdRest);A.hd.updateMatrixWorld(true);
+  var delta=want.clone().multiply(wquat(A.hd).invert());
+  if(delta.w<0){delta.x=-delta.x;delta.y=-delta.y;delta.z=-delta.z;delta.w=-delta.w;}
+  var ax=W.clone().sub(E).normalize(),vv=V(delta.x,delta.y,delta.z),pr=ax.clone().multiplyScalar(vv.dot(ax));
+  var tw=new T.Quaternion(pr.x,pr.y,pr.z,delta.w).normalize();
+  var part=new T.Quaternion().slerp(tw,0.9);
+  var loW=part.multiply(wquat(A.lo));
+  A.lo.quaternion.copy(wquat(A.lo.parent).invert().multiply(loW));
+  A.lo.updateMatrixWorld(true);
+  A.hd.quaternion.copy(wquat(A.lo).invert().multiply(want));
+  A.hd.updateMatrixWorld(true);
+  /* 手指 */
+  var c=tgt.c;
+  FINGERS.forEach(function(fn){var j=A.F[fn],v=c[FK[fn]];setJ(j[0],v[0],(A.side==="left"?-1:1)*SPREAD[fn]);setJ(j[1],v[1]);setJ(j[2],v[2]);});
+  var t=c.t,th=A.F.Thumb;
+  var TP=A.TP;
+  setJ(th[0],TP[0]*t,TP[1]*t);setJ(th[1],TP[2]*t);setJ(th[2],TP[3]*t);
+  A.wrist=wpos(A.hd);
+}
+
+/* ---------- 兩個視窗 ---------- */
+var okGL=true,views=[];
+function makeView(id,wrapId,cam){
+  var cv=el(id),viewEl=el(wrapId),r=null;
+  try{r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){okGL=false;return null;}
+  r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  r.outputEncoding=T.sRGBEncoding;
+  var box=cv.parentNode;
+  var tags={R:document.createElement("div"),L:document.createElement("div")};
+  tags.R.className="tag r";tags.R.textContent="右手";
+  tags.L.className="tag l";tags.L.textContent="左手";
+  tags.R.style.display=tags.L.style.display="none";
+  box.appendChild(tags.R);box.appendChild(tags.L);
+  var v={r:r,cam:cam,cv:cv,box:box,el:viewEl,tags:tags};
+  function fit(){var w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  v.fit=fit;fit();
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(box);else window.addEventListener("resize",fit);
+  views.push(v);return v;
+}
+var camFront=new T.PerspectiveCamera(36,4/3,0.05,20);
+var camMine=new T.PerspectiveCamera(80,4/3,0.02,20);camMine.layers.enable(2);
+var vFront=makeView("cvFront","viewFront",camFront);
+var vMine=makeView("cvMine","viewMine",camMine);
+if(!okGL||!vFront||!vMine){el("err").hidden=false;return;}
+
+/* ---------- 狀態與控制 ---------- */
+var st={word:"wo",dom:"R",playing:true,speed:0.5,time:0,mirror:false,tags:true,cam:"shoulder"};
+function dur(){var k=WORDS[st.word].keys;return k[k.length-1].t;}
+var $play=el("play"),$scrub=el("scrub"),$time=el("timeOut");
+function setPressed(groupId,attr,val){
+  var bs=el(groupId).querySelectorAll("button");
+  for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",String(bs[i].getAttribute(attr)===val));
+}
+function captions(){
+  var domR=st.dom==="R",mine=domR?"右":"左",frontSide=domR?"左":"右";
+  if(st.mirror)frontSide=frontSide==="左"?"右":"左";
+  var w=st.word,front,me;
+  if(w==="wo"){
+    front="拳頭貼在胸口中間，手背朝向你，食指往內點自己的胸口一下。";
+    me=st.cam==="back"?"從正上方看（畫面上方是前方）：你的"+mine+"手放在胸口正前方，食指往內點自己的胸口。":st.cam==="shoulder"?"從自己"+mine+"肩後看：拳頭貼在胸口中間，食指往內點自己。":"你看到自己"+mine+"手的手背貼在胸前，食指往內點胸口，前臂幾乎水平，手肘在腰側。";
+  }else if(w==="ni"){
+    front="手抬到下巴高度，食指朝你（鏡頭）指過來，手指會因為朝向畫面外而變短。手在畫面"+frontSide+"邊。";
+    me=st.cam==="back"?"從正上方看（畫面上方是前方）：食指從"+mine+"手往正前方指出去。":st.cam==="shoulder"?"從自己"+mine+"肩後看：食指指向前面的人（藍色）。":"手抬到下巴前方，食指往正前方指出去，手在畫面"+mine+"邊。";
+  }else{
+    front="手抬到肩膀高度往側邊伸，食指水平指出去，頭和眼睛也轉向那邊。手在畫面"+frontSide+"邊。";
+    me=st.cam==="shoulder"?"從自己"+mine+"肩後看：食指水平指向"+mine+"邊的人（黃色），頭也轉過去看。":"手抬到"+mine+"肩高度，食指水平往你的"+mine+"邊指出去。（比的時候頭也要轉過去看，這裡畫面固定朝前，方便看清楚方向）";
+  }
+  el("capFront").textContent=front;el("capMine").textContent=me;
+  var S={
+    wo:["握拳，食指伸出","胸口中間（黃色圓圈處）","拳頭貼上胸口，食指點一下","手背朝外，指尖朝向自己"],
+    ni:["握拳，食指伸出","下巴高度、靠近身體","食指朝對方指一下（黃色箭頭為指向）","指尖朝向對方"],
+    ta:["握拳，食指伸出","慣用手那側、肩膀高度","食指水平往旁邊指，頭跟著轉過去","手背朝上，指尖朝旁邊"]
+  }[w];
+  var names=["手形","位置","動作","朝向"];
+  el("howTitle").textContent="怎麼比「"+({wo:"我",ni:"你",ta:"他"})[w]+"」";
+  el("steps").innerHTML=names.map(function(n,i){return '<div class="step"><b>'+n+'</b><span>'+S[i]+'</span></div>';}).join("");
+  el("src").textContent="比法出處：台灣手語線上辭典「"+({wo:"我_B",ni:"你",ta:"他_A"})[w]+"」";
+}
+function placeCams(yaw){
+  yaw=yaw||0;
+  var sgd=st.dom==="R"?1:-1;
+  /* 「他」手會往側邊伸很遠：鏡頭拉遠、往伸手那側移，整隻手才在畫面內 */
+  var fx=st.word==="ta"?-0.2*sgd:0, fz=st.word==="ta"?1.62:1.35;
+  camFront.position.copy(O).add(V(fx,0.02,fz).multiplyScalar(K));camFront.lookAt(O.clone().add(V(fx*K,-0.02*K,0)));
+  if(st.cam==="shoulder"){
+    /* 肩後：鏡頭在慣用手那側的肩膀後上方，左右和自己一致，又看得到整條手臂 */
+    camMine.filmOffset=0;camMine.up.set(0,1,0);camMine.fov=60;camMine.near=0.05;
+    /* 依詞選角度：「我」要看到胸前，用斜後方稍高；「你」「他」要看出前方和側邊，用正後方平視 */
+    if(st.word==="wo"){camMine.position.copy(O).add(V(-0.55*sgd,0.46,-0.25).multiplyScalar(K));camMine.lookAt(O.clone().add(V(-0.02*sgd,-0.2,0.42).multiplyScalar(K)));}
+    else{camMine.position.copy(O).add(V(-0.36*sgd,0.3,-0.7).multiplyScalar(K));camMine.lookAt(O.clone().add(V(-0.12*sgd,-0.08,0.6).multiplyScalar(K)));}
+  }else if(st.cam==="back"){camMine.filmOffset=0;camMine.up.set(0,0,1);camMine.fov=50;camMine.near=0.02;camMine.position.copy(O).add(V(0,0.7,0.32).multiplyScalar(K));camMine.lookAt(O.clone().add(V(0,-0.15,0.2).multiplyScalar(K)));}
+  else{
+    /* 第一人稱跟著頭轉：以脖子為軸轉動鏡頭位置和視線 */
+    var piv=neckP,qy=new T.Quaternion().setFromAxisAngle(V(0,1,0),yaw);
+    /* 鏡頭放在眼睛前方，並裁掉鏡頭前 13 公分內的東西，就看不到自己的臉 */
+    camMine.up.set(0,1,0);camMine.fov=84;camMine.near=0.13;
+    camMine.position.copy(piv).add(eyeOff.clone().applyQuaternion(qy));
+    var lk=piv.clone().add(V(0,-0.32,0.55).multiplyScalar(K).applyQuaternion(qy));
+    /* 視線會稍微跟著慣用手（像學手語時會看自己的手） */
+    var Ad=arms[st.dom];if(Ad&&Ad.wrist)lk.lerp(Ad.wrist,(st.word==="ta"?0:0.45)*presence(st.time));
+    camMine.lookAt(lk);
+    /* 「他」往側邊指：鏡頭不轉向，改成把畫面平移過去，手指才會在畫面上保持水平 */
+    camMine.filmOffset=(st.word==="ta"?9:0)*presence(st.time)*(st.dom==="R"?1:-1);
+  }
+  camMine.updateProjectionMatrix();
+}
+function setCam(c){st.cam=c;setPressed("camSel","data-c",c);placeCams();captions();}
+function setWord(w){st.word=w;st.time=0;setPressed("words","data-w",w);placeCams();captions();}
+function setDom(d){st.dom=d;setPressed("dom","data-d",d);placeCams();captions();}
+function setPlaying(p){st.playing=p;$play.textContent=p?"暫停":"播放";}
+el("words").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setWord(b.getAttribute("data-w"));});
+el("camSel").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setCam(b.getAttribute("data-c"));});
+el("dom").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setDom(b.getAttribute("data-d"));});
+$play.addEventListener("click",function(){setPlaying(!st.playing);});
+el("stepBack").addEventListener("click",function(){setPlaying(false);st.time=Math.max(0,st.time-0.04);});
+el("stepFwd").addEventListener("click",function(){setPlaying(false);st.time=Math.min(dur(),st.time+0.04);});
+el("speed").addEventListener("change",function(e){st.speed=parseFloat(e.target.value);});
+$scrub.addEventListener("input",function(){st.time=($scrub.value/1000)*dur();});
+el("mirror").addEventListener("change",function(e){st.mirror=e.target.checked;vFront.el.classList.toggle("mirrored",st.mirror);captions();});
+el("tags").addEventListener("change",function(e){st.tags=e.target.checked;});
+window.addEventListener("keydown",function(e){
+  if(e.code==="Space"&&!/^(INPUT|SELECT|BUTTON|TEXTAREA)$/.test((e.target.tagName||""))){e.preventDefault();setPlaying(!st.playing);}
+});
+
+/* ---------- 左右手標籤 ---------- */
+var tmp=new T.Vector3();
+function placeTag(v,side){
+  var tag=v.tags[side],A=arms[side];
+  if(!st.tags||!A||!A.wrist){tag.style.display="none";return;}
+  tmp.copy(A.wrist);tmp.y+=0.1;tmp.project(v.cam);
+  if(tmp.z>1||tmp.z<-1){tag.style.display="none";return;}
+  var w=v.box.clientWidth,h=v.box.clientHeight;
+  var x=(tmp.x*0.5+0.5)*w,y=(-tmp.y*0.5+0.5)*h;
+  if(v.el.classList.contains("mirrored"))x=w-x;
+  tag.style.display="";tag.style.left=x+"px";tag.style.top=Math.max(y,22)+"px";
+  tag.classList.toggle("dom",side===st.dom);
+}
+
+/* ---------- 載入角色 ---------- */
+function avatarBuffer(){var bin=atob(window.AVATAR_FBX_B64),buf=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);return buf.buffer;}
+function loadFail(e){console.error(e);el("load1").textContent="角色載入失敗，請重新整理頁面。";el("load2").textContent="";}
+setTimeout(function(){
+  if(!window.AVATAR_FBX_B64){loadFail("no data");return;}
+  try{
+    model=new T.FBXLoader().parse(avatarBuffer(),"");
+    var holder=new T.Group();holder.add(model);scene.add(holder);
+    holder.updateMatrixWorld(true);
+    /* 把角色轉成「頭朝上、臉朝 +z」 */
+    var upV=wpos(bone("head")).sub(wpos(bone("pelvis"))).normalize();
+    var eyes=wpos(bone("leftEye")).add(wpos(bone("rightEye"))).multiplyScalar(0.5);
+    var fw=eyes.sub(wpos(bone("head")));fw.sub(upV.clone().multiplyScalar(fw.dot(upV))).normalize();
+    var xV=new T.Vector3().crossVectors(upV,fw);
+    holder.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(xV,upV,fw)).invert();
+    holder.updateMatrixWorld(true);
+    /* 依身高縮放成約 1.78 公尺 */
+    var hgt=wpos(bone("head")).y-new T.Box3().setFromObject(model).min.y;
+    holder.scale.setScalar(1.62/hgt);holder.updateMatrixWorld(true);
+    floorY=new T.Box3().setFromObject(model).min.y;
+    /* 材質：換上縮小過的貼圖 */
+    var tl=new T.TextureLoader();
+    function tex(n,srgb){var t=tl.load(n);if(srgb)t.encoding=T.sRGBEncoding;return t;}
+    var MB=new T.MeshStandardMaterial({map:tex("m027_body_color.jpg",1),normalMap:tex("m027_body_normal.jpg"),roughness:0.75,metalness:0});
+    var MH=new T.MeshStandardMaterial({map:tex("m027_head_color.jpg",1),normalMap:tex("m027_head_normal.jpg"),roughness:0.6,metalness:0});
+    var MO=null;function mkMO(){return MO||(MO=new T.MeshStandardMaterial({map:tex("m027_opacity.png",1),transparent:true,alphaTest:0.25,depthWrite:false,side:T.DoubleSide,roughness:0.8,metalness:0}));}
+    model.traverse(function(o){
+      if(!o.isMesh)return;
+      o.frustumCulled=false;
+      var ms=Array.isArray(o.material)?o.material:[o.material];
+      var nm=ms.map(function(m){return /opacity/i.test(m.name)?mkMO():/head/i.test(m.name)?MH:MB;});
+      o.material=Array.isArray(o.material)?nm:nm[0];
+      if(o.morphTargetDictionary){
+        var d=o.morphTargetDictionary,L=null,R=null;
+        for(var k in d){if(/EyeBlinkLeft/.test(k))L=d[k];if(/EyeBlinkRight/.test(k))R=d[k];}
+        if(L!==null||R!==null)blinkM.push({m:o,L:L,R:R});
+      }
+    });
+    headB=bone("head");headB.userData.rs=headB.scale.clone();
+    O=wpos(bone("rightUpperArm")).add(wpos(bone("leftUpperArm"))).multiplyScalar(0.5);
+    arms={R:setupArm("right"),L:setupArm("left")};
+    K=((arms.R.L1+arms.R.L2)/0.468);
+    neckP=wpos(bone("neck"));
+    eyeOff=wpos(bone("leftEye")).add(wpos(bone("rightEye"))).multiplyScalar(0.5).sub(neckP).add(V(0,0.01,0.05));
+    ["spine","chest","head"].forEach(function(n){bone(n).userData.rq=bone(n).quaternion.clone();});
+    placeCams();
+    el("load1").style.display="none";el("load2").style.display="none";
+  }catch(e){loadFail(e);}
+},30);
+
+/* ---------- 主迴圈 ---------- */
+var last=performance.now(),clock=0,nextBlink=2,blinkT=-1;
+function frame(now){
+  var dt=Math.min((now-last)/1000,0.05);last=now;clock+=dt;
+  var D=dur();
+  if(st.playing){st.time+=dt*st.speed;if(st.time>D)st.time=st.time%D;}
+  if(model&&arms.R){
+    /* 參考人物的位置：對方在正前方，「他」在慣用手那側；目前詞指到的人會變亮 */
+    var fy=floorY,sgx=st.dom==="R"?-1:1;
+    pYou.position.set(O.x+0.1*sgx*K,fy,O.z+1.6*K);pHe.position.set(O.x+sgx*1.2*K,fy,O.z+1.1*K);grid.position.y=fy;
+    pYou.userData.m.opacity=st.word==="ni"?0.92:0.6;pHe.userData.m.opacity=st.word==="ta"?0.92:0.6;
+    /* 呼吸與微晃，讓身體不是完全靜止 */
+    var sp=bone("spine"),ch=bone("chest"),hd=bone("head");
+    /* 頭跟著看手指的方向（他）；右手慣用轉向角色右邊 */
+    var wv=WORDS[st.word],yaw=(wv.head||0)*presence(st.time)*(st.dom==="R"?1:-1);
+    var qq=new T.Quaternion();
+    rotWorld(sp,sp.userData.rq,qq.setFromEuler(new T.Euler(0.012*Math.sin(clock*1.6),0.01*Math.sin(clock*0.5),0)));sp.updateMatrixWorld(true);
+    rotWorld(ch,ch.userData.rq,qq.setFromEuler(new T.Euler(0.01*Math.sin(clock*1.6+0.6),0,0)));ch.updateMatrixWorld(true);
+    rotWorld(hd,hd.userData.rq,qq.setFromAxisAngle(V(0,1,0),yaw));hd.updateMatrixWorld(true);
+    placeCams(0); /* 我的視角固定朝前，方向才看得清楚；頭轉向只在對方視角呈現 */
+    model.updateMatrixWorld(true);
+    var pose=sample(WORDS[st.word].keys,st.time);
+    var other=st.dom==="R"?"L":"R";
+    applyArm(arms[st.dom],pose,{v:wv.pole,w:presence(st.time)});
+    applyArm(arms[other],REST);
+    /* 眨眼 */
+    if(clock>nextBlink&&blinkT<0){blinkT=0;}
+    var bk=0;
+    if(blinkT>=0){blinkT+=dt;bk=blinkT<0.08?blinkT/0.08:Math.max(0,1-(blinkT-0.08)/0.1);if(blinkT>0.2){blinkT=-1;nextBlink=clock+2.5+Math.random()*3;}}
+    blinkM.forEach(function(x){if(x.L!==null)x.m.morphTargetInfluences[x.L]=bk;if(x.R!==null)x.m.morphTargetInfluences[x.R]=bk;});
+    /* 指向標示 */
+    ray.visible=false;rayHead.visible=false;ring.visible=false;
+    if(st.time>0.6&&st.time<1.6){
+      var A=arms[st.dom],sd=A.side;
+      if(st.word==="wo"){
+        var cp=CHEST.clone().multiplyScalar(K);if(st.dom==="L")cp.x=-cp.x;
+        ring.position.copy(O).add(cp);ring.scale.setScalar(1+0.12*Math.sin(clock*10));ring.visible=true;
+      }else{
+        var i2=wpos(bone(sd+"IndexIntermediate")),i3=wpos(bone(sd+"IndexDistal"));
+        var dir=i3.clone().sub(i2).normalize(),tip=i3.clone().add(dir.clone().multiplyScalar(0.022));
+        ray.position.copy(tip);var rl=st.word==="ni"?0.07:0.2;ray.scale.set(1,rl,1);ray.quaternion.setFromUnitVectors(V(0,1,0),dir);
+        rayHead.position.copy(tip).add(dir.clone().multiplyScalar(rl+0.017));rayHead.quaternion.copy(ray.quaternion);
+        ray.visible=true;rayHead.visible=true;
+      }
+    }
+  }
+  views.forEach(function(v){
+    v.r.render(scene,v.cam);
+    placeTag(v,"R");placeTag(v,"L");
+  });
+  $scrub.value=Math.round(st.time/D*1000);
+  $time.textContent=st.time.toFixed(2)+" / "+D.toFixed(2)+" 秒";
+  requestAnimationFrame(frame);
+}
+captions();
+setStage("mid");
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

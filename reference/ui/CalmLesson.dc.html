@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>上課頁</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2E6B5B}a:hover{color:#1F4D41}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F5F2; color: #1F2A27; font-family: 'Noto Sans TC', system-ui, sans-serif; font-size: 17px; line-height: 1.7">
+
+<header style="border-bottom: 1px solid #DCE1DD; background: #F4F5F2">
+<div style="max-width: 1120px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<a href="CalmHome.dc.html" aria-label="回首頁" style="width: 44px; height: 44px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #DCE1DD; background: #FFFFFF"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="#1F2A27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<span style="font-weight: 700; flex: 1">第 2 課　我們、你們、他們</span>
+<span style="font-size: 15px; color: #55635E">步驟 2 / 3　照著比</span>
+<span style="width: 160px; height: 6px; border-radius: 3px; background: #E3E7E4; display: block"><span style="display: block; width: 66%; height: 6px; border-radius: 3px; background: #2E6B5B"></span></span>
+</div>
+</header>
+
+<main style="max-width: 1120px; margin: 0 auto; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+
+<div role="tablist" aria-label="這一課的詞" style="display: flex; gap: 8px; flex-wrap: wrap">
+<button role="tab" aria-selected="false" style="height: 48px; padding: 0 22px; border-radius: 8px; border: 1px solid #DCE1DD; background: #FFFFFF; font: inherit; font-size: 18px; color: #1F2A27">我們</button>
+<button role="tab" aria-selected="true" style="height: 48px; padding: 0 22px; border-radius: 8px; border: 2px solid #2E6B5B; background: #E3ECE8; font: inherit; font-size: 18px; font-weight: 700; color: #1F2A27">你們</button>
+<button role="tab" aria-selected="false" style="height: 48px; padding: 0 22px; border-radius: 8px; border: 1px solid #DCE1DD; background: #FFFFFF; font: inherit; font-size: 18px; color: #1F2A27">他們</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 16px">
+<section style="border-radius: 12px; overflow: hidden; background: #26302D">
+<div style="display: flex; justify-content: space-between; padding: 12px 18px; color: #E9EEEB; font-size: 15px"><span style="font-weight: 500">對方視角</span><span style="color: #AEB9B4">面對面看到的樣子</span></div>
+<div style="position: relative; height: 340px">
+<svg viewBox="0 0 520 340" width="100%" height="340" role="img" aria-label="角色面對你，右手食指朝向你"><circle cx="260" cy="96" r="42" fill="#3E4A46"/><path d="M168 340c0-84 34-150 92-150s92 66 92 150z" fill="#3E4A46"/><path d="M202 240c-22 0-36-22-32-46" fill="none" stroke="#4A5752" stroke-width="24" stroke-linecap="round"/><circle cx="188" cy="184" r="15" fill="#D9A989"/><path d="M188 176v-15" stroke="#D9A989" stroke-width="7" stroke-linecap="round"/></svg>
+<span style="position: absolute; left: 30%; top: 196px; padding: 2px 10px; border-radius: 6px; background: #E98A3F; color: #1F2A27; font-size: 14px; font-weight: 500">右手</span>
+<span style="position: absolute; left: 60%; top: 290px; padding: 2px 10px; border-radius: 6px; background: #7FA8E6; color: #1F2A27; font-size: 14px; font-weight: 500">左手</span>
+</div>
+</section>
+<section style="border-radius: 12px; overflow: hidden; background: #26302D; outline: 2px solid #2E6B5B">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px 8px 18px; color: #E9EEEB; font-size: 15px"><span style="font-weight: 500">我的視角</span><span style="display: flex; gap: 4px"><button style="height: 34px; padding: 0 12px; border: none; border-radius: 6px; background: #3E4A46; color: #FFFFFF; font: inherit; font-size: 14px">肩後</button><button style="height: 34px; padding: 0 12px; border: none; border-radius: 6px; background: transparent; color: #AEB9B4; font: inherit; font-size: 14px">眼睛</button><button style="height: 34px; padding: 0 12px; border: none; border-radius: 6px; background: transparent; color: #AEB9B4; font: inherit; font-size: 14px">俯視</button></span></div>
+<div style="position: relative; height: 340px">
+<svg viewBox="0 0 520 340" width="100%" height="340" role="img" aria-label="從自己右肩後看，右手食指朝前面的人"><rect x="370" y="90" width="46" height="150" rx="23" fill="#FFFFFF" fill-opacity="0.12"/><circle cx="393" cy="68" r="22" fill="#FFFFFF" fill-opacity="0.12"/><circle cx="150" cy="122" r="44" fill="#3E4A46"/><path d="M50 340c0-92 44-170 106-170s98 70 98 170z" fill="#3E4A46"/><path d="M226 236c34-10 56-42 70-78" fill="none" stroke="#4A5752" stroke-width="22" stroke-linecap="round"/><circle cx="300" cy="150" r="14" fill="#D9A989"/><path d="M311 143l22-11" stroke="#D9A989" stroke-width="6" stroke-linecap="round"/></svg>
+<span style="position: absolute; left: 72%; top: 34px; font-size: 13px; color: #AEB9B4">前面的人</span>
+<span style="position: absolute; left: 46%; top: 92px; padding: 2px 10px; border-radius: 6px; background: #E98A3F; color: #1F2A27; font-size: 14px; font-weight: 500">右手</span>
+<span style="position: absolute; left: 12%; top: 284px; padding: 2px 10px; border-radius: 6px; background: #7FA8E6; color: #1F2A27; font-size: 14px; font-weight: 500">左手</span>
+</div>
+</section>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; background: #FFFFFF; border: 1px solid #DCE1DD; border-radius: 12px">
+<button aria-label="播放" style="width: 44px; height: 44px; border: none; border-radius: 8px; background: #2E6B5B; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z" fill="#FFFFFF"/></svg></button>
+<span style="flex: 1 1 200px; height: 6px; border-radius: 3px; background: #E3E7E4; display: block"><span style="display: block; width: 45%; height: 6px; border-radius: 3px; background: #2E6B5B"></span></span>
+<span style="display: flex; gap: 4px"><button style="height: 40px; padding: 0 12px; border: 1px solid #DCE1DD; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 15px; color: #1F2A27">慢</button><button style="height: 40px; padding: 0 12px; border: 2px solid #2E6B5B; border-radius: 8px; background: #E3ECE8; font: inherit; font-size: 15px; color: #1F2A27; font-weight: 500">普通</button><button style="height: 40px; padding: 0 12px; border: 1px solid #DCE1DD; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 15px; color: #1F2A27">正常速度</button></span>
+<button style="height: 40px; padding: 0 14px; border: 1px solid #DCE1DD; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 15px; color: #1F2A27">重播</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 40px; padding-top: 8px">
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700">怎麼比「你們」</h2>
+<dl style="margin: 0; display: grid; grid-template-columns: 72px minmax(0, 1fr); row-gap: 10px; column-gap: 16px">
+<dt style="color: #55635E">手形</dt><dd style="margin: 0">握拳，伸出食指</dd>
+<dt style="color: #55635E">位置</dt><dd style="margin: 0">胸前，往前伸</dd>
+<dt style="color: #55635E">動作</dt><dd style="margin: 0">對著前面的人，水平畫一小段</dd>
+<dt style="color: #55635E">表情</dt><dd style="margin: 0">看著對方</dd>
+</dl>
+<p style="margin: 0; font-size: 14px; color: #55635E">比法說明是示意，上線前會對照手語辭典確認。</p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700">跟「你」差在哪</h2>
+<p style="margin: 0">「你」只指一下；「你們」要在前方水平畫一段，表示不只一個人。</p>
+<a href="#" style="font-size: 16px">把兩個放在一起播</a>
+</section>
+</div>
+
+<div style="display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid #DCE1DD">
+<a href="#" style="display: inline-flex; align-items: center; height: 52px; padding: 0 22px; color: #1F2A27; text-decoration: none">上一個詞</a>
+<a href="CalmQuiz.dc.html" style="display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 10px; background: #2E6B5B; color: #FFFFFF; font-weight: 500; text-decoration: none">我比好了，下一個詞</a>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

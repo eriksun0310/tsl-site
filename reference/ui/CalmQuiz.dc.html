@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>考試頁</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2E6B5B}a:hover{color:#1F4D41}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F5F2; color: #1F2A27; font-family: 'Noto Sans TC', system-ui, sans-serif; font-size: 17px; line-height: 1.7">
+
+<header style="border-bottom: 1px solid #DCE1DD">
+<div style="max-width: 860px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; gap: 16px">
+<a href="CalmHome.dc.html" aria-label="離開複習" style="width: 44px; height: 44px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #DCE1DD; background: #FFFFFF; flex: none"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="#1F2A27" stroke-width="2" stroke-linecap="round"/></svg></a>
+<span style="flex: 1; height: 6px; border-radius: 3px; background: #E3E7E4; display: block"><span style="display: block; width: 40%; height: 6px; border-radius: 3px; background: #2E6B5B"></span></span>
+<span style="font-size: 15px; color: #55635E; flex: none">第 4 題，共 10 題</span>
+</div>
+</header>
+
+<main style="max-width: 860px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.4; font-weight: 700">對方比了這個，他在指誰？</h1>
+
+<section style="border-radius: 12px; overflow: hidden; background: #26302D; position: relative">
+<svg viewBox="0 0 796 300" width="100%" height="300" role="img" aria-label="角色右手往畫面左側伸出，食指指向旁邊，頭也轉過去"><circle cx="420" cy="84" r="38" fill="#3E4A46"/><path d="M330 300c0-80 30-136 90-136s90 56 90 136z" fill="#3E4A46"/><path d="M362 206c-40-10-90-14-140-12" fill="none" stroke="#4A5752" stroke-width="22" stroke-linecap="round"/><circle cx="216" cy="194" r="14" fill="#D9A989"/><path d="M204 192l-20-2" stroke="#D9A989" stroke-width="6" stroke-linecap="round"/></svg>
+<span style="position: absolute; left: 26%; top: 140px; padding: 2px 10px; border-radius: 6px; background: #E98A3F; color: #1F2A27; font-size: 14px; font-weight: 500">右手</span>
+<button style="position: absolute; right: 14px; top: 12px; height: 40px; padding: 0 14px; border: 1px solid #4A5752; border-radius: 8px; background: transparent; color: #E9EEEB; font: inherit; font-size: 15px">慢速重播</button>
+</section>
+
+<div role="radiogroup" aria-label="選項" style="display: flex; flex-direction: column; gap: 10px">
+<button role="radio" aria-checked="true" style="min-height: 60px; padding: 0 20px; border: 2px solid #B5473A; border-radius: 10px; background: #F7E9E6; font: inherit; color: #1F2A27; display: flex; align-items: center; justify-content: space-between; text-align: left">指著你<span style="font-size: 15px; color: #8E3328">你選的・答錯</span></button>
+<button role="radio" aria-checked="false" style="min-height: 60px; padding: 0 20px; border: 2px solid #2E6B5B; border-radius: 10px; background: #E3ECE8; font: inherit; color: #1F2A27; font-weight: 700; display: flex; align-items: center; justify-content: space-between; text-align: left">指著旁邊的人<span style="font-size: 15px; color: #2E6B5B; font-weight: 500">正確答案</span></button>
+<button role="radio" aria-checked="false" style="min-height: 60px; padding: 0 20px; border: 1px solid #DCE1DD; border-radius: 10px; background: #FFFFFF; font: inherit; color: #55635E; text-align: left">指著他自己</button>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 10px; padding: 20px 24px; background: #FFFFFF; border: 1px solid #DCE1DD; border-radius: 12px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700">差在手往哪裡伸</h2>
+<p style="margin: 0">手往側邊伸、頭也轉過去，是「他」。指著你的話，手會在下巴高度、朝正前方。</p>
+<p style="margin: 0; font-size: 15px; color: #55635E">這題放進錯題本了，明天會再考一次。</p>
+</section>
+
+<div style="display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap">
+<a href="#" style="display: inline-flex; align-items: center; height: 52px; padding: 0 22px; color: #1F2A27; text-decoration: none">用我的視角再看一次</a>
+<a href="#" style="display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 10px; background: #2E6B5B; color: #FFFFFF; font-weight: 500; text-decoration: none">下一題</a>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1010}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
