@@ -13,13 +13,16 @@ import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useProgress, useServices } from '@/app/services';
 import { tokens } from '@/design/tokens';
+import { spellText } from '@/contracts/content';
 import type { Lesson, Sentence, Sign } from '@/contracts/content';
 import { paths } from '@/contracts/paths';
 import type { PlaybackItem } from '@/contracts/player';
 import { Button, ButtonLink, CollapsedNotes, Muted, SectionTitle, SourceLink, UnreviewedBadge } from '@/components/basics';
 import { HandednessToggle, PlaybackBar, WordTabs } from '@/components/controls';
 import { FocusPage, Notice } from '@/components/layout';
-import { Stage, usePlayback, usePlayerSettings } from '@/components/player';
+import { HandshapeGrid, SpellingList, isBasicSign } from '@/components/handshapes';
+import { Stage, resolveAnimation, usePlayback, usePlayerSettings } from '@/components/player';
+import { KnowledgeLesson } from './KnowledgePage';
 import { lessonLabel, nextLesson } from './util';
 
 type Entry = { key: string; kind: 'sign'; sign: Sign } | { key: string; kind: 'sentence'; sentence: Sentence; signs: Sign[] };
@@ -41,6 +44,7 @@ export function LessonPage() {
     );
   }
   if (lesson.kind === 'unit-exam') return <Navigate to={paths.unitExam(lesson.unit)} replace />;
+  if (lesson.kind === 'knowledge') return <KnowledgeLesson key={lesson.id} lesson={lesson} />;
   return <LessonView key={lesson.id} lesson={lesson} />;
 }
 
@@ -69,6 +73,8 @@ function LessonView({ lesson }: { lesson: Lesson }) {
   const [currentKey, setCurrentKey] = useState(entries[0]?.key ?? '');
   const [visited, setVisited] = useState<ReadonlySet<string>>(() => new Set(entries[0] ? [entries[0].key] : []));
   const [compareId, setCompareId] = useState<string | null>(null);
+  // 指拼練習：目前在播的練習詞（基礎手勢課）
+  const [spelling, setSpelling] = useState<string | null>(null);
   const playback = usePlayback(true);
   const settings = usePlayerSettings();
 
@@ -80,15 +86,35 @@ function LessonView({ lesson }: { lesson: Lesson }) {
   const entry = entries[index];
   const compareSign = compareId ? content.getSign(compareId) : undefined;
 
+  // 基礎手勢課（注音、字母、數字、六十基本手勢）：用手形表版面
+  const signEntries = entries.filter((e): e is Extract<Entry, { kind: 'sign' }> => e.kind === 'sign');
+  const basicsMode = signEntries.length > 0 && signEntries.every((e) => isBasicSign(e.sign));
+  const sentenceEntries = entries.filter((e) => e.kind === 'sentence');
+  const spellPool = useMemo(
+    () => [...content.signsLearnedThrough(lesson.id)].map((id) => content.getSign(id)).filter((x): x is Sign => !!x),
+    [content, lesson.id],
+  );
+  const spellIds = (text: string) => spellText(text, spellPool);
+
   const item = useMemo<PlaybackItem | null>(() => {
+    if (spelling) {
+      const ids = spellText(spelling, spellPool);
+      if (ids) return resolveAnimation(content, { kind: 'spelling', signIds: ids, text: spelling });
+    }
     if (compareSign) return { kind: 'sign', sign: compareSign };
     if (!entry) return null;
     return entry.kind === 'sign' ? { kind: 'sign', sign: entry.sign } : { kind: 'sentence', sentence: entry.sentence, signs: entry.signs };
-  }, [entry, compareSign]);
+  }, [entry, compareSign, spelling, spellPool, content]);
 
   const go = (key: string) => {
     setCurrentKey(key);
     setVisited((v) => new Set([...v, key]));
+    setCompareId(null);
+    setSpelling(null);
+    playback.reset(true);
+  };
+  const playSpelling = (text: string) => {
+    setSpelling(text);
     setCompareId(null);
     playback.reset(true);
   };
@@ -147,7 +173,23 @@ function LessonView({ lesson }: { lesson: Lesson }) {
       )}
 
       {/* 2 詞的切換 */}
-      {entries.length > 0 ? (
+      {basicsMode ? (
+        <>
+          <HandshapeGrid
+            signs={signEntries.map((e) => e.sign)}
+            value={spelling || compareSign ? null : entry?.kind === 'sign' ? entry.sign.id : null}
+            visited={new Set(signEntries.filter((e) => visited.has(e.key)).map((e) => e.sign.id))}
+            onSelect={(id) => go(`w:${id}`)}
+          />
+          {sentenceEntries.length > 0 && (
+            <WordTabs
+              words={sentenceEntries.map((e) => (e.kind === 'sentence' ? { id: e.key, label: e.sentence.zh, reviewed: e.sentence.reviewed } : { id: e.key, label: '', reviewed: true }))}
+              value={entry?.key ?? ''}
+              onChange={go}
+            />
+          )}
+        </>
+      ) : entries.length > 0 ? (
         <WordTabs
           words={entries.map((e) =>
             e.kind === 'sign'
@@ -162,7 +204,15 @@ function LessonView({ lesson }: { lesson: Lesson }) {
       )}
 
       {/* 3 兩個視角 */}
-      <Stage item={item} playback={playback} label={entry?.kind === 'sign' ? entry.sign.gloss : entry?.sentence.zh} />
+      <Stage item={item} playback={playback} label={spelling ?? (entry?.kind === 'sign' ? entry.sign.gloss : entry?.sentence.zh)} />
+      {spelling && (
+        <Notice>
+          正在播指拼「{spelling}」。
+          <Button variant="quiet" onClick={() => setSpelling(null)}>
+            回到手形表
+          </Button>
+        </Notice>
+      )}
       {compareSign && entry?.kind === 'sign' && (
         <Notice>
           正在播「{compareSign.gloss}」。
@@ -190,6 +240,10 @@ function LessonView({ lesson }: { lesson: Lesson }) {
 
       {/* 5 慣用手 */}
       <HandednessToggle value={settings.dominantHand} onChange={settings.setDominantHand} />
+
+      {basicsMode && lesson.fingerspell && lesson.fingerspell.length > 0 && (
+        <SpellingList items={lesson.fingerspell} value={spelling} playable={(t) => !!spellIds(t)} onSelect={playSpelling} />
+      )}
 
       {/* 6 怎麼比／怎麼分 */}
       {entry && (

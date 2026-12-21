@@ -57,6 +57,8 @@ export const tokens = {
       display: '34px',
       /** 品牌名 */
       brand: '20px',
+      /** 手形表格子、手形題選項的大字（注音、字母、數字） */
+      glyph: '40px',
     },
     weight: { regular: 400, medium: 500, bold: 700 },
     lineHeight: 1.7,
@@ -97,7 +99,7 @@ export const tokens = {
   },
   /* ---- S2 新增 ---- */
   /** 可點元件的高度（觸控至少 44px） */
-  control: { sm: '40px', md: '44px', tab: '48px', lg: '52px', choice: '60px' },
+  control: { sm: '40px', md: '44px', tab: '48px', lg: '52px', choice: '60px', /** 手形表一格的最小寬 */ cell: '88px', /** 手形題大字選項的高 */ glyphChoice: '88px' },
   /** 單線條圖示 */
   icon: { sm: 16, md: 20, lg: 24, stroke: 1.8 },
   /** 進度條高 */

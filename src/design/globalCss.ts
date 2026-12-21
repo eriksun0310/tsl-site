@@ -40,6 +40,15 @@ h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
 .tsl-choice--wrong { border: 2px solid ${c.danger}; background: ${c.dangerSoft}; }
 .tsl-choice--dim { color: ${c.muted}; }
 
+.tsl-cell { position: relative; min-height: ${t.control.glyphChoice}; padding: ${t.space.sm}; border: 1px solid ${c.line}; border-radius: ${t.radius.button}; background: ${c.panel}; color: ${c.ink}; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: ${t.space.xs}; font-size: ${t.font.size.glyph}; line-height: ${t.font.lineHeightTight}; transition: background ${t.motion.fast}, border-color ${t.motion.fast}; }
+.tsl-cell:hover { border-color: ${c.accent}; }
+.tsl-cell[aria-pressed="true"] { border: 2px solid ${c.accent}; background: ${c.soft}; font-weight: ${t.font.weight.bold}; }
+.tsl-cell-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(${t.control.cell}, 1fr)); gap: ${t.space.sm}; }
+.tsl-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: ${t.space.sm}; }
+.tsl-choice--glyph { min-height: ${t.control.glyphChoice}; justify-content: center; text-align: center; flex-direction: column; gap: ${t.space.xs}; font-size: ${t.font.size.glyph}; line-height: ${t.font.lineHeightTight}; }
+.tsl-collapse { display: flex; align-items: center; gap: ${t.space.md}; width: 100%; min-height: ${t.control.md}; padding: ${t.space.sm} ${t.space.xs}; border: none; background: transparent; cursor: pointer; text-align: left; font-size: inherit; }
+.tsl-collapse:hover { color: ${c.accent}; }
+
 .tsl-range { width: 100%; accent-color: ${c.accent}; height: ${t.control.md}; margin: 0; cursor: pointer; }
 
 .tsl-home { min-height: 100vh; display: flex; flex-wrap: wrap; }
