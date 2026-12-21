@@ -63,9 +63,12 @@ async function currentQuestion(page: Page, index: number, total: number): Promis
     .map((qz) => qz.questions[index]!)
     .filter((q) => q.prompt === prompt)
     .filter((q) => {
-      if (!('choices' in q) || q.type === 'pick-sign' || q.type === 'spot-error') return true;
-      const labels = (q.choices as { label: string }[]).map((c) => c.label);
-      return labels.length === radioLabels.length && labels.every((l, i) => radioLabels[i]!.includes(l));
+      // 選項是動畫的題型沒有文字可比
+      if (!('choices' in q) || q.type === 'pick-sign' || q.type === 'spot-error' || q.type === 'name-handshape') return true;
+      // 大字選項（手形、指拼）會把「ㄇㄠ（貓）」拆成兩行，比對前去掉空白
+      const flat = (t: string) => t.replace(/\s+/g, '');
+      const labels = (q.choices as { label: string }[]).map((c) => flat(c.label));
+      return labels.length === radioLabels.length && labels.every((l, i) => flat(radioLabels[i]!).includes(l));
     });
   expect(candidates.length, `找不到第 ${index + 1} 題「${prompt}」的考卷`).toBeGreaterThan(0);
   return candidates.at(-1)!;
