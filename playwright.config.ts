@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { createServer } from 'node:net';
 
 /**
  * Playwright 設定。
@@ -8,9 +9,25 @@ import { defineConfig, devices } from '@playwright/test';
  */
 /**
  * 測試用獨立 port，而且不重用既有伺服器：避免多個 worktree 同時跑 verify 時
- * 測到別人的 dev server（5173 留給開發用）。可用 E2E_PORT 改。
+ * 測到別人的 dev server（5173 留給開發用）。
+ * 沒指定 E2E_PORT 時，從 47173 往上找第一個沒人用的 port；找到後寫回 process.env，
+ * 讓 Playwright 的 worker（會重新讀這個設定檔、繼承環境變數）用同一個 port。
  */
-const PORT = Number(process.env.E2E_PORT ?? 47173);
+async function isFree(port: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const srv = createServer();
+    srv.once('error', () => resolve(false));
+    // 不指定 host：跟 vite 一樣同時檢查 IPv4／IPv6
+    srv.listen(port, () => srv.close(() => resolve(true)));
+  });
+}
+async function pickPort(): Promise<number> {
+  if (process.env.E2E_PORT) return Number(process.env.E2E_PORT);
+  for (let p = 47173; p < 47273; p++) if (await isFree(p)) return p;
+  throw new Error('47173–47272 都被占用了，請用 E2E_PORT 指定');
+}
+const PORT = await pickPort();
+process.env.E2E_PORT = String(PORT);
 
 export default defineConfig({
   testDir: 'tests',
