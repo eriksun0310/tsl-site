@@ -10,7 +10,6 @@ import type { DominantHand, MineCamera, PlaybackItem, PlayerEvent, SignPlayer, S
 import type { AnimationRef } from '@/contracts/quiz';
 import type { ContentRepository, Sign } from '@/contracts/content';
 import { tokens } from '@/design/tokens';
-import { ProgressBar } from './basics';
 import { Notice } from './layout';
 
 export function usePlayerSettings() {
@@ -31,19 +30,14 @@ export function usePlayback(initialPlaying = true) {
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [ended, setEnded] = useState(false);
-  /** 模型載入進度（A15）：null = 沒在載入（還沒開始或已載入完） */
-  const [loadProgress, setLoadProgress] = useState<number | null>(null);
+  // 模型載入進度（A15）由播放器自己畫在畫面上（「角色載入中… N%」），這裡不重複顯示，只記載入失敗
   const [loadError, setLoadError] = useState<string | null>(null);
   const ref = useRef<SignPlayer | null>(null);
 
   const onEvent = useCallback((e: PlayerEvent) => {
-    if (e.type === 'load-progress') {
+    if (e.type === 'load-progress' || e.type === 'ready') {
       setLoadError(null);
-      setLoadProgress(e.progress < 1 ? e.progress : null);
-    } else if (e.type === 'ready') {
-      setLoadProgress(null);
     } else if (e.type === 'error') {
-      setLoadProgress(null);
       setLoadError(e.message);
     } else if (e.type === 'time') {
       setTime(e.time);
@@ -51,8 +45,6 @@ export function usePlayback(initialPlaying = true) {
     } else if (e.type === 'state') {
       // 只拿總長；播放／暫停由這邊的 props 決定（受控），不跟著 state 事件改
       setDuration(e.state.duration);
-      if (e.state.status === 'loading') setLoadProgress(e.state.loadProgress < 1 ? e.state.loadProgress : null);
-      else if (e.state.status === 'ready') setLoadProgress(null);
     } else if (e.type === 'ended') {
       setPlaying(false);
       setEnded(true);
@@ -84,7 +76,7 @@ export function usePlayback(initialPlaying = true) {
     setPlaying(autoplay);
   }, []);
 
-  return { playing, setPlaying, time, duration, ended, loadProgress, loadError, onEvent, playerRef, seek, replay, toggle, reset };
+  return { playing, setPlaying, time, duration, ended, loadError, onEvent, playerRef, seek, replay, toggle, reset };
 }
 
 /** 題目的 AnimationRef → 播放器的 PlaybackItem（查內容） */
@@ -127,7 +119,7 @@ export function Stage({
   const v = useMemo(() => views ?? (['front', 'mine'] as ViewId[]), [views]);
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: tokens.space.sm }}>
-      <ModelLoading progress={playback.loadProgress} error={playback.loadError} />
+      <ModelLoadError error={playback.loadError} />
       <View
       className="tsl-player"
       item={item}
@@ -148,15 +140,11 @@ export function Stage({
   );
 }
 
-/** 角色模型載入進度（A15，手機上特別需要）。載入完就消失。S1 的播放器發 load-progress／ready／error 事件。 */
-function ModelLoading({ progress, error }: { progress: number | null; error: string | null }) {
-  if (error) return <Notice tone="warn">角色載入失敗，重新整理頁面再試一次。</Notice>;
-  if (progress === null) return null;
-  const pct = Math.round(progress * 100);
-  return (
-    <div data-testid="model-loading" role="status" style={{ display: 'flex', alignItems: 'center', gap: tokens.space.md, color: tokens.color.muted, fontSize: tokens.font.size.small }}>
-      <span style={{ flex: 'none' }}>角色載入中 {pct}%</span>
-      <ProgressBar value={progress} label="角色載入進度" />
-    </div>
-  );
+/**
+ * 角色模型載入失敗時的提示。載入進度（A15）由 S1 的播放器畫在每個視角上（S6 合併 2：
+ * 原本這裡另有一條進度條，跟畫面上的文字重複，留播放器那份，考試題目和姿勢編輯器也看得到）。
+ */
+function ModelLoadError({ error }: { error: string | null }) {
+  if (!error) return null;
+  return <Notice tone="warn">角色載入失敗，重新整理頁面再試一次。</Notice>;
 }

@@ -265,7 +265,7 @@ describe('詞的備註收起來', () => {
 });
 
 describe('模型載入進度（A15）', () => {
-  it('收到 load-progress 顯示進度，ready 後消失', async () => {
+  it('載入進度交給播放器畫；載入失敗時頁面提示', async () => {
     let emit: (e: PlayerEvent) => void = () => {};
     const stub = createStubServices();
     const FakeView = (p: SignPlayerViewProps) => {
@@ -284,12 +284,11 @@ describe('模型載入進度（A15）', () => {
         </MemoryRouter>
       </ServicesProvider>,
     );
-    expect(screen.queryByTestId('model-loading')).toBeNull();
+    // 載入進度由播放器自己畫（S6 合併 2 拿掉頁面上重複的進度條），頁面只處理載入失敗
     act(() => emit({ type: 'load-progress', progress: 0.4 }));
-    expect(screen.getByTestId('model-loading').textContent).toContain('40%');
-    expect(screen.getByRole('progressbar', { name: '角色載入進度' }).getAttribute('aria-valuenow')).toBe('40');
+    expect(screen.queryByRole('progressbar')).toBeNull();
     act(() => emit({ type: 'ready' }));
-    expect(screen.queryByTestId('model-loading')).toBeNull();
+    expect(screen.queryByRole('alert')).toBeNull();
     act(() => emit({ type: 'error', message: 'x' }));
     expect(screen.getByRole('alert').textContent).toContain('載入失敗');
   });
