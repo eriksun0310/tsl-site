@@ -29,14 +29,23 @@ const load = (): string[] => {
 function App() {
   const items = list as Item[];
   const [cur, setCur] = useState(items[0]!.id);
-  const [picked, setPicked] = useState<string[]>(load);
+  const [picked, setPicked] = useState<string[]>(() => {
+    const first = (list as Item[])[0]!.id;
+    const d = JSON.parse(localStorage.getItem(KEY + '-decided') ?? '[]') as string[];
+    const l = load();
+    return d.includes(first) || l.includes(first) ? l : [...l, first];
+  });
   const [speed, setSpeed] = useState<Speed>('slow');
   const [hand, setHand] = useState<DominantHand>('right');
   const [cam, setCam] = useState<MineCamera>('top');
   const [playing, setPlaying] = useState(true);
   const [time, setTime] = useState({ t: 0, d: 1 });
   const [copied, setCopied] = useState(false);
+  const [auto, setAuto] = useState(false);
   const pl = useRef<SignPlayer | null>(null);
+  const decided = useRef(new Set<string>(JSON.parse(localStorage.getItem(KEY + '-decided') ?? '[]') as string[]));
+  const lastT = useRef(0);
+  const loops = useRef(0);
 
   const entry = signs.get(cur);
   const meta = items.find((i) => i.id === cur)!;
@@ -48,17 +57,52 @@ function App() {
       /* 不能存就算了 */
     }
   }, [picked]);
+  // 看過的詞預設就是要改的；自己勾過或取消過的，就照你的決定，不再自動改
   const select = (id: string) => {
     setCur(id);
     setPlaying(true);
+    loops.current = 0;
+    lastT.current = 0;
+    if (!decided.current.has(id)) setPicked((p) => (p.includes(id) ? p : [...p, id]));
   };
 
-  const onEvent = (e: PlayerEvent) => {
-    if (e.type === 'time') setTime({ t: e.time, d: e.duration });
+  const toggle = (id: string) => {
+    decided.current.add(id);
+    try {
+      localStorage.setItem(KEY + '-decided', JSON.stringify([...decided.current]));
+    } catch {
+      /* 不能存就算了 */
+    }
+    setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   };
-  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   const idx = items.findIndex((i) => i.id === cur);
   const go = (d: number) => select(items[(idx + d + items.length) % items.length]!.id);
+  // 全部播放：每個詞播 2 輪就換下一個，播到最後一個停
+  const onEvent = (e: PlayerEvent) => {
+    if (e.type !== 'time') return;
+    setTime({ t: e.time, d: e.duration });
+    if (e.time < lastT.current - 0.3) {
+      loops.current += 1;
+      if (auto && loops.current >= 2) {
+        if (idx < items.length - 1) select(items[idx + 1]!.id);
+        else setAuto(false);
+      }
+    }
+    lastT.current = e.time;
+  };
+  // 空白鍵：暫停／繼續；左右鍵：上一個／下一個
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        (document.activeElement as HTMLElement | null)?.blur();
+        setPlaying((p) => !p);
+      } else if (e.code === 'ArrowRight') go(1);
+      else if (e.code === 'ArrowLeft') go(-1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
   const copy = async () => {
     const text = '要修的詞：\n' + items.filter((i) => picked.includes(i.id)).map((i) => `${i.name}（${i.id}，單元${signs.get(i.id)?.unit ?? '?'}）`).join('\n');
     try {
@@ -84,7 +128,7 @@ function App() {
     <div style={{ display: 'grid', gridTemplateColumns: '380px minmax(0,1fr)', gap: 20, padding: 20, alignItems: 'start' }}>
       <div style={{ maxHeight: 'calc(100vh - 40px)', overflowY: 'auto', paddingRight: 4 }}>
         <h1 style={{ fontSize: 20, margin: '0 0 4px' }}>動作疑似異常（{items.length} 個）</h1>
-        <p style={{ margin: '0 0 12px', fontSize: 14, color: tokens.color.muted }}>點一個詞播放；覺得怪、要修的打勾。標「不確定」的是掃描時看不準。</p>
+        <p style={{ margin: '0 0 12px', fontSize: 14, color: tokens.color.muted }}>「全部播放」會一個接一個播；空白鍵暫停／繼續，左右鍵換詞。看過的詞預設就是要修的，沒問題的詞把勾取消。標「不確定」的是掃描時看不準。</p>
         {items.map((i, k) => {
           const head = i.cat !== items[k - 1]?.cat ? i.cat : null;
           return (
@@ -139,6 +183,19 @@ function App() {
           <button type="button" style={btn(hand === 'right')} onClick={() => setHand((h) => (h === 'right' ? 'left' : 'right'))}>慣用手：{hand === 'right' ? '右手' : '左手'}</button>
         </div>
         <div style={{ display: 'flex', gap: 8, marginTop: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            style={{ ...btn(auto), background: auto ? tokens.color.soft : tokens.color.accent, color: auto ? tokens.color.ink : tokens.color.accentInk }}
+            onClick={() => {
+              if (auto) setAuto(false);
+              else {
+                setAuto(true);
+                select(items[0]!.id);
+              }
+            }}
+          >
+            {auto ? '停止全部播放' : '全部播放'}
+          </button>
           <button type="button" style={btn()} onClick={() => go(-1)}>上一個</button>
           <button type="button" style={btn()} onClick={() => go(1)}>下一個</button>
           <label style={{ display: 'inline-flex', gap: 6, alignItems: 'center', fontSize: 15 }}>
