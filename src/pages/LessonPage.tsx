@@ -61,6 +61,8 @@ function LessonView({ lesson }: { lesson: Lesson }) {
     const sentences = lesson.sentences
       .map((id) => content.getSentence(id))
       .filter((s): s is Sentence => !!s)
+      // 單詞句（只有一個詞、而且那個詞已經在上面）和單詞的動作一模一樣，學習畫面不重複列出；小考照舊用得到
+      .filter((s) => !(s.gloss.length === 1 && signs.some((x) => x.id === s.gloss[0])))
       .map((s) => ({
         key: `s:${s.id}`,
         kind: 'sentence' as const,
