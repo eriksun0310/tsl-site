@@ -43,7 +43,7 @@ export const words = {
   // 剝削：一手拇指豎起表他人在遠處；另一手五指彎曲在旁收攏後拉回，反覆
   657793: { hands: 'two', mv: () => { const n = M(P([-0.12, -0.05, 0.46], [0, 1, 0], [1, 0, 0], 'thumb')); const a = P([0.04, -0.05, 0.46], [0.2, 0.2, 1], [1, 0, 0], SHP.claw); const b = sh(mv(a, [0, 0, -0.1]), 'fist'); return build({ path: [a, b, a, b, a, b].map((p, i) => ({ d: p, n, dt: i ? 0.22 : 0 })), hold: 0.4 }); } },
   // 分發給眾人：雙手張指微彎掌心朝上，重複向不同方向前移
-  657858: { hands: 'two', mv: () => { const a = P([-0.07, -0.1, 0.25], [0, 0.2, 1], [0, 1, 0], 'bent'); const t = [[-0.17, -0.1, 0.45], [-0.07, -0.1, 0.5], [0.0, -0.1, 0.42]]; return build({ path: t.flatMap((p, i) => [{ ...pair(at(a, p)), dt: i ? 0.12 : 0.0 }, { ...pair(a), dt: 0.25 }]).slice(0, 5), hold: 0.4 }); }, note: '方向（左、前、中）是猜的' },
+  657858: { hands: 'two', mv: () => { const a = P([-0.09, -0.1, 0.25], [0, 0.2, 1], [0, 1, 0], 'bent'); const t = [[-0.2, -0.1, 0.42], [-0.12, -0.08, 0.52], [-0.26, -0.1, 0.36]]; /* 兩手分向左右不同方向，不併成一束 */ return build({ path: t.flatMap((p, i) => [{ ...pair(at(a, p)), dt: i ? 0.12 : 0.0 }, { ...pair(a), dt: 0.25 }]).slice(0, 5), hold: 0.4 }); }, note: '方向（左、前、中）是猜的' },
   // 四處繞圈：食指指尖朝下，指尖重複畫圓並移動
   657987: { mv: () => { const a = P([-0.2, -0.1, 0.3], [0, -1, 0.2], [0, 0, 1], 'point'); const pts = []; for (let k = 0; k <= 16; k++) { const ang = k / 8 * Math.PI * 2; pts.push([-0.2 + k * 0.016 + 0.04 * Math.cos(ang), -0.1, 0.3 + 0.04 * Math.sin(ang)]); } return build({ path: pts.map((p, i) => ({ d: at(a, p), dt: i ? 0.1 : 0 })), hold: 0.4 }); }, note: '移動方向（由右向左）是猜的' },
 };
