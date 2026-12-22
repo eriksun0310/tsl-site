@@ -100,7 +100,7 @@ function setJ(j: Joint, curl: number, spread = 0, full = 0) {
 const FINGERS = ['Index', 'Middle', 'Ring', 'Little'] as const;
 const FK = { Index: 'i', Middle: 'm', Ring: 'r', Little: 'p' } as const;
 /** 拇指「收進拳頭」實際收到幾成（1 = 埋進掌心） */
-const THUMB_TUCK = 0.65;
+const THUMB_TUCK = 0.85;
 
 /** 手指張開角度（弧度，原型的 SPREAD） */
 const SPREAD = { Index: -0.04, Middle: 0, Ring: 0.03, Little: 0.07 } as const;
@@ -290,7 +290,7 @@ export function applyArm(A: Arm, pose: RPose, origin: T.Vector3, K: number, pole
   }
   const th = A.F.Thumb;
   const TP = A.TP;
-  // 拇指收到最緊時會整個埋進掌心，從上面看少一根；真人的拇指是貼在食指、中指側邊，看得到。收到約 65%
+  // 拇指收到最緊時會整個埋進掌心，從上面看少一根；真人的拇指是貼在食指、中指側邊，看得到。收到約 85%
   const tk = c.t * THUMB_TUCK;
   setJ(th[0]!, TP[0] * tk, TP[1] * tk);
   setJ(th[1]!, TP[2] * tk);
