@@ -19,6 +19,8 @@ const WORDS = ['wo', 'ni', 'ta'] as const;
 const VIEWS = ['front', 'mine'] as const;
 /** 不一樣的像素最多幾 % */
 const MAX_DIFF_RATIO = 0.02;
+/** 原型基準圖的手標籤蓋在手上；新版把標籤移到手腕旁邊（不遮手），對方視角會多出標籤位置的差異，所以跟原型比放寬到 5% */
+const PROTOTYPE_MAX_DIFF_RATIO = 0.05;
 
 test.use({
   viewport: { width: 1280, height: 1000 },
@@ -46,7 +48,7 @@ for (const word of WORDS) {
         writeFileSync(info.outputPath(`diff-${base}-${word}-${view}.png`), diff);
         const pct = (ratio * 100).toFixed(2);
         info.annotations.push({ type: `${word}-${view} vs ${base}`, description: `${pct}%（${size}）` });
-        expect(ratio, `${word} ${view} 跟 ${base} 基準圖差 ${pct}%（門檻 ${MAX_DIFF_RATIO * 100}%）`).toBeLessThan(MAX_DIFF_RATIO);
+        expect(ratio, `${word} ${view} 跟 ${base} 基準圖差 ${pct}%（門檻 ${(base === 'prototype' ? PROTOTYPE_MAX_DIFF_RATIO : MAX_DIFF_RATIO) * 100}%）`).toBeLessThan(base === 'prototype' ? PROTOTYPE_MAX_DIFF_RATIO : MAX_DIFF_RATIO);
       }
     }
   });

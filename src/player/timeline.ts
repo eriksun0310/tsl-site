@@ -144,6 +144,26 @@ export function sampleKeys(keys: readonly RKey[], t: number): RPose {
         return r;
       }
     }
+    // 連續的短路徑（畫圈、來回、重複敲）：每段都 smoothstep 會在每個轉折點停一下，圈看起來是一格一格的多邊形。
+    // 前後有相鄰的短段時，改成等速＋Catmull-Rom 曲線，手不停頓地走過每個點。
+    const okKey = (k: RKey | undefined): k is RKey => k !== undefined && !k.rest && !k.via;
+    const prev = keys[i - 1];
+    const next = keys[i + 2];
+    const SHORT = 0.35;
+    const chained = okKey(A0) && okKey(A1) && A1.t - A0.t <= SHORT && ((okKey(prev) && A0.t - prev.t <= SHORT) || (okKey(next) && next.t - A1.t <= SHORT));
+    if (chained && A1.t > A0.t) {
+      const lu = (t - A0.t) / (A1.t - A0.t);
+      const r = lerpPose(A0.pose, A1.pose, lu);
+      const P0 = okKey(prev) && A0.t - prev.t <= SHORT ? prev.pose.p : A0.pose.p;
+      const P3 = okKey(next) && next.t - A1.t <= SHORT ? next.pose.p : A1.pose.p;
+      const u2 = lu * lu;
+      const u3 = u2 * lu;
+      r.p = [0, 1, 2].map((d) => {
+        const a = P0[d]!, b = A0.pose.p[d]!, c = A1.pose.p[d]!, e = P3[d]!;
+        return 0.5 * (2 * b + (-a + c) * lu + (2 * a - 5 * b + 4 * c - e) * u2 + (-a + 3 * b - 3 * c + e) * u3);
+      }) as unknown as Vec3;
+      return r;
+    }
     const u = A1.t > A0.t ? smooth((t - A0.t) / (A1.t - A0.t)) : 1;
     return lerpPose(A0.pose, A1.pose, u);
   }

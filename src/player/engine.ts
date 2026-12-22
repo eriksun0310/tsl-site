@@ -179,11 +179,14 @@ export function createEngine(): Engine {
       tag.style.display = 'none';
       return;
     }
-    const x = (p.x * 0.5 + 0.5) * v.w;
+    const cx = (p.x * 0.5 + 0.5) * v.w;
     const y = (-p.y * 0.5 + 0.5) * v.h;
+    // 標籤不要蓋住手：往畫面外側（離中線較遠的那一邊）推開，放在手腕旁邊
+    const GAP = 64;
+    const x = Math.min(Math.max(cx + (cx < v.w / 2 ? -GAP : GAP), 44), v.w - 44);
     tag.style.display = '';
     tag.style.left = `${x}px`;
-    tag.style.top = `${Math.max(y, 22)}px`;
+    tag.style.top = `${Math.min(Math.max(y + 24, 22), v.h - 14)}px`;
     const text = (side === 'right' ? '右手' : '左手') + (dominant ? '・慣用' : '');
     if (tag.textContent !== text) tag.textContent = text;
   };

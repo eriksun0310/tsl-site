@@ -28,7 +28,7 @@ export const words = {
   }, note: '呲牙裂嘴用張嘴加皺眉近似' },
   // 窮：拇指抵下顎，垂眉嘟嘴，愁苦
   657802: { mv: () => {
-    const t = touchAt(BODY.chin, { shape: 'thumb', dir: [0, 1, 0.1], len: 0.09 });
+    const t = touchAt(BODY.chin, { shape: 'thumb', dir: [0, 1, 0.1], len: 0.0 });
     return build({ path: [{ d: mv(t, [0, -0.04, 0.03]) }, { d: t, dt: 0.4 }], hold: 0.8, face: F('sad', 0.6, { mouth: 'pursed', brows: -0.3 }, 1.4) });
   } },
   // 辛苦：握拳輕敲太陽穴
@@ -43,9 +43,9 @@ export const words = {
   }, note: '上臂的位置（輔助手側）猜的，輔助手放鬆不動' },
   // 急：雙手手掌朝上置腰側，手指朝上輕拍腰腹；表情急切
   657695: { mv: () => {
-    const a = P([-0.17, -0.3, 0.14], [0.2, 1, 0.1], [1, 0, 0], 'flat');
-    return build({ path: [{ ...pair(a) }, { ...pair(mv(a, [0.05, 0, 0])), dt: 0.18 }, { ...pair(a), dt: 0.18 }, { ...pair(mv(a, [0.05, 0, 0])), dt: 0.18 }, { ...pair(a), dt: 0.18 }, { ...pair(mv(a, [0.05, 0, 0])), dt: 0.18 }], hold: 0.3, face: F('surprised', 0.6, { brows: -0.5 }, 1.4) });
-  }, note: '手掌朝向（掌心朝身體）猜的' },
+    const a = P([-0.15, -0.3, 0.14], [0.9, 0.1, -0.3], [0, 1, 0], 'flat');
+    return build({ path: [{ ...pair(a) }, { ...pair(mv(a, [0.04, 0, -0.04])), dt: 0.18 }, { ...pair(a), dt: 0.18 }, { ...pair(mv(a, [0.04, 0, -0.04])), dt: 0.18 }, { ...pair(a), dt: 0.18 }, { ...pair(mv(a, [0.04, 0, -0.04])), dt: 0.18 }], hold: 0.3, face: F('surprised', 0.6, { brows: -0.5 }, 1.4) });
+  }, note: '說明「掌心朝上、手指朝上」互相矛盾，做成掌心朝上、指尖朝腹部輕拍' },
   // 快樂：雙手掌心朝內，在胸前交錯上下
   658073: { mv: () => {
     const a = P([-0.07, -0.1, 0.18], [0.6, 0.3, 0], [0, 0, -1], 'flat');
