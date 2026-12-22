@@ -1238,7 +1238,7 @@
       },
       {
         "signId": "hs-zhi",
-        "diff": "「六」和「隻」的差別待查：其中有手形在中正辭典沒有文字說明。"
+        "diff": "「六」是拇指和食指伸直，其餘收起；「隻」是拇指和食指相交成十字，其餘三指收握。"
       }
     ],
     "motion": {
@@ -1809,7 +1809,7 @@
       },
       {
         "signId": "hs-shou",
-        "diff": "「九」和「手」的差別待查：其中有手形在中正辭典沒有文字說明。"
+        "diff": "「九」是五指伸直併攏；「手」是五指伸直，微微併攏。"
       }
     ],
     "motion": {
@@ -3948,27 +3948,190 @@
     "symbol": "手",
     "lesson": "50-2",
     "elements": {
-      "handshape": "待查（中正辭典沒有這個手形的文字說明）",
-      "location": "待查",
-      "movement": "待查",
-      "orientation": "待查",
+      "handshape": "五指伸直，微微併攏",
+      "location": "身前",
+      "movement": "不動（只示範手形）",
+      "orientation": "掌心朝外（說明沒寫掌心方向，示範預設）",
       "face": "自然"
     },
     "hands": "one",
     "confusables": [
       {
         "signId": "hs-jiu",
-        "diff": "「手」和「九」的差別待查：其中有手形在中正辭典沒有文字說明。"
+        "diff": "「手」是五指伸直，微微併攏；「九」是五指伸直併攏。"
       },
       {
         "signId": "hs-ju",
         "diff": "「手」和「句」的差別待查：其中有手形在中正辭典沒有文字說明。"
       }
     ],
-    "motion": null,
-    "source": "待查",
+    "motion": {
+      "timing": {
+        "duration": 2.4,
+        "coreStart": 0.65,
+        "coreEnd": 1.55
+      },
+      "dominant": {
+        "keys": [
+          {
+            "t": 0,
+            "pose": "rest"
+          },
+          {
+            "t": 0.25,
+            "pose": "rest"
+          },
+          {
+            "t": 0.45,
+            "pose": {
+              "position": [
+                -0.16,
+                -0.2325,
+                0.2575
+              ],
+              "fingerDir": [
+                0.0718,
+                -0.0578,
+                0.9957
+              ],
+              "palmNormal": [
+                0.7071,
+                0,
+                0.7071
+              ],
+              "shape": {
+                "thumb": 0.2,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 0,
+                "spread": 0.1
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 0.65,
+            "pose": {
+              "position": [
+                -0.12,
+                -0.02,
+                0.32
+              ],
+              "fingerDir": [
+                0,
+                0.9806,
+                0.1961
+              ],
+              "palmNormal": [
+                0,
+                0,
+                1
+              ],
+              "shape": {
+                "thumb": 0.2,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 0,
+                "spread": 0.1
+              }
+            }
+          },
+          {
+            "t": 1.55,
+            "pose": {
+              "position": [
+                -0.12,
+                -0.02,
+                0.32
+              ],
+              "fingerDir": [
+                0,
+                0.9806,
+                0.1961
+              ],
+              "palmNormal": [
+                0,
+                0,
+                1
+              ],
+              "shape": {
+                "thumb": 0.2,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 0,
+                "spread": 0.1
+              }
+            }
+          },
+          {
+            "t": 1.8,
+            "pose": {
+              "position": [
+                -0.16,
+                -0.2325,
+                0.2575
+              ],
+              "fingerDir": [
+                0.0718,
+                -0.0578,
+                0.9957
+              ],
+              "palmNormal": [
+                0.7071,
+                0,
+                0.7071
+              ],
+              "shape": {
+                "thumb": 0.25,
+                "index": 0.35,
+                "middle": 0.38,
+                "ring": 0.42,
+                "pinky": 0.46
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 2.05,
+            "pose": "rest"
+          },
+          {
+            "t": 2.4,
+            "pose": "rest"
+          }
+        ]
+      },
+      "nonDominant": {
+        "mode": "rest"
+      },
+      "segments": [
+        {
+          "kind": "prepare",
+          "start": 0,
+          "end": 0.65
+        },
+        {
+          "kind": "hold",
+          "start": 0.65,
+          "end": 1.55
+        },
+        {
+          "kind": "retract",
+          "start": 1.55,
+          "end": 2.4
+        }
+      ]
+    },
+    "source": [
+      "https://tcmb.culture.tw/zh-tw/detail?id=658251&indexCode=Culture_Object"
+    ],
     "reviewed": false,
-    "notes": "六十基本手勢的「手」在中正辭典查不到對應條目或沒有手形的文字說明，動作先不做（motion: null），待查證。"
+    "notes": "台南手語；國家文化記憶庫，CC BY 3.0 TW；李仰豪 原話，吳家瑜 演示，啟妍有限公司 建檔。手勢說明：「五指直伸微併，此手形多被稱為「手」手形。」動作只呈現手形，在身前停住；動作是 AI 照文字說明做的，沒看圖片或影片。",
+    "handshapeTag": "五指伸直併攏",
+    "sourceLabel": "台南手語・國家文化記憶庫「手形名稱：手」"
   },
   {
     "id": "hs-fang",
@@ -6599,23 +6762,195 @@
     "symbol": "隻",
     "lesson": "50-4",
     "elements": {
-      "handshape": "待查（中正辭典沒有這個手形的文字說明）",
-      "location": "待查",
-      "movement": "待查",
-      "orientation": "待查",
+      "handshape": "拇指和食指相交成十字，其餘三指收握",
+      "location": "身前",
+      "movement": "不動（只示範手形）",
+      "orientation": "掌心朝外（說明沒寫掌心方向，示範預設）",
       "face": "自然"
     },
     "hands": "one",
     "confusables": [
       {
         "signId": "hs-liu",
-        "diff": "「隻」和「六」的差別待查：其中有手形在中正辭典沒有文字說明。"
+        "diff": "「隻」是拇指和食指相交成十字，其餘三指收握；「六」是拇指和食指伸直，其餘收起。"
       }
     ],
-    "motion": null,
-    "source": "待查",
+    "motion": {
+      "timing": {
+        "duration": 2.4,
+        "coreStart": 0.65,
+        "coreEnd": 1.55
+      },
+      "dominant": {
+        "keys": [
+          {
+            "t": 0,
+            "pose": "rest"
+          },
+          {
+            "t": 0.25,
+            "pose": "rest"
+          },
+          {
+            "t": 0.45,
+            "pose": {
+              "position": [
+                -0.16,
+                -0.2325,
+                0.2575
+              ],
+              "fingerDir": [
+                0.0718,
+                -0.0578,
+                0.9957
+              ],
+              "palmNormal": [
+                0.7071,
+                0,
+                0.7071
+              ],
+              "shape": {
+                "thumb": 0.7,
+                "index": [
+                  0.7,
+                  0.9,
+                  0.5
+                ],
+                "middle": 1,
+                "ring": 1,
+                "pinky": 1
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 0.65,
+            "pose": {
+              "position": [
+                -0.12,
+                -0.02,
+                0.32
+              ],
+              "fingerDir": [
+                0,
+                0.9806,
+                0.1961
+              ],
+              "palmNormal": [
+                0,
+                0,
+                1
+              ],
+              "shape": {
+                "thumb": 0.7,
+                "index": [
+                  0.7,
+                  0.9,
+                  0.5
+                ],
+                "middle": 1,
+                "ring": 1,
+                "pinky": 1
+              }
+            }
+          },
+          {
+            "t": 1.55,
+            "pose": {
+              "position": [
+                -0.12,
+                -0.02,
+                0.32
+              ],
+              "fingerDir": [
+                0,
+                0.9806,
+                0.1961
+              ],
+              "palmNormal": [
+                0,
+                0,
+                1
+              ],
+              "shape": {
+                "thumb": 0.7,
+                "index": [
+                  0.7,
+                  0.9,
+                  0.5
+                ],
+                "middle": 1,
+                "ring": 1,
+                "pinky": 1
+              }
+            }
+          },
+          {
+            "t": 1.8,
+            "pose": {
+              "position": [
+                -0.16,
+                -0.2325,
+                0.2575
+              ],
+              "fingerDir": [
+                0.0718,
+                -0.0578,
+                0.9957
+              ],
+              "palmNormal": [
+                0.7071,
+                0,
+                0.7071
+              ],
+              "shape": {
+                "thumb": 0.25,
+                "index": 0.35,
+                "middle": 0.38,
+                "ring": 0.42,
+                "pinky": 0.46
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 2.05,
+            "pose": "rest"
+          },
+          {
+            "t": 2.4,
+            "pose": "rest"
+          }
+        ]
+      },
+      "nonDominant": {
+        "mode": "rest"
+      },
+      "segments": [
+        {
+          "kind": "prepare",
+          "start": 0,
+          "end": 0.65
+        },
+        {
+          "kind": "hold",
+          "start": 0.65,
+          "end": 1.55
+        },
+        {
+          "kind": "retract",
+          "start": 1.55,
+          "end": 2.4
+        }
+      ]
+    },
+    "source": [
+      "https://tcmb.culture.tw/zh-tw/detail?id=658229&indexCode=Culture_Object"
+    ],
     "reviewed": false,
-    "notes": "六十基本手勢的「隻」在中正辭典查不到對應條目或沒有手形的文字說明，動作先不做（motion: null），待查證。"
+    "notes": "台南手語；國家文化記憶庫，CC BY 3.0 TW；李仰豪 原話，吳家瑜 演示，啟妍有限公司 建檔。手勢說明：「拇指及食指相交成十字，其三指收握，此手形通常被稱為「隻」手形。手語中少有量詞的詞彙，此手形是唯一以量詞為名的手形。」「相交成十字」用拇指壓在食指上近似。動作只呈現手形，在身前停住；動作是 AI 照文字說明做的，沒看圖片或影片。",
+    "handshapeTag": "拇指食指交叉",
+    "sourceLabel": "台南手語・國家文化記憶庫「手形名稱：隻」"
   },
   {
     "id": "hs-quan",
@@ -7296,7 +7631,7 @@
       },
       {
         "signId": "hs-bi",
-        "diff": "「棕」和「筆」的差別待查：其中有手形在中正辭典沒有文字說明。"
+        "diff": "「棕」是食指和中指伸直併攏；「筆」是食指和中指伸直相交，其餘三指收握。"
       }
     ],
     "motion": {
@@ -7471,23 +7806,186 @@
     "symbol": "童",
     "lesson": "50-5",
     "elements": {
-      "handshape": "待查（中正辭典沒有這個手形的文字說明）",
-      "location": "待查",
-      "movement": "待查",
-      "orientation": "待查",
+      "handshape": "拇指和小指收握，其餘三指伸直併攏",
+      "location": "身前",
+      "movement": "不動（只示範手形）",
+      "orientation": "掌心朝外（說明沒寫掌心方向，示範預設）",
       "face": "自然"
     },
     "hands": "one",
     "confusables": [
       {
         "signId": "hs-ri",
-        "diff": "「童」和「日」的差別待查：其中有手形在中正辭典沒有文字說明。"
+        "diff": "「童」是拇指和小指收握，其餘三指伸直併攏；「日」是食指、中指、無名指微彎併攏，拇指壓在小指上。"
       }
     ],
-    "motion": null,
-    "source": "待查",
+    "motion": {
+      "timing": {
+        "duration": 2.4,
+        "coreStart": 0.65,
+        "coreEnd": 1.55
+      },
+      "dominant": {
+        "keys": [
+          {
+            "t": 0,
+            "pose": "rest"
+          },
+          {
+            "t": 0.25,
+            "pose": "rest"
+          },
+          {
+            "t": 0.45,
+            "pose": {
+              "position": [
+                -0.16,
+                -0.2325,
+                0.2575
+              ],
+              "fingerDir": [
+                0.0718,
+                -0.0578,
+                0.9957
+              ],
+              "palmNormal": [
+                0.7071,
+                0,
+                0.7071
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 1,
+                "spread": 0
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 0.65,
+            "pose": {
+              "position": [
+                -0.12,
+                -0.02,
+                0.32
+              ],
+              "fingerDir": [
+                0,
+                0.9806,
+                0.1961
+              ],
+              "palmNormal": [
+                0,
+                0,
+                1
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 1,
+                "spread": 0
+              }
+            }
+          },
+          {
+            "t": 1.55,
+            "pose": {
+              "position": [
+                -0.12,
+                -0.02,
+                0.32
+              ],
+              "fingerDir": [
+                0,
+                0.9806,
+                0.1961
+              ],
+              "palmNormal": [
+                0,
+                0,
+                1
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": 0,
+                "middle": 0,
+                "ring": 0,
+                "pinky": 1,
+                "spread": 0
+              }
+            }
+          },
+          {
+            "t": 1.8,
+            "pose": {
+              "position": [
+                -0.16,
+                -0.2325,
+                0.2575
+              ],
+              "fingerDir": [
+                0.0718,
+                -0.0578,
+                0.9957
+              ],
+              "palmNormal": [
+                0.7071,
+                0,
+                0.7071
+              ],
+              "shape": {
+                "thumb": 0.25,
+                "index": 0.35,
+                "middle": 0.38,
+                "ring": 0.42,
+                "pinky": 0.46
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 2.05,
+            "pose": "rest"
+          },
+          {
+            "t": 2.4,
+            "pose": "rest"
+          }
+        ]
+      },
+      "nonDominant": {
+        "mode": "rest"
+      },
+      "segments": [
+        {
+          "kind": "prepare",
+          "start": 0,
+          "end": 0.65
+        },
+        {
+          "kind": "hold",
+          "start": 0.65,
+          "end": 1.55
+        },
+        {
+          "kind": "retract",
+          "start": 1.55,
+          "end": 2.4
+        }
+      ]
+    },
+    "source": [
+      "https://tcmb.culture.tw/zh-tw/detail?id=658244&indexCode=Culture_Object"
+    ],
     "reviewed": false,
-    "notes": "六十基本手勢的「童」在中正辭典查不到對應條目或沒有手形的文字說明，動作先不做（motion: null），待查證。"
+    "notes": "台南手語；國家文化記憶庫，CC BY 3.0 TW；李仰豪 原話，吳家瑜 演示，啟妍有限公司 建檔。手勢說明：「拇指與小指收握，餘三指直伸併攏，此手形通常被稱為「童」手形，與童子軍敬禮之手勢相同，因此藉以為名。」動作只呈現手形，在身前停住；動作是 AI 照文字說明做的，沒看圖片或影片。",
+    "handshapeTag": "三指併攏",
+    "sourceLabel": "台南手語・國家文化記憶庫「手形名稱：童」"
   },
   {
     "id": "hs-cai",
@@ -7691,23 +8189,186 @@
     "symbol": "筆",
     "lesson": "50-5",
     "elements": {
-      "handshape": "待查（中正辭典沒有這個手形的文字說明）",
-      "location": "待查",
-      "movement": "待查",
-      "orientation": "待查",
+      "handshape": "食指和中指伸直相交，其餘三指收握",
+      "location": "身前",
+      "movement": "不動（只示範手形）",
+      "orientation": "掌心朝外（說明沒寫掌心方向，示範預設）",
       "face": "自然"
     },
     "hands": "one",
     "confusables": [
       {
         "signId": "hs-zong",
-        "diff": "「筆」和「棕」的差別待查：其中有手形在中正辭典沒有文字說明。"
+        "diff": "「筆」是食指和中指伸直相交，其餘三指收握；「棕」是食指和中指伸直併攏。"
       }
     ],
-    "motion": null,
-    "source": "待查",
+    "motion": {
+      "timing": {
+        "duration": 2.4,
+        "coreStart": 0.65,
+        "coreEnd": 1.55
+      },
+      "dominant": {
+        "keys": [
+          {
+            "t": 0,
+            "pose": "rest"
+          },
+          {
+            "t": 0.25,
+            "pose": "rest"
+          },
+          {
+            "t": 0.45,
+            "pose": {
+              "position": [
+                -0.16,
+                -0.2325,
+                0.2575
+              ],
+              "fingerDir": [
+                0.0718,
+                -0.0578,
+                0.9957
+              ],
+              "palmNormal": [
+                0.7071,
+                0,
+                0.7071
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": 0,
+                "middle": 0,
+                "ring": 1,
+                "pinky": 1,
+                "spread": 0
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 0.65,
+            "pose": {
+              "position": [
+                -0.12,
+                -0.02,
+                0.32
+              ],
+              "fingerDir": [
+                0,
+                0.9806,
+                0.1961
+              ],
+              "palmNormal": [
+                0,
+                0,
+                1
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": 0,
+                "middle": 0,
+                "ring": 1,
+                "pinky": 1,
+                "spread": 0
+              }
+            }
+          },
+          {
+            "t": 1.55,
+            "pose": {
+              "position": [
+                -0.12,
+                -0.02,
+                0.32
+              ],
+              "fingerDir": [
+                0,
+                0.9806,
+                0.1961
+              ],
+              "palmNormal": [
+                0,
+                0,
+                1
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": 0,
+                "middle": 0,
+                "ring": 1,
+                "pinky": 1,
+                "spread": 0
+              }
+            }
+          },
+          {
+            "t": 1.8,
+            "pose": {
+              "position": [
+                -0.16,
+                -0.2325,
+                0.2575
+              ],
+              "fingerDir": [
+                0.0718,
+                -0.0578,
+                0.9957
+              ],
+              "palmNormal": [
+                0.7071,
+                0,
+                0.7071
+              ],
+              "shape": {
+                "thumb": 0.25,
+                "index": 0.35,
+                "middle": 0.38,
+                "ring": 0.42,
+                "pinky": 0.46
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 2.05,
+            "pose": "rest"
+          },
+          {
+            "t": 2.4,
+            "pose": "rest"
+          }
+        ]
+      },
+      "nonDominant": {
+        "mode": "rest"
+      },
+      "segments": [
+        {
+          "kind": "prepare",
+          "start": 0,
+          "end": 0.65
+        },
+        {
+          "kind": "hold",
+          "start": 0.65,
+          "end": 1.55
+        },
+        {
+          "kind": "retract",
+          "start": 1.55,
+          "end": 2.4
+        }
+      ]
+    },
+    "source": [
+      "https://tcmb.culture.tw/zh-tw/detail?id=658231&indexCode=Culture_Object"
+    ],
     "reviewed": false,
-    "notes": "六十基本手勢的「筆」在中正辭典查不到對應條目或沒有手形的文字說明，動作先不做（motion: null），待查證。"
+    "notes": "台南手語；國家文化記憶庫，CC BY 3.0 TW；李仰豪 原話，吳家瑜 演示，啟妍有限公司 建檔。手勢說明：「食指及中指直伸相交、餘三指收握，此手形通常被稱為「筆」手形，手語中以此手形放表示「筆」之意，因此藉以為名。」「相交」用兩指併攏近似（角色手指沒有交叉）。動作只呈現手形，在身前停住；動作是 AI 照文字說明做的，沒看圖片或影片。",
+    "handshapeTag": "食指中指交叉",
+    "sourceLabel": "台南手語・國家文化記憶庫「手形名稱：筆」"
   },
   {
     "id": "hs-xiang",
@@ -9628,7 +10289,7 @@
     "confusables": [
       {
         "signId": "hs-tong-b",
-        "diff": "「日」和「童」的差別待查：其中有手形在中正辭典沒有文字說明。"
+        "diff": "「日」是食指、中指、無名指微彎併攏，拇指壓在小指上；「童」是拇指和小指收握，其餘三指伸直併攏。"
       },
       {
         "signId": "hs-shao",
