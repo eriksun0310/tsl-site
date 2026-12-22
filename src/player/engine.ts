@@ -17,6 +17,7 @@ import { createStage, placeCameras } from './stage';
 import type { Frame } from './timeline';
 import { mirrorPose } from './timeline';
 import { createSeededRng } from '@/contracts/runtime';
+import { measureAvatar } from './measure';
 
 // 原型用 three r137：顏色數值直接當線性值用（沒有色彩管理）
 T.ColorManagement.enabled = false;
@@ -280,6 +281,8 @@ export function createEngine(): Engine {
         }
         const domArm = right ? a.arms.right : a.arms.left;
         const otherArm = right ? a.arms.left : a.arms.right;
+        // 動作檢查（固定畫面才掛）：docs/research/scripts/motion-check/
+        if (inp.deterministic) (globalThis as { __measure?: () => unknown }).__measure = () => measureAvatar(a);
 
         // 表情與眨眼
         let blink = 0;

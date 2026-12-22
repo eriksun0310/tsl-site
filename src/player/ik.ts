@@ -4,6 +4,7 @@
  */
 import * as T from 'three';
 import { FINGER_CURL_FULL, type Vec3 } from '@/contracts/content';
+import { bodyHit, pushHandOut, SKIN } from './body-model';
 import { DEFAULT_ELBOW_POLE } from '@/contracts/pose-helpers';
 import type { RPose } from './timeline';
 
@@ -226,7 +227,9 @@ export function setupArm(bone: BoneFinder, side: 'right' | 'left'): Arm {
  */
 export function applyArm(A: Arm, pose: RPose, origin: T.Vector3, K: number, pole: Vec3, raised: number) {
   const S = wpos(A.up);
-  let W = origin.clone().add(V(pose.p[0], pose.p[1], pose.p[2]).multiplyScalar(K));
+  // 手不能穿進身體和頭：穿進去的話沿表面往外推（規範 R1，見 docs/motion-rules.md）
+  const pp = pushHandOut([pose.p[0], pose.p[1], pose.p[2]], [pose.f[0], pose.f[1], pose.f[2]], pose.c.i[0] > 0.8 ? 0.07 : 0.11);
+  let W = origin.clone().add(V(pp[0], pp[1], pp[2]).multiplyScalar(K));
   const d = W.clone().sub(S);
   let dist = d.length();
   const maxd = A.L1 + A.L2 - 0.002;
@@ -242,7 +245,28 @@ export function applyArm(A: Arm, pose: RPose, origin: T.Vector3, K: number, pole
   const def = A.side === 'left' ? V(-DEFAULT_ELBOW_POLE[0], DEFAULT_ELBOW_POLE[1], DEFAULT_ELBOW_POLE[2]) : V(...DEFAULT_ELBOW_POLE);
   const pv = def.lerp(V(pole[0], pole[1], pole[2]), raised);
   pv.sub(u.clone().multiplyScalar(pv.dot(u))).normalize();
-  const E = S.clone().add(u.clone().multiplyScalar(h)).add(pv.multiplyScalar(r));
+  const base = S.clone().add(u.clone().multiplyScalar(h));
+  // 手肘、前臂也不能穿進身體：手肘繞著「肩→手腕」這條軸轉，找最接近原本方向、而且不在身體裡的位置（規範 R1）
+  const inBody = (p: T.Vector3) => {
+    const q = p.clone().sub(origin).divideScalar(K);
+    return bodyHit([q.x, q.y, q.z]).depth;
+  };
+  const armDepth = (e: T.Vector3) => Math.max(inBody(e), inBody(S.clone().add(e).multiplyScalar(0.5)), inBody(e.clone().add(W).multiplyScalar(0.5)));
+  let E = base.clone().add(pv.clone().multiplyScalar(r));
+  if (armDepth(E) > SKIN + 0.01) {
+    for (let k = 1; k <= 18; k++) {
+      let found = false;
+      for (const sg of [1, -1]) {
+        const cand = base.clone().add(pv.clone().applyAxisAngle(u, sg * k * 0.2).multiplyScalar(r));
+        if (armDepth(cand) <= SKIN + 0.01) {
+          E = cand;
+          found = true;
+          break;
+        }
+      }
+      if (found) break;
+    }
+  }
   aimBone(A.up, A.upRest, A.upDir, E.clone().sub(S));
   aimBone(A.lo, A.loRest, A.loDir, W.clone().sub(E));
 
