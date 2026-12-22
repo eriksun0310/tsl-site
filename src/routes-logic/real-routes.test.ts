@@ -12,6 +12,7 @@ import { createEmptySnapshot } from '@/contracts/progress';
 import { createSeededRng } from '@/contracts/runtime';
 import type { QuizContext } from '@/contracts/quiz';
 import { generateQuiz } from '@/quiz/generate';
+import { queries } from '@/store/queries';
 
 await content.loadAll();
 
@@ -75,5 +76,18 @@ describe.each(content.bundle.routes.map((r) => [r.id, r] as const))('路線 %s',
       }
     }
     expect(bad).toEqual([]);
+  });
+});
+
+describe('單元 0 合併成兩課', () => {
+  it('只有 0-1、0-2；舊進度裡的 0-3 紀錄不影響完成數和解鎖', () => {
+    expect(content.getUnit(0)!.lessons).toEqual(['0-1', '0-2']);
+    expect(content.getLesson('0-3')).toBeUndefined();
+    const s = createEmptySnapshot(0);
+    s.goal = 'hobby';
+    s.lessons['0-3'] = { viewedAt: 1, bestRatio: null, passedAt: null, attempts: 0 };
+    for (const id of ['0-1', '0-2']) s.lessons[id] = { viewedAt: 1, bestRatio: null, passedAt: null, attempts: 0 };
+    expect(queries.lessonAccess(s, content, '1-1').canTakeQuiz).toBe(true);
+    expect(queries.unitStatus(s, content, 0)).toBe('completed');
   });
 });
