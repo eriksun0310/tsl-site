@@ -75,6 +75,13 @@ function App() {
     }
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   };
+  const toggleAuto = () => {
+    if (auto) setAuto(false);
+    else {
+      setAuto(true);
+      select(items[0]!.id);
+    }
+  };
   const idx = items.findIndex((i) => i.id === cur);
   const go = (d: number) => select(items[(idx + d + items.length) % items.length]!.id);
   // 全部播放：每個詞播 2 輪就換下一個，播到最後一個停
@@ -127,6 +134,13 @@ function App() {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '380px minmax(0,1fr)', gap: 20, padding: 20, alignItems: 'start' }}>
       <div style={{ maxHeight: 'calc(100vh - 40px)', overflowY: 'auto', paddingRight: 4 }}>
+        <button
+          type="button"
+          onClick={toggleAuto}
+          style={{ ...btn(auto), width: '100%', height: 52, fontSize: 18, fontWeight: 500, marginBottom: 10, background: auto ? tokens.color.soft : tokens.color.accent, color: auto ? tokens.color.ink : tokens.color.accentInk }}
+        >
+          {auto ? '停止全部播放' : '全部播放（一個接一個，自動換）'}
+        </button>
         <h1 style={{ fontSize: 20, margin: '0 0 4px' }}>動作疑似異常（{items.length} 個）</h1>
         <p style={{ margin: '0 0 12px', fontSize: 14, color: tokens.color.muted }}>「全部播放」會一個接一個播；空白鍵暫停／繼續，左右鍵換詞。看過的詞預設就是要修的，沒問題的詞把勾取消。標「不確定」的是掃描時看不準。</p>
         {items.map((i, k) => {
@@ -183,19 +197,6 @@ function App() {
           <button type="button" style={btn(hand === 'right')} onClick={() => setHand((h) => (h === 'right' ? 'left' : 'right'))}>慣用手：{hand === 'right' ? '右手' : '左手'}</button>
         </div>
         <div style={{ display: 'flex', gap: 8, marginTop: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            style={{ ...btn(auto), background: auto ? tokens.color.soft : tokens.color.accent, color: auto ? tokens.color.ink : tokens.color.accentInk }}
-            onClick={() => {
-              if (auto) setAuto(false);
-              else {
-                setAuto(true);
-                select(items[0]!.id);
-              }
-            }}
-          >
-            {auto ? '停止全部播放' : '全部播放'}
-          </button>
           <button type="button" style={btn()} onClick={() => go(-1)}>上一個</button>
           <button type="button" style={btn()} onClick={() => go(1)}>下一個</button>
           <label style={{ display: 'inline-flex', gap: 6, alignItems: 'center', fontSize: 15 }}>
