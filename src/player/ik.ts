@@ -3,7 +3,7 @@
  * Rocketbox（3ds Max Biped）骨架。
  */
 import * as T from 'three';
-import type { Vec3 } from '@/contracts/content';
+import { FINGER_CURL_FULL, type Vec3 } from '@/contracts/content';
 import { DEFAULT_ELBOW_POLE } from '@/contracts/pose-helpers';
 import type { RPose } from './timeline';
 
@@ -81,11 +81,15 @@ interface Joint {
   rest: T.Quaternion;
   curl: T.Vector3;
   spread: T.Vector3;
+  /** 角色原始姿勢這一節本來就彎的角度（弧度）。彎曲值 0 要真的伸直，所以要扣掉 */
+  off: number;
 }
 
 const qa = new T.Quaternion();
 const qb = new T.Quaternion();
-function setJ(j: Joint, curl: number, spread = 0) {
+function setJ(j: Joint, curl: number, spread = 0, full = 0) {
+  // 伸直時扣掉原始微彎；握緊（curl 接近 full）時不扣，拳頭不變
+  if (full > 0) curl -= j.off * (1 - Math.min(1, Math.max(0, curl / full)));
   qa.setFromAxisAngle(j.curl, curl);
   qb.setFromAxisAngle(j.spread, spread);
   j.b.quaternion.copy(j.rest).multiply(qb).multiply(qa);
@@ -143,8 +147,17 @@ export function setupArm(bone: BoneFinder, side: 'right' | 'left'): Arm {
       const d = nxt ? wpos(nxt).sub(wpos(b)).normalize() : wpos(b).sub(wpos(segs[i - 1]!)).normalize();
       const curlW = new T.Vector3().crossVectors(d, n0).normalize();
       const bq = wquat(b).invert();
-      return { b, rest: b.quaternion.clone(), curl: curlW.applyQuaternion(bq).normalize(), spread: n0.clone().applyQuaternion(bq).normalize() };
+      return { b, rest: b.quaternion.clone(), curl: curlW.applyQuaternion(bq).normalize(), spread: n0.clone().applyQuaternion(bq).normalize(), off: 0 };
     });
+  }
+  // 這個角色的手指在原始姿勢就微彎（指根約 13–32 度），不扣掉的話「伸直」的食指會從指根折出去
+  for (const fn of FINGERS) {
+    const sg = F[fn];
+    const p0 = Math.asin(Math.max(-1, Math.min(1, wpos(sg[1]!.b).sub(wpos(sg[0]!.b)).normalize().dot(n0))));
+    const p1 = Math.asin(Math.max(-1, Math.min(1, wpos(sg[2]!.b).sub(wpos(sg[1]!.b)).normalize().dot(n0))));
+    sg[0]!.off = p0;
+    sg[1]!.off = p1 - p0;
+    sg[2]!.off = (p1 - p0) * 0.5; // 末節沒有下一節可量，取中節的一半
   }
   const L1 = wpos(lo).distanceTo(wpos(up));
   const L2 = wpos(hd).distanceTo(wpos(lo));
@@ -268,9 +281,9 @@ export function applyArm(A: Arm, pose: RPose, origin: T.Vector3, K: number, pole
   for (const fn of FINGERS) {
     const j = A.F[fn];
     const v = c[FK[fn]];
-    setJ(j[0]!, v[0], sgn * SPREAD[fn] * c.spread);
-    setJ(j[1]!, v[1]);
-    setJ(j[2]!, v[2]);
+    setJ(j[0]!, v[0], sgn * SPREAD[fn] * c.spread, FINGER_CURL_FULL[0]);
+    setJ(j[1]!, v[1], 0, FINGER_CURL_FULL[1]);
+    setJ(j[2]!, v[2], 0, FINGER_CURL_FULL[2]);
   }
   const th = A.F.Thumb;
   const TP = A.TP;
