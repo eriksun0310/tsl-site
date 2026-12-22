@@ -99,6 +99,9 @@ function setJ(j: Joint, curl: number, spread = 0, full = 0) {
 
 const FINGERS = ['Index', 'Middle', 'Ring', 'Little'] as const;
 const FK = { Index: 'i', Middle: 'm', Ring: 'r', Little: 'p' } as const;
+/** 拇指「收進拳頭」實際收到幾成（1 = 埋進掌心） */
+const THUMB_TUCK = 0.65;
+
 /** 手指張開角度（弧度，原型的 SPREAD） */
 const SPREAD = { Index: -0.04, Middle: 0, Ring: 0.03, Little: 0.07 } as const;
 /** 手掌和前臂的夾角上限（約 45 度），超過時讓手順著前臂，不硬折手腕 */
@@ -287,8 +290,10 @@ export function applyArm(A: Arm, pose: RPose, origin: T.Vector3, K: number, pole
   }
   const th = A.F.Thumb;
   const TP = A.TP;
-  setJ(th[0]!, TP[0] * c.t, TP[1] * c.t);
-  setJ(th[1]!, TP[2] * c.t);
-  setJ(th[2]!, TP[3] * c.t);
+  // 拇指收到最緊時會整個埋進掌心，從上面看少一根；真人的拇指是貼在食指、中指側邊，看得到。收到約 65%
+  const tk = c.t * THUMB_TUCK;
+  setJ(th[0]!, TP[0] * tk, TP[1] * tk);
+  setJ(th[1]!, TP[2] * tk);
+  setJ(th[2]!, TP[3] * tk);
   A.wrist = wpos(A.hd);
 }
