@@ -14,6 +14,8 @@ import type { IconName } from './Icon';
 export const DICTIONARY_URL = 'https://twtsl.ccu.edu.tw/TSL/';
 export const ROCKETBOX_URL = 'https://github.com/microsoft/Microsoft-Rocketbox';
 export const ROCKETBOX_LICENSE_URL = 'https://github.com/microsoft/Microsoft-Rocketbox/blob/master/LICENSE';
+export const TCMB_URL = 'https://tcmb.culture.tw/';
+export const CC_BY_URL = 'https://creativecommons.org/licenses/by/3.0/tw/';
 export const SITE_NAME = '手語練習室';
 
 export function GlobalStyle() {
@@ -40,6 +42,17 @@ export function SiteFooter({ maxWidth = tokens.layout.maxWidth }: { maxWidth?: s
       <a href={DICTIONARY_URL} target="_blank" rel="noreferrer">
         台灣手語線上辭典
       </a>
+      <span>
+        台南手語詞彙：
+        <a href={TCMB_URL} target="_blank" rel="noreferrer">
+          國家文化記憶庫
+        </a>
+        ，李仰豪 原話、吳家瑜 演示，啟妍有限公司 建檔，
+        <a href={CC_BY_URL} target="_blank" rel="noreferrer">
+          CC BY 3.0 TW
+        </a>
+        （動作是本站依文字說明重新製作，未審）
+      </span>
       <span>
         3D 角色：
         <a href={ROCKETBOX_URL} target="_blank" rel="noreferrer">

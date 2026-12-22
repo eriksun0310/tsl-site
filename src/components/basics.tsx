@@ -152,11 +152,16 @@ export function UnreviewedBadge({ title = '比法還沒有人審過，請對照�
  * 出處連結。source 可以是一個或多個（第 3 波：中正＋教育部並列）。
  * 第一個用 label（沒給就依網址顯示辭典名）；其餘依網址顯示「台灣手語線上辭典」或「教育部常用手語辭典」。
  */
+/** 國家文化記憶庫（台南手語）的網址開頭 */
+export const TCMB_PREFIX = 'https://tcmb.culture.tw/';
+
 export function SourceLink({ source, label, prefix = '比法出處' }: { source: SourceList; label?: string; prefix?: string }) {
   const style = { fontSize: tokens.font.size.small, color: tokens.color.muted };
   if (isSourcePending(source)) return <p style={style}>{prefix}：待查</p>;
   const list = sourcesOf(source).filter((x) => x !== SOURCE_PENDING);
-  const nameOf = (url: string) => (sourceKindOf(url) === 'moe' ? '教育部常用手語辭典' : '台灣手語線上辭典');
+  // 國家文化記憶庫的台南手語（CC BY 3.0 TW）不是中正或教育部辭典，連結文字要看得出是台南手語
+  const nameOf = (url: string) =>
+    url.startsWith(TCMB_PREFIX) ? '台南手語・國家文化記憶庫' : sourceKindOf(url) === 'moe' ? '教育部常用手語辭典' : '台灣手語線上辭典';
   return (
     <p style={style}>
       {prefix}：
