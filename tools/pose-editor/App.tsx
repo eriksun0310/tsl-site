@@ -136,6 +136,7 @@ export function App() {
     if (!r.ok) return;
     replaceAll(r.motion);
     setLoadedSign(s);
+    setPreviewMode('loop'); // 讀入既有的詞時先循環播放，才看得到整段動作
     setTitle(`${s.gloss}（${s.id}）`);
     setSel({ dominant: 0, nonDominant: 0 });
     setHand('dominant');
