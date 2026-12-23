@@ -13,6 +13,8 @@ import { SignPlayerView } from '../SignPlayer';
 import mainList from './review-list.json';
 import penList from './review-list-pen.json';
 import demoList from './review-list-demo.json';
+import fixedList from './review-list-fixed.json';
+import unfixedList from './review-list-unfixed.json';
 
 type Item = { id: string; name: string; cat: string; note: string; sev: string };
 const files = import.meta.glob('/src/content/signs/*.json', { eager: true, import: 'default' }) as Record<string, Sign[]>;
@@ -21,7 +23,7 @@ for (const [f, arr] of Object.entries(files)) for (const s of arr) signs.set(s.i
 
 // ?list=pen 看「檢查工具判定穿身體」的 32 個詞；預設是掃描挑出的 60 個
 const WHICH = new URLSearchParams(location.search).get('list');
-const list = WHICH === 'pen' ? penList : WHICH === 'demo' ? demoList : mainList;
+const list = WHICH === 'pen' ? penList : WHICH === 'demo' ? demoList : WHICH === 'fixed' ? fixedList : WHICH === 'unfixed' ? unfixedList : mainList;
 const KEY = WHICH ? `review-${WHICH}-v1` : 'review-picked-v1';
 const load = (): string[] => {
   try {
