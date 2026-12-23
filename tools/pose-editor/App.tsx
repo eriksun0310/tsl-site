@@ -15,6 +15,8 @@ import { Seg, Slider } from './widgets';
 /** 內容只當資料讀（純文字），不 import 內容模組 */
 const signFiles = import.meta.glob('/src/content/signs/*.json', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 
+import dictPaths from '../../src/player/harness/dict-video-paths.json';
+
 const DRAFT_KEY = 'tsl-pose-editor-draft-v1';
 
 interface History {
@@ -41,6 +43,7 @@ export function App() {
   const init = useState(() => initialDraft())[0];
   const [hist, setHist] = useState<History>({ present: init.motion, past: [], future: [] });
   const [title, setTitle] = useState(init.title);
+  const [dictId, setDictId] = useState<string | null>(null); // 讀入的詞 id，用來放辭典真人影片對照
   const [loadedSign, setLoadedSign] = useState<Sign | null>(null);
   const [signs, setSigns] = useState<Sign[]>([]);
   const [hand, setHand] = useState<HandId>('dominant');
@@ -126,6 +129,7 @@ export function App() {
   };
 
   const loadSign = (id: string) => {
+    setDictId(id);
     const s = signs.find((x) => x.id === id);
     if (!s?.motion) return;
     const r = loadMotion(s.motion);
@@ -142,6 +146,7 @@ export function App() {
     replaceAll(blankMotion());
     setLoadedSign(null);
     setTitle('新詞（空白起點）');
+    setDictId(null);
     setSel({ dominant: 0, nonDominant: 0 });
     setHand('dominant');
     setMessage(null);
@@ -291,6 +296,12 @@ export function App() {
               <option value="left">左手慣用</option>
             </select>
           </div>
+          {dictId && (dictPaths as Record<string, string>)[dictId] && (
+            <div style={{ marginBottom: 8 }}>
+              <div className="muted" style={{ fontSize: 13, marginBottom: 4 }}>真人（辭典影片，只供對照；照著它調右邊的拉桿）</div>
+              <video key={dictId} src={`https://twtsl.ccu.edu.tw${(dictPaths as Record<string, string>)[dictId]}`} controls loop muted autoPlay playsInline style={{ width: '100%', maxHeight: 260, background: '#000', borderRadius: 8 }} />
+            </div>
+          )}
           <MotionPreview motion={previewMotion} label={title} playing={previewMode === 'loop'} speed={speed} dominantHand={domHand} onEvent={onEvent} playerRef={onPlayer} />
         </section>
 
