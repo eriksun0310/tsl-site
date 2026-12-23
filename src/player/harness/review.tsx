@@ -10,6 +10,7 @@ import type { MineCamera, Sign } from '@/contracts/content';
 import type { DominantHand, PlayerEvent, SignPlayer, Speed } from '@/contracts/player';
 import { tokens } from '@/design/tokens';
 import { SignPlayerView } from '../SignPlayer';
+import dictPaths from './dict-video-paths.json';
 import mainList from './review-list.json';
 import penList from './review-list-pen.json';
 import demoList from './review-list-demo.json';
@@ -32,6 +33,48 @@ const load = (): string[] => {
     return [];
   }
 };
+
+/** 辭典真人影片（只在開發檢視頁拿來對照：直接連辭典網站播放，不下載、不存進專案）。進度跟 3D 同步。 */
+const SPEED_RATE: Record<Speed, number> = { 'very-slow': 0.4, slow: 0.65, normal: 1, natural: 1 };
+function DictVideo({ id, playing, speed, frac }: { id: string; playing: boolean; speed: Speed; frac: number }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const path = (dictPaths as Record<string, string>)[id];
+  const dur = useRef(0);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = true;
+    const onMeta = () => { dur.current = v.duration; };
+    v.addEventListener('loadedmetadata', onMeta);
+    return () => v.removeEventListener('loadedmetadata', onMeta);
+  }, [path]);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !v.duration) return;
+    const want = frac * v.duration;
+    // 跟 3D 差太多（拖進度、換輪）就直接跳過去，否則讓它自己跑
+    if (Math.abs(v.currentTime - want) > v.duration * 0.12) v.currentTime = want;
+  }, [frac]);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (playing) {
+      v.playbackRate = Math.max(0.1, Math.min(4, (v.duration || 3) / 2.5 * SPEED_RATE[speed]));
+      void v.play().catch(() => {});
+    } else {
+      v.pause();
+      if (v.duration) v.currentTime = frac * v.duration;
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing, speed, path]);
+  if (!path) return <div style={{ color: tokens.color.muted, fontSize: 14 }}>這個詞沒有辭典影片</div>;
+  return (
+    <div style={{ marginBottom: 10 }}>
+      <div style={{ fontSize: 13, color: tokens.color.muted, marginBottom: 4 }}>真人（台灣手語線上辭典影片，只供對照）</div>
+      <video key={path} ref={ref} src={`https://twtsl.ccu.edu.tw${path}`} muted loop playsInline style={{ width: '100%', maxHeight: 240, borderRadius: 8, background: '#000' }} />
+    </div>
+  );
+}
 
 function App() {
   const items = list as Item[];
@@ -190,6 +233,7 @@ function App() {
           <div><b>哪裡怪：</b>{meta.note}</div>
           {entry && <div style={{ color: tokens.color.muted, marginTop: 4 }}><b>文字說明：</b>手形 {entry.sign.elements.handshape}；位置 {entry.sign.elements.location}；動作 {entry.sign.elements.movement}；方向 {entry.sign.elements.orientation}</div>}
         </div>
+        <DictVideo id={cur} playing={playing} speed={speed} frac={time.t / (time.d || 1)} />
         {item ? (
           <SignPlayerView item={item} playing={playing} speed={speed} dominantHand={hand} mineCamera={cam} onMineCameraChange={setCam} onEvent={onEvent} playerRef={(p) => (pl.current = p)} />
         ) : (
