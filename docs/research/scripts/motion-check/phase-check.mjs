@@ -24,7 +24,8 @@ const REG = {
   '306_legs': { c: [0, -0.55, 0.12], tol: 0.2 }, '403_side': { c: [0.22, -0.25, 0.05], tol: 0.2, sym: true },
 };
 const BOX = { '401_in_front_of_body': { x: [-0.4, 0.4], y: [-0.55, 0.15], z: [0.12, 0.75] } }; // 身前：一個方框
-const HAND = new Set(['501_lower_arm', '502_upper_arm', '503_arm', '504_elbow', '601_fingers', '602_palm', '603_blades_of_hand', '604_back_of_hand', '605_hand', '606_wrist']);
+const ARM = new Set(['501_lower_arm', '502_upper_arm', '503_arm', '504_elbow']); // 對方手臂的某一段：用另一隻手臂的肩、肘、腕算
+const HAND = new Set(['601_fingers', '602_palm', '603_blades_of_hand', '604_back_of_hand', '605_hand', '606_wrist']);
 const d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 const dir = repo + '/src/content/signs';
@@ -50,7 +51,7 @@ for (const s of signs) {
       window.__clock.tick(0);
       await new Promise((r) => setTimeout(r, 25));
       const m = window.__measure();
-      res.push({ R: m.right.palm, L: m.left.palm, Rw: m.right.W, Lw: m.left.W });
+      res.push({ R: m.right.palm, L: m.left.palm, RA: [m.right.S, m.right.E, m.right.W], LA: [m.left.S, m.left.E, m.left.W] });
     }
     return res;
   }, [s, ts]);
@@ -68,6 +69,18 @@ for (const s of signs) {
       const cs = r.sym ? [r.c, [-r.c[0], r.c[1], r.c[2]]] : [r.c];
       best = Math.min(...hands.flatMap((h) => cs.map((c) => d3(h, c))));
       ok = best <= r.tol;
+    } else if (ARM.has(p.loc)) {
+      // 一隻手做動作、另一隻手臂當目標：兩種分工都試，取最近的
+      const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+      const tgt = (A) => {
+        const [S, E, W] = A;
+        if (p.loc === '501_lower_arm') return [mid(E, W), mid(E, mid(E, W)), mid(W, mid(E, W))];
+        if (p.loc === '502_upper_arm') return [mid(S, E), mid(S, mid(S, E)), mid(E, mid(S, E))];
+        if (p.loc === '504_elbow') return [E];
+        return [S, mid(S, E), E, mid(E, W), W];
+      };
+      best = Math.min(...[[sm.R, sm.LA], [sm.L, sm.RA]].flatMap(([h, A]) => tgt(A).map((c) => d3(h, c))));
+      ok = best <= 0.16;
     } else if (HAND.has(p.loc)) {
       best = d3(sm.R, sm.L);
       ok = best <= 0.25;
