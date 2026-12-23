@@ -10,14 +10,19 @@ import type { MineCamera, Sign } from '@/contracts/content';
 import type { DominantHand, PlayerEvent, SignPlayer, Speed } from '@/contracts/player';
 import { tokens } from '@/design/tokens';
 import { SignPlayerView } from '../SignPlayer';
-import list from './review-list.json';
+import mainList from './review-list.json';
+import penList from './review-list-pen.json';
+import demoList from './review-list-demo.json';
 
 type Item = { id: string; name: string; cat: string; note: string; sev: string };
 const files = import.meta.glob('/src/content/signs/*.json', { eager: true, import: 'default' }) as Record<string, Sign[]>;
 const signs = new Map<string, { sign: Sign; unit: string }>();
 for (const [f, arr] of Object.entries(files)) for (const s of arr) signs.set(s.id, { sign: s, unit: f.match(/unit-(\d+)/)?.[1] ?? '' });
 
-const KEY = 'review-picked-v1';
+// ?list=pen 看「檢查工具判定穿身體」的 32 個詞；預設是掃描挑出的 60 個
+const WHICH = new URLSearchParams(location.search).get('list');
+const list = WHICH === 'pen' ? penList : WHICH === 'demo' ? demoList : mainList;
+const KEY = WHICH ? `review-${WHICH}-v1` : 'review-picked-v1';
 const load = (): string[] => {
   try {
     return JSON.parse(localStorage.getItem(KEY) ?? '[]') as string[];

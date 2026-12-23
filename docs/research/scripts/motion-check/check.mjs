@@ -15,7 +15,7 @@ const BASE = process.env.BASE ?? 'http://localhost:5173';
 // ---- 規範門檻（和 docs/motion-rules.md 一致）----
 const R = {
   penetrate: 0.03, // 穿進身體／頭超過 3 公分（姿勢座標，1 = 手臂長／0.468）
-  wristClamp: 0.79, // 手腕折到上限（MAX_WRIST = 0.8）
+  wristClamp: 0.9, // 手掌和前臂夾角超過這麼多（弧度，約 52 度）＝手腕折很大（播放器上限：上下 55 度、左右 25 度）
   raisedY: 0.22, // 手腕高過這個高度＝舉過頭
 };
 

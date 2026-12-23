@@ -62,12 +62,69 @@ export function resolveHandPose(h: HandPose): RPose {
 /** 放鬆（右手） */
 export const REST: RPose = resolveHandPose(REST_POSE);
 
+/**
+ * 手的朝向（手指方向 f、掌心方向 n）用「整個手掌的轉動」內插（球面插值），
+ * 不是把兩個向量各自線性混合：後者在兩個朝向差很多時，手會翻來翻去、扭成人體做不到的樣子。
+ */
+type Q = [number, number, number, number];
+const cross3 = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dot3 = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/** 以 (x, f, n) 為軸的旋轉轉成四元數（x = f × n） */
+function frameQ(f: Vec3, n: Vec3): Q {
+  const ff = v3.normalize(f);
+  const nn = v3.normalize(v3.add(n, v3.scale(ff, -dot3(n, ff))));
+  const x = cross3(ff, nn);
+  const [m00, m10, m20, m01, m11, m21, m02, m12, m22] = [x[0], x[1], x[2], ff[0], ff[1], ff[2], nn[0], nn[1], nn[2]];
+  const tr = m00 + m11 + m22;
+  let q: Q;
+  if (tr > 0) {
+    const S = Math.sqrt(tr + 1) * 2;
+    q = [(m21 - m12) / S, (m02 - m20) / S, (m10 - m01) / S, 0.25 * S];
+  } else if (m00 > m11 && m00 > m22) {
+    const S = Math.sqrt(1 + m00 - m11 - m22) * 2;
+    q = [0.25 * S, (m01 + m10) / S, (m02 + m20) / S, (m21 - m12) / S];
+  } else if (m11 > m22) {
+    const S = Math.sqrt(1 + m11 - m00 - m22) * 2;
+    q = [(m01 + m10) / S, 0.25 * S, (m12 + m21) / S, (m02 - m20) / S];
+  } else {
+    const S = Math.sqrt(1 + m22 - m00 - m11) * 2;
+    q = [(m02 + m20) / S, (m12 + m21) / S, 0.25 * S, (m10 - m01) / S];
+  }
+  return q;
+}
+function slerpQ(a: Q, b: Q, u: number): Q {
+  let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+  const bb: Q = d < 0 ? [-b[0], -b[1], -b[2], -b[3]] : b;
+  d = Math.abs(d);
+  let ka = 1 - u, kb = u;
+  if (d < 0.9995) {
+    const th = Math.acos(d), st = Math.sin(th);
+    ka = Math.sin((1 - u) * th) / st;
+    kb = Math.sin(u * th) / st;
+  }
+  const r: Q = [ka * a[0] + kb * bb[0], ka * a[1] + kb * bb[1], ka * a[2] + kb * bb[2], ka * a[3] + kb * bb[3]];
+  const l = Math.hypot(r[0], r[1], r[2], r[3]) || 1;
+  return [r[0] / l, r[1] / l, r[2] / l, r[3] / l];
+}
+/** 四元數的 y 軸（手指方向）和 z 軸（掌心方向） */
+function axesOf(q: Q): { f: Vec3; n: Vec3 } {
+  const [x, y, z, w] = q;
+  return {
+    f: [2 * (x * y - z * w), 1 - 2 * (x * x + z * z), 2 * (y * z + x * w)],
+    n: [2 * (x * z + y * w), 2 * (y * z - x * w), 1 - 2 * (x * x + y * y)],
+  };
+}
+function slerpFrame(a: { f: Vec3; n: Vec3 }, b: { f: Vec3; n: Vec3 }, u: number): { f: Vec3; n: Vec3 } {
+  if (u <= 0) return { f: a.f, n: a.n };
+  if (u >= 1) return { f: b.f, n: b.n };
+  return axesOf(slerpQ(frameQ(a.f, a.n), frameQ(b.f, b.n), u));
+}
+
 export function lerpPose(a: RPose, b: RPose, u: number): RPose {
   const L = (x: number, y: number) => x + (y - x) * u;
   return {
     p: v3.lerp(a.p, b.p, u),
-    f: v3.normalize(v3.lerp(a.f, b.f, u)),
-    n: v3.normalize(v3.lerp(a.n, b.n, u)),
+    ...slerpFrame(a, b, u),
     c: {
       t: L(a.c.t, b.c.t),
       i: v3.lerp(a.c.i, b.c.i, u),
@@ -109,6 +166,26 @@ export const smooth = (x: number) => {
   return c * c * (3 - 2 * c);
 };
 
+/** 這個手形是不是「食指伸出、其他手指握起來」（比食指的詞） */
+function isPointer(p: RPose): boolean {
+  const sum = (v: Vec3) => v[0] + v[1] + v[2];
+  return sum(p.c.i) + 0.9 < (sum(p.c.m) + sum(p.c.r) + sum(p.c.p)) / 3;
+}
+
+/**
+ * 第 k 個關鍵影格是不是「經過」（手沒有停在這裡）：
+ * 回傳 0 = 停住（速度歸零）；1 = 經過（速度連續）。
+ * 停住的條件：頭尾、休息、經過點，或前後相鄰的姿勢位置幾乎一樣（手停在那裡等）。
+ */
+function passSpeed(keys: readonly RKey[], k: number): number {
+  const c = keys[k]!;
+  const a = keys[k - 1], b = keys[k + 1];
+  if (!a || !b || c.rest || c.via || a.rest || b.rest || a.via || b.via) return 0;
+  const near = (x: RKey) => Math.hypot(x.pose.p[0] - c.pose.p[0], x.pose.p[1] - c.pose.p[1], x.pose.p[2] - c.pose.p[2]) < 0.015;
+  if (near(a) || near(b)) return 0;
+  return 1;
+}
+
 export function sampleKeys(keys: readonly RKey[], t: number): RPose {
   const first = keys[0];
   if (!first) return REST;
@@ -137,8 +214,10 @@ export function sampleKeys(keys: readonly RKey[], t: number): RPose {
           Uc = smooth((U0 - 0.2) / 0.6);
           Uo = smooth((U0 - 0.2) / 0.7);
         }
+        // 食指「最後才伸出／最先收」只給比食指的詞用；握拳、五指的詞，食指跟其他手指一起動（否則抬手時食指單獨翹起來）
+        const pointer = isPointer(s0.rest ? s1.pose : s0.pose);
         const r = lerpPose(s0.pose, s1.pose, Uo);
-        r.c = { ...lerpPose(s0.pose, s1.pose, Uc).c, i: lerpPose(s0.pose, s1.pose, Ui).c.i };
+        r.c = { ...lerpPose(s0.pose, s1.pose, Uc).c, i: lerpPose(s0.pose, s1.pose, pointer ? Ui : Uc).c.i };
         const C = v3.add(v3.scale(mid.pose.p, 2), v3.scale(v3.add(s0.pose.p, s1.pose.p), -0.5));
         r.p = v3.add(v3.add(v3.scale(s0.pose.p, (1 - U) * (1 - U)), v3.scale(C, 2 * U * (1 - U))), v3.scale(s1.pose.p, U * U));
         return r;
@@ -164,8 +243,26 @@ export function sampleKeys(keys: readonly RKey[], t: number): RPose {
       }) as unknown as Vec3;
       return r;
     }
-    const u = A1.t > A0.t ? smooth((t - A0.t) / (A1.t - A0.t)) : 1;
-    return lerpPose(A0.pose, A1.pose, u);
+    // 一般的段：兩端是「停住」就 smoothstep；兩端若只是「經過」（前後的姿勢不一樣），速度要連續，不要每個關鍵影格都停一下（機器人感的最大來源，見 docs/motion-naturalness.md 優先 1）
+    if (A1.t <= A0.t) return lerpPose(A0.pose, A1.pose, 1);
+    const lu = (t - A0.t) / (A1.t - A0.t);
+    const m0 = passSpeed(keys, i);
+    const m1 = passSpeed(keys, i + 1);
+    if (m0 === 0 && m1 === 0) return lerpPose(A0.pose, A1.pose, smooth(lu));
+    const dt = A1.t - A0.t;
+    const tan = (k: number, m: number): Vec3 => {
+      const a = keys[k - 1]!, b = keys[k + 1]!;
+      return v3.scale(v3.add(b.pose.p, v3.scale(a.pose.p, -1)), (m * dt) / Math.max(b.t - a.t, 1e-6));
+    };
+    const T0 = m0 ? tan(i, m0) : ([0, 0, 0] as Vec3);
+    const T1 = m1 ? tan(i + 1, m1) : ([0, 0, 0] as Vec3);
+    const u2 = lu * lu, u3 = u2 * lu;
+    const h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + lu, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2;
+    // 方向、手形用同樣速度條件的純量曲線
+    const us = h10 * m0 + h01 + h11 * m1;
+    const r = lerpPose(A0.pose, A1.pose, Math.min(1, Math.max(0, us)));
+    r.p = [0, 1, 2].map((d) => h00 * A0.pose.p[d]! + h10 * T0[d]! + h01 * A1.pose.p[d]! + h11 * T1[d]!) as unknown as Vec3;
+    return r;
   }
   return keys[keys.length - 1]!.pose;
 }
@@ -239,6 +336,14 @@ function raisedOf(p: Vec3, rest: Vec3): number {
   return smooth(d / 0.3);
 }
 
+/** 手腕拖尾：手掌的朝向比手腕位置晚一點點到（手是被前臂帶著走，不是剛體）。停住時兩者重合。 */
+const WRIST_LAG = 0.05;
+function withWristLag(keys: readonly RKey[], t: number): RPose {
+  const d = sampleKeys(keys, t);
+  const l = sampleKeys(keys, t - WRIST_LAG);
+  return { p: d.p, f: l.f, n: l.n, c: d.c };
+}
+
 /** 一個詞（一段動作）的取樣器：本地時間 → 畫面 */
 interface MotionSampler {
   motion: SignMotion;
@@ -255,8 +360,8 @@ function samplerOf(motion: SignMotion): MotionSampler {
   return {
     motion,
     at(t) {
-      const d = sampleKeys(dom, t);
-      const n = nd.mode === 'mirror' ? mirrorPose(d) : ndKeys ? sampleKeys(ndKeys, t) : REST_LEFT;
+      const d = withWristLag(dom, t);
+      const n = nd.mode === 'mirror' ? mirrorPose(d) : ndKeys ? withWristLag(ndKeys, t) : REST_LEFT;
       const markers: ActiveMarker[] = [];
       for (const m of motion.markers ?? []) {
         if (t <= m.from || t >= m.to) continue;

@@ -105,8 +105,9 @@ const THUMB_TUCK = 0.85;
 
 /** 手指張開角度（弧度，原型的 SPREAD） */
 const SPREAD = { Index: -0.04, Middle: 0, Ring: 0.03, Little: 0.07 } as const;
-/** 手掌和前臂的夾角上限（約 45 度），超過時讓手順著前臂，不硬折手腕 */
-const MAX_WRIST = 0.8;
+/** 手腕上下彎的上限（弧度，約 55 度）和左右偏的上限（約 25 度） */
+const MAX_FLEX = 0.96;
+const MAX_DEV = 0.44;
 
 export interface Arm {
   side: 'right' | 'left';
@@ -267,18 +268,51 @@ export function applyArm(A: Arm, pose: RPose, origin: T.Vector3, K: number, pole
       if (found) break;
     }
   }
+  // 真人要讓手朝某個方向時，會先調手肘、讓前臂順著手走，不會把手腕硬折：
+  // 手腕需要折超過約 75 度（原型的「我」「他」故意折到 55～70 度，不動它們）時，繞著「肩→手腕」軸轉手肘，找手腕折得最少、又不穿身體、離原本手肘位置不太遠的位置（docs/motion-naturalness.md）
+  const ff0 = V(pose.f[0], pose.f[1], pose.f[2]).normalize();
+  const bendOf = (e: T.Vector3) => Math.acos(Math.max(-1, Math.min(1, W.clone().sub(e).normalize().dot(ff0))));
+  if (bendOf(E) > 1.3) {
+    const off = E.clone().sub(base);
+    let best = E;
+    let bestCost = bendOf(E);
+    for (let k = -10; k <= 10; k++) {
+      if (k === 0) continue;
+      const cand = base.clone().add(off.clone().applyAxisAngle(u, k * 0.1));
+      if (armDepth(cand) > SKIN + 0.01) continue;
+      const cost = bendOf(cand) + 0.2 * Math.abs(k * 0.1);
+      if (cost < bestCost) {
+        bestCost = cost;
+        best = cand;
+      }
+    }
+    // 改善不夠大就維持原本的手肘（原型的「我」「他」故意讓手腕彎，不要被改掉）
+    if (bendOf(best) < bendOf(E) - 0.4) E = best;
+  }
   aimBone(A.up, A.upRest, A.upDir, E.clone().sub(S));
   aimBone(A.lo, A.loRest, A.loDir, W.clone().sub(E));
 
-  // 手腕朝向：手掌和前臂的夾角最多約 45 度
+  // 手腕朝向：手腕只能「上下彎」（掌心側／手背側，各約 55 度）和「左右偏」（約 25 度，比上下小很多）；
+  // 超過就截斷（以前是不分方向的 45 度圓錐，會讓手往側邊折得比真人大）
   const fa = W.clone().sub(E).normalize();
-  let ff = V(pose.f[0], pose.f[1], pose.f[2]);
-  const ang = Math.acos(Math.max(-1, Math.min(1, fa.dot(ff))));
-  if (ang > MAX_WRIST) {
-    const axw = new T.Vector3().crossVectors(fa, ff);
-    if (axw.lengthSq() < 1e-8) axw.set(0, 1, 0);
-    axw.normalize();
-    ff = fa.clone().applyAxisAngle(axw, MAX_WRIST);
+  let ff = ff0.clone();
+  {
+    const nn0 = V(pose.n[0], pose.n[1], pose.n[2]);
+    const nnp = nn0.clone().sub(fa.clone().multiplyScalar(nn0.dot(fa)));
+    if (nnp.lengthSq() < 1e-8) nnp.set(0, 0, 1);
+    nnp.normalize();
+    const lat = new T.Vector3().crossVectors(fa, nnp).normalize();
+    const along = ff.dot(fa);
+    let flex = Math.atan2(ff.dot(nnp), along);
+    let dev = Math.atan2(ff.dot(lat), along);
+    if (along <= 0.05) {
+      // 手指幾乎和前臂垂直或反向：照圓錐截斷
+      flex = Math.sign(flex || 1) * MAX_FLEX;
+      dev = 0;
+    }
+    const cf = Math.max(-MAX_FLEX, Math.min(MAX_FLEX, flex));
+    const cd = Math.max(-MAX_DEV, Math.min(MAX_DEV, dev));
+    if (cf !== flex || cd !== dev) ff = fa.clone().add(nnp.multiplyScalar(Math.tan(cf))).add(lat.multiplyScalar(Math.tan(cd))).normalize();
   }
   const want = orient(ff, V(pose.n[0], pose.n[1], pose.n[2])).multiply(A.restFrameInv).multiply(A.handRestW);
   // 手掌翻轉（沿前臂的扭轉）交給前臂來做，手腕只負責小幅彎曲，避免手腕被扭折
