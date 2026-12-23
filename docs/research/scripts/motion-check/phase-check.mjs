@@ -59,7 +59,7 @@ for (const s of signs) {
   ph.forEach((p, i) => {
     const sm = samples[i];
     const hands = [sm.R, sm.L];
-    let ok = false, best = 9;
+    let ok = false, best = 9, fix = null;
     if (BOX[p.loc]) {
       const b = BOX[p.loc];
       ok = hands.some((h) => h[0] >= b.x[0] && h[0] <= b.x[1] && h[1] >= b.y[0] && h[1] <= b.y[1] && h[2] >= b.z[0] && h[2] <= b.z[1]);
@@ -67,8 +67,10 @@ for (const s of signs) {
     } else if (REG[p.loc]) {
       const r = REG[p.loc];
       const cs = r.sym ? [r.c, [-r.c[0], r.c[1], r.c[2]]] : [r.c];
-      best = Math.min(...hands.flatMap((h) => cs.map((c) => d3(h, c))));
+      const cand = hands.flatMap((h, hi) => cs.map((c) => ({ hi, c, d: d3(h, c) }))).sort((a, b) => a.d - b.d)[0];
+      best = cand.d;
       ok = best <= r.tol;
+      if (!ok) fix = { hand: cand.hi === 0 ? 'right' : 'left', delta: cand.c.map((v, k) => +(v - hands[cand.hi][k]).toFixed(3)) };
     } else if (ARM.has(p.loc)) {
       // 一隻手做動作、另一隻手臂當目標：兩種分工都試，取最近的
       const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
@@ -85,7 +87,7 @@ for (const s of signs) {
       best = d3(sm.R, sm.L);
       ok = best <= 0.25;
     } else ok = true;
-    if (!ok) bad.push({ 階段: i + 1, 位置: p.loc, 差: +best.toFixed(2) });
+    if (!ok) bad.push({ 階段: i + 1, 位置: p.loc, 差: +best.toFixed(2), fix });
   });
   results[s.id] = { gloss: s.gloss, 階段數: n, 不符: bad };
 }
