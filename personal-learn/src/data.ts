@@ -93,7 +93,14 @@ export const difficultyLabel = (s: number) => (s < 2.5 ? '容易' : s < 4 ? '中
 export function searchWords(q: string): Word[] {
   const t = q.trim().toLowerCase()
   if (!t) return []
+  // 排序：詞名剛好一樣的最前面，再來是詞名包含的，最後才是說明或主題裡提到的
+  const names = (w: Word) => [w.gloss, ...(w.alias ?? []), w.dictName ?? ''].map((x) => x.toLowerCase())
+  const rank = (w: Word) => {
+    const n = names(w)
+    if (n.some((x) => x.split('／').includes(t) || x.replace(/_[a-z0-9]+$/, '') === t)) return 0
+    return n.some((x) => x.includes(t)) ? 1 : 2
+  }
   return words.filter((w) =>
     w.gloss.toLowerCase().includes(t) || (w.alias ?? []).some((a) => a.toLowerCase().includes(t)) || (w.dictName ?? '').toLowerCase().includes(t) || (w.description ?? '').includes(t) ||
-    w.handshapes.some((h) => h.toLowerCase() === t) || (w.topic ?? '').includes(t))
+    w.handshapes.some((h) => h.toLowerCase() === t) || (w.topic ?? '').includes(t)).sort((x, y) => rank(x) - rank(y))
 }
