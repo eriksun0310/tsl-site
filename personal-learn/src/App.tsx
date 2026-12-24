@@ -62,7 +62,7 @@ export default function App() {
           {sub ? <span /> : <a className="iconbtn" href="#/settings" aria-label="備份與重設"><Icon n="sliders" /></a>}
         </div>
       </header>
-      <main className={(sub ? 'is-sub' : 'has-tabs') + (seg[0] === 'settings' ? ' is-settings' : '')}>{page}<p className="note foot">僅供個人學習，不公開、不散布辭典影片。<a className="desk" href="#/settings">備份與重設</a></p></main>
+      <main className={(sub ? 'is-sub' : 'has-tabs') + (seg[0] === 'settings' ? ' is-settings' : '')}>{page}<p className="note foot">僅供學習用途。手語影片與詞條來自<a href="https://twtsl.ccu.edu.tw" target="_blank" rel="noreferrer">中正大學《台灣手語線上辭典》</a>。<a className="desk" href="#/settings">備份與重設</a></p></main>
       {!sub && (
         <nav className="tabbar mob" aria-label="主選單">
           {nav.map(([to, t, ic]) => (<a key={to} href={to} aria-current={cur === to ? 'page' : undefined}><Icon n={ic} /><span>{t}</span></a>))}
