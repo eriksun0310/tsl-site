@@ -83,7 +83,7 @@ export function Details({ w }: { w: Word }) {
 }
 
 /** 上一個／下一個：沒有前後詞時傳 undefined，按鈕會變成不能按 */
-export type Step = { prev?: () => void; next?: () => void }
+export type Step = { prev?: () => void; next?: () => void; nextLabel?: string }
 
 export function AnswerButtons({ onAnswer, practiceNote, step }: { onAnswer: (ok: boolean) => void; practiceNote: string; step?: Step }) {
   return (
@@ -99,7 +99,7 @@ export function AnswerButtons({ onAnswer, practiceNote, step }: { onAnswer: (ok:
           <button className="btn big" onClick={() => onAnswer(false)}><Icon n="retry" />再練</button>
           <span className="note">{practiceNote}</span>
         </div>
-        {step && <button className="stepbtn" disabled={!step.next} onClick={step.next}><Icon n="right" />下一個</button>}
+        {step && <button className="stepbtn" disabled={!step.next} onClick={step.next}><Icon n="right" />{step.nextLabel ?? '下一個'}</button>}
       </div>
     </div>
   )

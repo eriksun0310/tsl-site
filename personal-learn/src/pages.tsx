@@ -156,6 +156,10 @@ export function LessonPage({ id }: { id: string }) {
     if (i < l.words.length - 1) setI(i + 1); else if (sents.length) { setSentStart(0); setPos(''); setStage('sents') } else setDone(true)
     setScrollTick((n) => n + 1)
   }
+  // 最後一個詞的「下一個」：有句子就看句子，沒有就直接到下一課
+  const last = i === l.words.length - 1
+  const next = !last ? () => go(i + 1) : sents.length ? toSents : nxt ? () => { location.hash = `#/lesson/${nxt.id}`; window.scrollTo(0, 0) } : undefined
+  const nextLabel = !last ? '下一個' : sents.length ? '看句子' : !nxt ? '下一個' : nxt.kind === 'lesson' ? '下一課' : nxt.kind === 'review' ? '小考' : nxt.kind === 'mock' ? '模擬考' : '看文章'
   return (
     <>
       <p className="note crumb"><a href="#/lessons">課程</a> / 第 {l.no} 課</p>
@@ -199,10 +203,10 @@ export function LessonPage({ id }: { id: string }) {
           </div>
         ) : (
           <>
-            <WordCard w={w} onMarked={afterMark} onTitle={() => setListOpen(true)} step={{ prev: i > 0 ? () => go(i - 1) : undefined, next: i < l.words.length - 1 ? () => go(i + 1) : undefined }} />
+            <WordCard w={w} onMarked={afterMark} onTitle={() => setListOpen(true)} step={{ prev: i > 0 ? () => go(i - 1) : undefined, next, nextLabel }} />
             <div className="row between block stepnav">
               <button className="btn small" disabled={i === 0} onClick={() => go(i - 1)}><Icon n="left" />上一個</button>
-              <button className="btn small" disabled={i === l.words.length - 1} onClick={() => go(i + 1)}>下一個<Icon n="right" /></button>
+              <button className="btn small" disabled={!next} onClick={next}>{nextLabel}<Icon n="right" /></button>
             </div>
           </>
         )}
