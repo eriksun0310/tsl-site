@@ -328,14 +328,18 @@ export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish }: Qu
                 <div className="row between"><span className="note">{w.description}</span><SpeedButton rate={rate} onChange={setRate} /></div>
                 {ans ? verdict : <b className="center">你剛剛比的跟影片一樣嗎？</b>}
               </>
-            ) : <div className="hole">先不看影片，自己把「{w.gloss}」比出來，比完再按下面的按鈕。</div>}
+            ) : (
+              // 影片先蓋住：跟之後出現的影片同一個框，整塊就是「看答案」
+              <button type="button" className="video poster" onClick={() => setShown(true)}>
+                <span>先不看影片，自己比出來</span><span className="playmark"><Icon n="eye" /></span><b>比好了，看答案</b>
+              </button>
+            )}
           </>
         )}
         {q.type === 'match' && <MatchQ key={`${phase}${k}`} q={q} onDone={record} />}
         {q.type === 'seq' && <SeqQ key={`${phase}${k}`} q={q} onDone={record} />}
-        {(answered || q.type === 'sign') && <div className="answerbar">
+        {(answered || (q.type === 'sign' && shown)) && <div className="answerbar">
           {answered ? <button className="btn primary big wide" onClick={next}>{k + 1 < total ? '下一題' : phase === 'main' && results.some((r) => !r.ok) ? '再考一次錯的' : '看成績'}<Icon n="right" /></button>
-            : q.type === 'sign' && !shown ? <button className="btn primary big wide" onClick={() => setShown(true)}><Icon n="eye" />比好了，看答案</button>
             : q.type === 'sign' ? (
               <div className="opts">
                 <button className="btn primary big" onClick={() => answer(true, '')}><Icon n="check" />比對了</button>

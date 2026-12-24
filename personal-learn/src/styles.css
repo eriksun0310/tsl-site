@@ -230,7 +230,6 @@ svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-wid
 .vopt { display: grid; gap: var(--s2); padding: var(--s2); border: 2px solid var(--line); border-radius: var(--r); background: var(--panel); text-align: center; align-content: start; color: var(--ink); }
 .vopt .note { font-weight: 400; }
 .vopt b { display: inline-flex; align-items: center; gap: var(--s1); }
-.hole { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 180px; padding: var(--s5); border: 1px dashed var(--accent); border-radius: var(--r); background: var(--soft); color: var(--accent); }
 .score { display: grid; justify-items: center; max-width: 560px; margin: 0 auto var(--s4); }
 .score .num { font-size: var(--s7); font-weight: 700; line-height: 1.2; }
 .wrongli { align-items: center; min-height: 52px; flex-wrap: nowrap; }
@@ -258,7 +257,7 @@ svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-wid
 .video.poster { width: 100%; flex-direction: column; gap: var(--s2); border: 0; font: inherit; color: var(--video-ink); cursor: pointer; }
 .video.poster:disabled { cursor: default; opacity: .7; }
 .video.poster b { font-size: var(--fs-large); }
-.playmark { width: var(--s7); height: var(--s7); border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: var(--s2); }
+.playmark { width: var(--s7); height: var(--s7); border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; margin: var(--s2) 0; }
 .video.poster:hover:not(:disabled) .playmark { background: var(--panel); color: var(--accent); }
 .quizcard .answerbar .btn.wide { width: 100%; }
 .preload { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
@@ -267,5 +266,4 @@ svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-wid
   .quizcard .answerbar:empty { display: none; }
   .picks { grid-template-columns: 1fr; gap: var(--s2); }
   .picks .video { aspect-ratio: auto; height: 24vh; }
-  .hole { min-height: 30vh; }
 }
