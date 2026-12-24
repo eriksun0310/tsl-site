@@ -9,9 +9,9 @@
  *  1. 讀 VRM 的 humanoid 對照，把骨頭改名成 Bip01_*（Pelvis、Spine、Spine1、Neck、Head、
  *     L/R_UpperArm、Forearm、Hand、Finger0..4 + 1、2）。
  *  2. VRM 沒有眼睛骨頭（這批角色的眼睛畫在貼圖上），播放器需要 Bip01_LEye / Bip01_REye 來判斷
- *     臉朝哪裡，所以在頭上憑位置補兩個空節點（臉朝向由腳尖方向決定）。
- *  3. 表情：VRM 只有口型（vrc_v_*）與眨眼，沒有眉毛／眼睛寬窄。把能對應的改名成 ARKit 名稱，
- *     左右成對的複製一份。眉毛等缺的就是沒有（播放器會略過）。
+ *     臉朝哪裡，所以沒有眼睛骨頭時在頭上憑位置補兩個空節點（VRoid 有 leftEye／rightEye，直接改名）（臉朝向由腳尖方向決定）。
+ *  3. 表情：口型（vrc_v_*）、眨眼，以及 VRoid 的 Fcl_*（眉、眼、嘴）能對應的改名成 ARKit 名稱，
+ *     左右成對的複製一份。缺的就是沒有（播放器會略過）。
  *  4. VRM／MToon 擴充被 gltf-transform 丟掉，材質變成一般 PBR（播放器本來就會換材質）。
  */
 import { createRequire } from 'node:module';
@@ -35,7 +35,7 @@ const root = doc.getRoot();
 const nodes = root.listNodes();
 
 /* ---- 1. 骨頭改名 ---- */
-const SIMPLE = { hips: 'Bip01_Pelvis', spine: 'Bip01_Spine', chest: 'Bip01_Spine1', neck: 'Bip01_Neck', head: 'Bip01_Head' };
+const SIMPLE = { leftEye: 'Bip01_LEye', rightEye: 'Bip01_REye', hips: 'Bip01_Pelvis', spine: 'Bip01_Spine', chest: 'Bip01_Spine1', neck: 'Bip01_Neck', head: 'Bip01_Head' };
 const FING = { Thumb: 0, Index: 1, Middle: 2, Ring: 3, Little: 4 };
 const SEG = { Proximal: '', Intermediate: '1', Distal: '2' };
 const byHuman = {};
@@ -73,19 +73,33 @@ const addEye = (name, sx) => {
   head.addChild(e);
 };
 void side;
-addEye('Bip01_LEye', +1); // 角色的左眼在世界 +x（面向 -z 時）；播放器只用兩眼的中點，左右不影響結果
-addEye('Bip01_REye', -1);
+if (!byHuman.leftEye) addEye('Bip01_LEye', +1); // 角色的左眼在世界 +x（面向 -z 時）；播放器只用兩眼的中點，左右不影響結果
+if (!byHuman.rightEye) addEye('Bip01_REye', -1);
 
 /* ---- 3. 表情形狀 ---- */
 // vrc_* 口型／眨眼 → ARKit。「雙」代表左右各一份（複製同一組位移）。
-const MAP = {
-  'vrc_v_aa': ['JawOpen'],
-  'vrc_v_ou': ['MouthPucker'],
-  'vrc_v_oh': ['MouthFunnel'],
-  'vrc_v_pp': ['MouthPressLeft', 'MouthPressRight'],
-  'vrc_v_ee': ['MouthSmileLeft', 'MouthSmileRight'],
-  'vrc_blink': ['EyeBlinkLeft', 'EyeBlinkRight'],
+const MAP_PAIR = {
+  vrc_v_aa: ['JawOpen'],
+  vrc_v_ou: ['MouthPucker'],
+  vrc_v_oh: ['MouthFunnel'],
+  vrc_v_pp: ['MouthPressLeft', 'MouthPressRight'],
+  vrc_v_ee: ['MouthSmileLeft', 'MouthSmileRight'],
+  vrc_blink: ['EyeBlinkLeft', 'EyeBlinkRight'],
+  // VRoid（Fcl_*）：眉毛、眼睛、嘴都有
+  Fcl_BRW_Surprised: ['BrowInnerUp', 'BrowOuterUpLeft', 'BrowOuterUpRight'],
+  Fcl_BRW_Angry: ['BrowDownLeft', 'BrowDownRight'],
+  Fcl_EYE_Surprised: ['EyeWideLeft', 'EyeWideRight'],
+  Fcl_EYE_Joy: ['EyeSquintLeft', 'EyeSquintRight'], // 笑眼，當作瞇眼
+  Fcl_EYE_Close_L: ['EyeBlinkLeft'],
+  Fcl_EYE_Close_R: ['EyeBlinkRight'],
+  Fcl_MTH_A: ['JawOpen'],
+  Fcl_MTH_U: ['MouthPucker'],
+  Fcl_MTH_O: ['MouthFunnel'],
+  Fcl_MTH_Fun: ['MouthSmileLeft', 'MouthSmileRight'],
+  Fcl_MTH_Sorrow: ['MouthFrownLeft', 'MouthFrownRight', 'MouthStretchLeft', 'MouthStretchRight'],
+  Fcl_MTH_Angry: ['MouthPressLeft', 'MouthPressRight'], // 抿嘴
 };
+const MAP = MAP_PAIR;
 for (const mesh of root.listMeshes()) {
   for (const prim of mesh.listPrimitives()) {
     const names = prim.getExtras().targetNames ?? mesh.getExtras().targetNames ?? [];
@@ -93,7 +107,7 @@ for (const mesh of root.listMeshes()) {
     const outNames = [];
     const keep = [];
     targets.forEach((t, i) => {
-      const key = String(names[i] ?? '').replace(/^blendShape1\./, '');
+      const key = String(names[i] ?? '').replace(/^blendShape1\./, '').replace(/^.*?(Fcl_)/, '$1');
       const dst = MAP[key];
       if (!dst) {
         prim.removeTarget(t); // 用不到的口型（th、ss、…）丟掉，檔案小一點
