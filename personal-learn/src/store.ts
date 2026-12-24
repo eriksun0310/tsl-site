@@ -39,7 +39,7 @@ export function mark(id: string, ok: boolean) {
   emit()
 }
 /** 把仍是「再練」的詞改排明天 */
-function postpone(ids: string[]) {
+export function postpone(ids: string[]) {
   const next = { ...state }
   for (const id of ids) if (next[id]?.status === 'practice') next[id] = { ...next[id], due: addDays(1) }
   state = next

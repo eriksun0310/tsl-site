@@ -86,13 +86,14 @@ function distinctGroup(ids: string[], dict: Dict, k: number, base: string[] = []
 /**
  * 抽 n 題：按過「再練」的詞比較容易被抽到。
  * 詞夠多時含配對 1 題（4 個詞）、連考 1 題（3 個詞）；其餘約為 分辨 2、自己比 3、剩下選意思。順序打亂。
+ * from：只從這些詞出題（每日複習用，只考到期的詞）；pool 仍用來找干擾選項。
  */
-export function buildQuiz(pool: string[], dict: Dict, practice: Set<string>, rng: Rng = Math.random, n = 10): Question[] {
-  const order = pool.map((id) => ({ id, key: Math.pow(rng(), 1 / (practice.has(id) ? 3 : 1)) })).sort((a, b) => b.key - a.key).map((x) => x.id)
+export function buildQuiz(pool: string[], dict: Dict, practice: Set<string>, rng: Rng = Math.random, n = 10, from: string[] = pool): Question[] {
+  const order = from.filter((id) => dict[id]?.videoUrl).map((id) => ({ id, key: Math.pow(rng(), 1 / (practice.has(id) ? 3 : 1)) })).sort((a, b) => b.key - a.key).map((x) => x.id)
   const qs: Question[] = []
   let rest = order
   const drop = (ids: string[]) => { rest = rest.filter((id) => !ids.includes(id)) }
-  if (n >= 4 && pool.length >= n + 8) {
+  if (n >= 4 && order.length >= 9) {
     const m = distinctGroup(rest, dict, 4)
     if (m) { drop(m); qs.push({ id: m[0], ids: shuffle(m, rng), type: 'match', options: shuffle(m, rng) }) }
     const sq = distinctGroup(rest, dict, 3)

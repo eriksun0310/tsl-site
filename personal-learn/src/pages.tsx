@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { lessons, lessonById, wordById, words, topics, searchWords } from './data'
-import { useProgress, dueIds, answerReview, resetAll, exportJson, importJson } from './store'
-import { quizTitle } from './quiz-page'
-import { Icon, WordCard, Video, AnswerButtons, SpeedButton } from './ui'
+import { lessons, lessonById, lessonOfWord, wordById, words, topics, searchWords } from './data'
+import { useProgress, dueIds, postpone, resetAll, exportJson, importJson } from './store'
+import { Quiz, quizTitle } from './quiz-page'
+import { buildQuiz } from './quiz'
+import { Icon, WordCard } from './ui'
 
 const href = (h: string) => { location.hash = h }
 const regular = lessons.filter((l) => l.kind === 'lesson')
@@ -264,54 +265,22 @@ export function Browse({ q, topic }: { q: string; topic: number | null }) {
 
 export function Review() {
   const st = useProgress()
-  const [queue, setQueue] = useState(() => dueWords(st))
-  const [k, setK] = useState(0)
-  const [show, setShow] = useState(false)
-  const [rate, setRate] = useState(1)
-  if (!queue.length) return (<><h1 className="pagetitle">今日複習</h1><p>今天沒有要複習的詞。</p><a className="btn primary" href="#/lessons">去上課</a></>)
-  if (k >= queue.length) {
-    const ids = [...new Set(queue)]
-    const known = ids.filter((x) => st[x]?.status === 'known').length
-    const next = nextLesson(st)
-    return (
-      <>
-        <h1>今日複習完成</h1>
-        {/* 佇列多出來的長度就是按過「再練」的詞數，它們都排在明天 */}
-        <p>共 {ids.length} 個詞，已會 {known} 個；明天會再看到 {queue.length - ids.length} 個</p>
-        {next
-          ? <a className="btn primary" href={`#/lesson/${next.id}`}><Icon n="book" />繼續第 {next.no} 課</a>
-          : <a className="btn primary" href="#/"><Icon n="home" />回首頁</a>}
-      </>
-    )
-  }
-  const w = wordById[queue[k]]
-  const next = (ok: boolean) => { setQueue(answerReview(queue, k, ok)); setShow(false); setK(k + 1) }
+  const due = dueWords(st)
+  // 只在進來時決定有沒有東西要複習：做完一輪後到期的詞變 0，仍要留在成績畫面
+  const [had] = useState(() => due.length > 0 || sessionStorage.getItem('tsl-quiz-return') === 'review')
+  if (!had) return (<><h1 className="pagetitle">今日複習</h1><p>今天沒有要複習的詞。</p><a className="btn primary" href="#/lessons">去上課</a></>)
+  // 干擾選項從學過的那幾課裡找
+  const pool = [...new Set(Object.keys(st).flatMap((id) => lessonById[lessonOfWord[id]]?.words ?? [id]))].filter((id) => wordById[id]?.videoUrl)
+  const next = nextLesson(st)
   return (
-    <>
-      <h1 className="pagetitle">今日複習</h1>
-      <div className="block prog always">
-        <div className="short">{k + 1} / {queue.length}</div>
-        <div className="bar"><i style={{ width: `${(k / queue.length) * 100}%` }} /></div>
-      </div>
-      <div className="panel card split quiz">
-        <div className="media"><Video w={w} autoKey={String(k)} rate={rate} /></div>
-        <div className="side">
-          <div className="row between qrow">
-            <div className="answer" aria-live="polite">
-              {show
-                ? <><div className="gloss">{w.gloss}</div>{w.description && <div>{w.description}</div>}</>
-                : <div className="note">這個詞是什麼意思？</div>}
-            </div>
-            <SpeedButton rate={rate} onChange={setRate} />
-          </div>
-          {show ? (
-            <AnswerButtons onAnswer={next} practiceNote="這一輪最後再出現一次" />
-          ) : (
-            <div className="answerbar"><button className="btn primary big wide" onClick={() => setShow(true)}><Icon n="eye" />顯示答案</button></div>
-          )}
-        </div>
-      </div>
-    </>
+    <Quiz id="review" title="今日複習" pool={pool} wrongNote="答錯的詞明天會再出現。" onFinish={postpone}
+      // 一輪最多 10 題（15 個詞），比較不熟的先考
+      make={() => buildQuiz(pool, wordById, new Set(), Math.random, 10, dueWords(st).slice(0, 15))}
+      actions={(_wrong, _total, restart) => (due.length > 0
+        ? <button className="btn primary big wide" onClick={restart}><Icon n="repeat" />繼續複習剩下的 {due.length} 個</button>
+        : next
+          ? <a className="btn primary big wide" href={`#/lesson/${next.id}`}><Icon n="book" />繼續第 {next.no} 課</a>
+          : <a className="btn primary big wide" href="#/"><Icon n="home" />回首頁</a>)} />
   )
 }
 

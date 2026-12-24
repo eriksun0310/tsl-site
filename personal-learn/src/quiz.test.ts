@@ -64,6 +64,19 @@ test('再考一次：配對和連考裡錯的詞改成選意思，單詞題原�
   }
 })
 
+test('每日複習：只考到期的詞，詞少時不出配對和連考', () => {
+  const pool = quizPool(lessons, 'R01', dict)
+  const few = pool.slice(0, 5)
+  const a = buildQuiz(pool, dict, new Set(), seeded(3), 10, few)
+  assert.deepEqual(a.flatMap((q) => q.ids).sort(), [...few].sort())
+  assert.ok(a.every((q) => q.type !== 'match' && q.type !== 'seq'))
+  const many = pool.slice(0, 12)
+  const b = buildQuiz(pool, dict, new Set(), seeded(3), 10, many)
+  assert.deepEqual(b.flatMap((q) => q.ids).sort(), [...many].sort())
+  assert.equal(b.filter((q) => q.type === 'match' || q.type === 'seq').length, 2)
+  for (const q of b) for (const id of q.options) assert.ok(pool.includes(id) || dict[q.id].similar.sameCodes.includes(id))
+})
+
 test('每次抽的題目不一樣', () => {
   const pool = quizPool(lessons, 'R01', dict)
   const a = buildQuiz(pool, dict, new Set(), seeded(1)).flatMap((q) => q.ids).join()

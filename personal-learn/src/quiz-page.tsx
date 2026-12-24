@@ -154,10 +154,42 @@ function SeqQ({ q, onDone }: { q: Question; onDone: (ok: boolean, rs: Result[]) 
   )
 }
 
+/** 每 5 課後的小考 */
 export function QuizPage({ id }: { id: string }) {
   const l = lessonById[id]
   const st = useProgress()
-  const make = () => buildQuiz(quizPool(lessons, id, wordById), wordById, new Set(Object.keys(st).filter((x) => st[x].status === 'practice')))
+  if (!l) return <p>找不到這堂小考。<a href="#/lessons">回課程列表</a></p>
+  const pool = quizPool(lessons, id, wordById)
+  const nxt = lessons[lessons.indexOf(l) + 1]
+  return (
+    <Quiz id={id} title={quizTitle(l.title)} pool={pool}
+      make={() => buildQuiz(pool, wordById, new Set(Object.keys(st).filter((x) => st[x].status === 'practice')))}
+      actions={(wrong, total, restart) => {
+        const cls = 'btn big wide' + (wrong ? '' : ' primary')
+        return (
+          <>
+            {wrong > 0 && <button className="btn primary big wide" onClick={restart}><Icon n="retry" />再考一次（重新抽 {total} 題）</button>}
+            {nxt
+              ? <a className={cls} href={`#/lesson/${nxt.id}`}>{nxt.kind === 'lesson' ? `繼續第 ${nxt.no} 課` : '下一課'}<Icon n="right" /></a>
+              : <a className={cls} href="#/lessons">回課程列表</a>}
+            {wrong === 0 && <button className="linkbtn" onClick={restart}>再考一次</button>}
+          </>
+        )
+      }} />
+  )
+}
+
+type QuizProps = {
+  id: string; title: string; pool: string[]; make: () => Question[]
+  /** 成績畫面下方的按鈕：答錯幾個詞、這一輪幾題、重新出一輪 */
+  actions: (wrong: number, total: number, restart: () => void) => React.ReactNode
+  /** 成績畫面上答錯清單下面的一句說明 */
+  wrongNote?: string
+  /** 整輪結束時呼叫，ids 是這一輪考到的詞 */
+  onFinish?: (ids: string[]) => void
+}
+/** 一輪考題：作答、答錯再考一次、成績畫面。小考和每日複習共用 */
+export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish }: QuizProps) {
   // 從錯題的單詞頁按返回時，直接回到成績畫面，不重考
   const [saved] = useState(() => loadResult(id))
   const [phase, setPhase] = useState<'main' | 'retry' | 'done'>(saved ? 'done' : 'main')
@@ -173,19 +205,14 @@ export function QuizPage({ id }: { id: string }) {
   const [text, setText] = useState('')
   const [rate, setRate] = useState(1)
   useEffect(() => { sessionStorage.removeItem(RETURN_KEY) }, [])
-  if (!l) return <p>找不到這堂小考。<a href="#/lessons">回課程列表</a></p>
 
   const restart = () => { const n = make(); setQs(n); setFull(n.length); setScore(0); setAnswered(false); setK(0); setResults([]); setAns(null); setShown(false); setText(''); setPhase('main'); window.scrollTo(0, 0) }
-  const nxt = lessons[lessons.indexOf(l) + 1]
 
   if (phase === 'done') {
     const wrong = results.filter((r) => !r.ok)
-    const go = nxt
-      ? <a className={'btn big wide' + (wrong.length ? '' : ' primary')} href={`#/lesson/${nxt.id}`}>{nxt.kind === 'lesson' ? `繼續第 ${nxt.no} 課` : '下一課'}<Icon n="right" /></a>
-      : <a className={'btn big wide' + (wrong.length ? '' : ' primary')} href="#/lessons">回課程列表</a>
     return (
       <>
-        <h1 className="pagetitle">{quizTitle(l.title)}</h1>
+        <h1 className="pagetitle">{title}</h1>
         <div className="panel score"><div className="note">答對</div><div className="num">{score} / {full}</div></div>
         {wrong.length > 0 ? (
           <>
@@ -197,13 +224,10 @@ export function QuizPage({ id }: { id: string }) {
                 </a>
               ))}
             </div>
+            {wrongNote && <p className="note">{wrongNote}</p>}
           </>
         ) : <p>全部答對。</p>}
-        <div className="stack block">
-          {wrong.length > 0 && <button className="btn primary big wide" onClick={restart}><Icon n="retry" />再考一次（重新抽 {full} 題）</button>}
-          {go}
-          {wrong.length === 0 && <button className="linkbtn" onClick={restart}>再考一次</button>}
-        </div>
+        <div className="stack block">{actions(wrong.length, full, restart)}</div>
       </>
     )
   }
@@ -213,6 +237,7 @@ export function QuizPage({ id }: { id: string }) {
   const total = qs.length
   const finish = () => {
     sessionStorage.setItem(RESULT_KEY, JSON.stringify({ lesson: id, score, total: full, wrong: results.filter((r) => !r.ok) }))
+    onFinish?.([...new Set(results.map((r) => r.id))])
     setPhase('done'); window.scrollTo(0, 0)
   }
   /** 一題作答完：ok 是這一題有沒有得分，rs 是這一題裡每個詞的對錯 */
@@ -229,7 +254,7 @@ export function QuizPage({ id }: { id: string }) {
     if (k + 1 < total) { setK(k + 1); window.scrollTo(0, 0); return }
     if (phase === 'main') {
       const missed = new Set(results.filter((r) => !r.ok).map((r) => r.id))
-      if (missed.size) { setQs(retryQuestions(qs, missed, quizPool(lessons, id, wordById), wordById)); setK(0); setPhase('retry'); window.scrollTo(0, 0); return }
+      if (missed.size) { setQs(retryQuestions(qs, missed, pool, wordById)); setK(0); setPhase('retry'); window.scrollTo(0, 0); return }
     }
     finish()
   }
@@ -244,7 +269,7 @@ export function QuizPage({ id }: { id: string }) {
 
   return (
     <>
-      <h1 className="pagetitle">{quizTitle(l.title)}</h1>
+      <h1 className="pagetitle">{title}</h1>
       <div className="block prog always">
         <div className="short">{phase === 'retry' ? `再考一次錯的　${k + 1} / ${total}` : `第 ${k + 1} 題，共 ${total} 題`}</div>
         <div className="bar"><i style={{ width: `${phase === 'retry' ? 100 : ((k + (answered ? 1 : 0)) / total) * 100}%` }} /></div>
