@@ -33,7 +33,7 @@ export default function App() {
           {nav.map(([to, t, ic]) => (<a key={to} href={to} aria-current={cur === to ? 'page' : undefined}><Icon n={ic} />{t}</a>))}
         </nav>
       </div></header>
-      <main>{page}<p className="note" style={{ marginTop: 48 }}>僅供個人學習，不公開、不散布辭典影片。<a href="#/settings">備份與重設</a></p></main>
+      <main>{page}<p className="note foot">僅供個人學習，不公開、不散布辭典影片。<a href="#/settings">備份與重設</a></p></main>
     </>
   )
 }
