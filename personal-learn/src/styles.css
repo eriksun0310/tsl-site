@@ -1,0 +1,70 @@
+/* 色票取自專案的 Calm 風格（耐看簡約）。右手橘、左手藍本站用不到，故未列入 */
+:root {
+  --bg: #F4F5F2; --panel: #FFFFFF; --ink: #1F2A27; --muted: #55635E; --line: #DCE1DD; --soft: #E3ECE8;
+  --accent: #2E6B5B; --accent-hover: #1F4D41; --accent-ink: #FFFFFF; --track: #E3E7E4; --line-strong: #B9C2BD;
+  --warn-soft: #FBF1DC; --warn-ink: #7A5A00; --warn-line: #E7CF97; --danger: #B5473A;
+  --fs-caption: 14px; --fs-small: 15px; --fs-body: 17px; --fs-large: 19px; --fs-title: 22px; --fs-hero: 28px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --r: 10px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; font-size: var(--fs-body); line-height: 1.7; }
+a { color: var(--accent); }
+h1 { font-size: var(--fs-hero); margin: 0 0 var(--s3); line-height: 1.35; }
+h2 { font-size: var(--fs-title); margin: var(--s5) 0 var(--s3); line-height: 1.35; }
+h3 { font-size: var(--fs-large); margin: 0; }
+.top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 960px; margin: 0 auto; padding: var(--s3) var(--s4); display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; }
+.brand { font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; margin-right: auto; }
+.nav { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.nav a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: var(--fs-small); }
+.nav a[aria-current="page"] { background: var(--soft); color: var(--accent); font-weight: 500; }
+main { max-width: 960px; margin: 0 auto; padding: var(--s5) var(--s4) 64px; }
+.note { color: var(--muted); font-size: var(--fs-small); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s4) var(--s5); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: var(--fs-body); padding: 10px 20px; border-radius: var(--r); border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink); cursor: pointer; text-decoration: none; min-height: 44px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { background: var(--accent-hover); }
+.btn.small { min-height: 36px; padding: 4px 12px; font-size: var(--fs-small); }
+.btn.on { background: var(--soft); border-color: var(--accent); color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: default; }
+.row { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; }
+.grid { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.item { display: block; text-decoration: none; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s3) var(--s4); }
+.item:hover { border-color: var(--accent); }
+.item .t { font-weight: 500; }
+.bar { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; margin-top: var(--s2); }
+.bar > i { display: block; height: 100%; background: var(--accent); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font-size: var(--fs-caption); padding: 2px 10px; border-radius: 999px; background: var(--soft); color: var(--muted); }
+.chip.warn { background: var(--warn-soft); color: var(--warn-ink); border: 1px solid var(--warn-line); }
+.chip.btn-like { cursor: pointer; border: 0; font: inherit; font-size: var(--fs-small); padding: 4px 12px; }
+.chip.btn-like.on { background: var(--accent); color: var(--accent-ink); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--s3); margin: var(--s5) 0; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s3) var(--s4); }
+.stat b { display: block; font-size: 26px; line-height: 1.3; }
+.video { background: #1F2A27; border-radius: var(--r); overflow: hidden; aspect-ratio: 16/10; max-height: 460px; display: flex; align-items: center; justify-content: center; }
+.video video { width: 100%; height: 100%; object-fit: contain; background: #1F2A27; }
+.video .fail { color: #fff; text-align: center; padding: var(--s5); }
+.video .fail a { color: #fff; }
+.card { display: grid; gap: var(--s4); }
+.card .gloss { font-size: 34px; font-weight: 700; line-height: 1.3; }
+.status-known { color: var(--accent); }
+.search { font: inherit; padding: 10px 14px; border-radius: var(--r); border: 1px solid var(--line-strong); min-width: 240px; flex: 1; background: var(--panel); }
+.list { display: grid; gap: var(--s2); }
+.li { display: flex; gap: var(--s3); align-items: baseline; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s2) var(--s4); text-decoration: none; color: inherit; }
+.li:hover { border-color: var(--accent); }
+.li .g { font-weight: 500; min-width: 5em; }
+.li .d { color: var(--muted); font-size: var(--fs-small); flex: 1; min-width: 200px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { font: inherit; font-size: var(--fs-small); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--panel); cursor: pointer; color: var(--ink); }
+.tab.cur { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tab.known { border-color: var(--accent); }
+.tab.practice { border-style: dashed; }
+dl.meta { display: grid; grid-template-columns: 5.5em 1fr; gap: 4px var(--s3); margin: 0; font-size: var(--fs-small); }
+dl.meta dt { color: var(--muted); }
+dl.meta dd { margin: 0; }
+.miss { color: var(--warn-ink); }
+.banner { background: var(--warn-soft); border: 1px solid var(--warn-line); color: var(--warn-ink); border-radius: var(--r); padding: 6px var(--s4); font-size: var(--fs-small); margin-bottom: var(--s4); }
+svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+@media (max-width: 600px) { .panel { padding: var(--s3) var(--s4); } h1 { font-size: 24px; } }
