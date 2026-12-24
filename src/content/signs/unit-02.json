@@ -565,7 +565,7 @@
     "motion": {
       "timing": {
         "duration": 2.6,
-        "coreStart": 0.7,
+        "coreStart": 0.6,
         "coreEnd": 1.9
       },
       "dominant": {
@@ -579,66 +579,11 @@
             "pose": "rest"
           },
           {
-            "t": 0.45,
+            "t": 0.6,
             "pose": {
               "position": [
+                -0.11,
                 -0.1,
-                -0.2,
-                0.3
-              ],
-              "fingerDir": [
-                0.5,
-                0.1,
-                0.86
-              ],
-              "palmNormal": [
-                0,
-                -0.98,
-                0.12
-              ],
-              "shape": {
-                "thumb": 1,
-                "index": 0,
-                "middle": 1,
-                "ring": 1,
-                "pinky": 1
-              }
-            },
-            "via": true
-          },
-          {
-            "t": 0.7,
-            "pose": {
-              "position": [
-                -0.09,
-                -0.12,
-                0.3
-              ],
-              "fingerDir": [
-                0.5,
-                0.1,
-                0.86
-              ],
-              "palmNormal": [
-                0,
-                -0.98,
-                0.12
-              ],
-              "shape": {
-                "thumb": 1,
-                "index": 0,
-                "middle": 1,
-                "ring": 1,
-                "pinky": 1
-              }
-            }
-          },
-          {
-            "t": 0.85,
-            "pose": {
-              "position": [
-                -0.09,
-                -0.12,
                 0.3
               ],
               "fingerDir": [
@@ -767,89 +712,7 @@
               "pose": "rest"
             },
             {
-              "t": 0.45,
-              "pose": {
-                "position": [
-                  0.1,
-                  -0.2,
-                  0.3
-                ],
-                "fingerDir": [
-                  -0.5,
-                  0.1,
-                  0.86
-                ],
-                "palmNormal": [
-                  0,
-                  -0.98,
-                  0.12
-                ],
-                "shape": {
-                  "thumb": 1,
-                  "index": 0,
-                  "middle": 1,
-                  "ring": 1,
-                  "pinky": 1
-                }
-              },
-              "via": true
-            },
-            {
-              "t": 0.7,
-              "pose": {
-                "position": [
-                  0.09,
-                  -0.12,
-                  0.3
-                ],
-                "fingerDir": [
-                  -0.5,
-                  0.1,
-                  0.86
-                ],
-                "palmNormal": [
-                  0,
-                  -0.98,
-                  0.12
-                ],
-                "shape": {
-                  "thumb": 1,
-                  "index": 0,
-                  "middle": 1,
-                  "ring": 1,
-                  "pinky": 1
-                }
-              }
-            },
-            {
-              "t": 0.85,
-              "pose": {
-                "position": [
-                  0.09,
-                  -0.12,
-                  0.3
-                ],
-                "fingerDir": [
-                  -0.5,
-                  0.1,
-                  0.86
-                ],
-                "palmNormal": [
-                  0,
-                  -0.98,
-                  0.12
-                ],
-                "shape": {
-                  "thumb": 1,
-                  "index": 0,
-                  "middle": 1,
-                  "ring": 1,
-                  "pinky": 1
-                }
-              }
-            },
-            {
-              "t": 1.05,
+              "t": 0.6,
               "pose": {
                 "position": [
                   0.05,
@@ -945,11 +808,11 @@
         {
           "kind": "prepare",
           "start": 0,
-          "end": 0.7
+          "end": 0.6
         },
         {
           "kind": "stroke",
-          "start": 0.7,
+          "start": 0.6,
           "end": 1.15
         },
         {
