@@ -101,3 +101,9 @@ svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-wid
   .split > .side { grid-column: 2; grid-row: 2; }
   .split.quiz > .side { grid-row: 1 / span 2; }
 }
+
+/* 首頁「今天要做的事」：整頁唯一的主要動作 */
+.today { display: grid; gap: var(--s3); justify-items: start; margin: var(--s4) 0 var(--s5); border-color: var(--accent); }
+.today .todo { font-size: var(--fs-title); font-weight: 700; line-height: 1.35; }
+.btn.big { font-size: var(--fs-large); padding: 14px 32px; }
+@media (max-width: 480px) { .btn.big { width: 100%; } }

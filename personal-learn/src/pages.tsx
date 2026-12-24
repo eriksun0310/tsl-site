@@ -16,24 +16,37 @@ export function Home() {
   const known = Object.values(st).filter((r) => r.status === 'known').length
   const practice = Object.values(st).filter((r) => r.status === 'practice').length
   const next = nextLesson(st) ?? regular[0]
+  const fresh = Object.keys(st).length === 0
   return (
     <>
       <h1>手語個人練習</h1>
-      <p className="note">影片直接從台灣手語線上辭典播放。</p>
-      <div className="stats">
-        <div className="stat"><b>{due.length}</b>今天要複習</div>
-        <div className="stat"><b>{known}</b>已會（共 {words.length} 個詞）</div>
-        <div className="stat"><b>{practice}</b>再練</div>
+      <div className="panel today">
+        <div className="note">今天要做的事</div>
+        {due.length > 0 ? (
+          <>
+            <div className="todo">先複習 {due.length} 個到期的詞</div>
+            <a className="btn primary big" href="#/review"><Icon n="repeat" />開始複習</a>
+            <div className="note">複習完再學第 {next.no} 課。</div>
+          </>
+        ) : (
+          <>
+            <div className="todo">{fresh ? '從第 1 課開始' : `學第 ${next.no} 課`}：{next.title}</div>
+            <a className="btn primary big" href={`#/lesson/${next.id}`}><Icon n="book" />{fresh ? '開始第 1 課' : `繼續第 ${next.no} 課`}</a>
+            <div className="note">{fresh
+              ? `每課約 10 個詞。看影片，會了按「已會」，還不熟按「再練」，之後會自動安排複習。`
+              : '今天沒有要複習的詞。'}</div>
+          </>
+        )}
       </div>
-      <div className="row">
-        {due.length > 0
-          ? <a className="btn primary" href="#/review"><Icon n="repeat" />開始今日複習（{due.length}）</a>
-          : <a className="btn primary" href={`#/lesson/${next.id}`}><Icon n="book" />繼續第 {next.no} 課：{next.title}</a>}
-      </div>
-      {due.length === 0 && <p className="note">今天沒有要複習的詞。學完新詞並標記後，會依間隔自動排進複習。</p>}
-      <h2>最近的課</h2>
-      <div className="grid">
-        {regular.slice(Math.max(0, next.no - 2), next.no + 2).map((l) => <LessonItem key={l.id} id={l.id} />)}
+      {!fresh && <p className="note">已會 {known} 個（共 {words.length} 個詞）・還要再練 {practice} 個</p>}
+      <h2>{fresh ? '前幾課' : '接下來的課'}</h2>
+      <div className="list">
+        {regular.slice(Math.max(0, next.no - 1), next.no + 2).map((l) => (
+          <a key={l.id} className="li" href={`#/lesson/${l.id}`}>
+            <span className="g">第 {l.no} 課</span><span className="d">{l.title}</span>
+            <span className="chip">{l.words.length} 個詞</span>
+          </a>
+        ))}
       </div>
       <p><a href="#/lessons">看全部 {regular.length} 課</a></p>
     </>
