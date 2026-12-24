@@ -204,6 +204,12 @@ export const LinkList = ({ items }: { items: Link[] }) => (
 )
 
 /** 考試資訊與站外學習資源（只放連結，點了開新分頁） */
+/** 這一級是第幾課到第幾課（跟著分課表走） */
+const range = (lv: 'A1' | 'A2') => {
+  const nos = lessons.filter((l) => l.kind === 'lesson' && l.level === lv).map((l) => l.no)
+  return `${nos[0]} 到 ${nos[nos.length - 1]}`
+}
+
 export function Resources() {
   return (
     <>
@@ -213,7 +219,7 @@ export function Resources() {
           <h2>目標：臺灣手語語言能力認證 A 等</h2>
           <p>在家線上考。看手語影片選答案 35 題（70 分），錄影用手語回答 10 題（60 分），滿分 130。</p>
           <p>65 分以上拿 A1 基礎級；91 分以上而且表達題至少 24 分，拿 A2 初級。</p>
-          <p className="note">這個站的 A1 是第 1 到 15 課、A2 是第 16 到 26 課。這是照能力指標的描述估的，官方沒有公布範圍。表達題站上只能自己對照，不能評分。</p>
+          <p className="note">這個站的 A1 是第 {range('A1')} 課、A2 是第 {range('A2')} 課。這是照能力指標的描述估的，官方沒有公布範圍。表達題站上只能自己對照，不能評分。</p>
         </div>
         <h2>表達題練習</h2>
         <div className="list">

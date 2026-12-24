@@ -36,6 +36,19 @@ for (const [name, e] of Object.entries(rawExtra)) {
   extraRows.push({ key, dictId: e.id, gloss: strip(e.name), unit: String(EXTRA_UNIT), reviewed: false, sources: [`https://twtsl.ccu.edu.tw/TSL/word/${e.id}`], hands: phase.some((p) => p.hs[1]) ? 'two' : 'one', phase, srcLesson: 999, srcIdx: extraRows.length })
 }
 const rows = [...baseRows, ...extraRows]
+// 分課表（data/lesson-groups.json）點到的常用課外詞條：建成課程的詞（主題 950「常用詞」），例句也一起排進課
+const COMMON_UNIT = 950
+const wanted = new Set(opt('lesson-groups.json', { groups: [] }).groups.flatMap((g) => g.words))
+const commonSent = {}
+for (const key of wanted) {
+  if (!key.startsWith('x-') || rows.some((r) => r.key === key)) continue
+  const id = key.slice(2), e = rawAll.detail[id]
+  if (!e) continue
+  raw[id] = e
+  const phase = phaseOf(e)
+  rows.push({ key, dictId: Number(id), gloss: strip(e.name), unit: String(COMMON_UNIT), reviewed: false, sources: [`https://twtsl.ccu.edu.tw/TSL/word/${id}`], hands: phase.some((p) => p.hs[1]) ? 'two' : 'one', phase, srcLesson: 900, srcIdx: rows.length })
+  if (rawAll.sent[id]) commonSent[id] = rawAll.sent[id]
+}
 const handshapes = rd(path.join(root, 'docs/research/scripts/hand-lib/handshapes.json'))
 const routes = rd(path.join(root, 'src/content/routes.json'))
 
@@ -48,6 +61,7 @@ for (const f of fs.readdirSync(unitDir)) {
 }
 Object.assign(unitInfo, rd(path.join(root, 'src/content/units.json')).reduce((a, u) => ((a[u.id] = { title: u.title, theme: u.theme, stage: u.stage }), a), {}))
 unitInfo[EXTRA_UNIT] = { title: '句子裡的詞', theme: '辭典例句用到、課程沒有另外教的詞', stage: null }
+unitInfo[950] = { title: '常用詞', theme: '日常常用、後來排進課的詞', stage: null }
 
 const LOC = {
   '101_forehead': '額頭', '102_temple': '太陽穴', '103_eyes': '眼睛', '104_nose': '鼻子', '105_ears': '耳朵', '106_cheeks': '臉頰',
@@ -249,7 +263,7 @@ const lessonNoOf = {}
 for (const l of out) if (l.kind === 'lesson') for (const id of l.words) lessonNoOf[id] = l.no
 const nameIds = {}
 for (const w of words) {
-  if (w.unit === EXTRA_UNIT) continue
+  if (w.unit === EXTRA_UNIT && !lessonNoOf[w.id]) continue
   for (const n of [w.dictName ?? '', oldStrip(w.dictName ?? ''), ...w.gloss.split('／')]) if (n) (nameIds[n] ??= new Set()).add(w.id)
 }
 /** 例句裡的一個詞名 → 課程裡的詞（多個同名時取最早教的）；沒有就找補充詞；都沒有回傳 null */
@@ -260,7 +274,7 @@ const resolve = (t) => {
 }
 const seen = new Set()
 const sents = []
-for (const [entryId, list] of Object.entries(rawSent)) for (const r of list) {
+for (const [entryId, list] of Object.entries({ ...commonSent, ...rawSent })) for (const r of list) {
   if (seen.has(r.clip) || !r.video_url || !r.translation) continue
   seen.add(r.clip)
   const tokens = r.gloss.split(/[/／]/).filter((t) => t.trim()).map((t) => ({ t: strip(t), w: resolve(t), _raw: t }))
@@ -277,7 +291,7 @@ const PER = 5
 const regsByNo = out.filter((l) => l.kind === 'lesson')
 for (const l of regsByNo) { l.sentences = []; l.extra = [] }
 // 同一課裡：新詞少的先排，再來短的先排
-const fresh = (x) => x.tokens.filter((k) => !k.w || k.w.startsWith('x-')).length
+const fresh = (x) => x.tokens.filter((k) => !k.w || (k.w.startsWith('x-') && !lessonNoOf[k.w])).length
 // 一句裡有兩個以上沒教過的詞，對初學太難：排到 A1、A2 的課後面
 const afterA = regsByNo.filter((l) => l.level).length + 1
 for (const x of sents) if (fresh(x) >= 2) x._min = Math.max(x._min, afterA)
@@ -286,9 +300,9 @@ const placed = new Set()
 for (const sn of sents) {
   const l = regsByNo.slice(sn._min - 1).find((x) => x.sentences.length < PER) ?? regsByNo[regsByNo.length - 1]
   l.sentences.push(sn.id); sn.lesson = l.id; delete sn._min
-  for (const k of sn.tokens) if (k.w?.startsWith('x-') && !placed.has(k.w)) { placed.add(k.w); l.extra.push(k.w) }
+  for (const k of sn.tokens) if (k.w?.startsWith('x-') && !lessonNoOf[k.w] && !placed.has(k.w)) { placed.add(k.w); l.extra.push(k.w) }
 }
-const usedWords = words.filter((w) => !skip[w.id] && (w.unit !== EXTRA_UNIT || placed.has(w.id)))
+const usedWords = words.filter((w) => !skip[w.id] && (w.unit !== EXTRA_UNIT || placed.has(w.id) || lessonNoOf[w.id]))
 
 // ---- 課程以外的詞條：照第一個手形分主題 ----
 const haveDict = new Set(usedWords.map((w) => w.dictId))
