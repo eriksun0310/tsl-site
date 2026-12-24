@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><body><script type="module">
+import {FaceLandmarker,FilesetResolver} from './node_modules/@mediapipe/tasks-vision/vision_bundle.mjs';
+const fs=await FilesetResolver.forVisionTasks('./node_modules/@mediapipe/tasks-vision/wasm');
+const fl=await FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'./face_landmarker.task'},runningMode:'IMAGE',numFaces:1,minFaceDetectionConfidence:0.2,minFacePresenceConfidence:0.2,minTrackingConfidence:0.2,outputFaceBlendshapes:true,outputFacialTransformationMatrixes:true});
+window.face=async(url)=>{const im=new Image();im.src=url;await im.decode();const r=fl.detect(im);if(!r.faceLandmarks.length) return null;const bs={};for(const c of r.faceBlendshapes[0].categories) bs[c.categoryName]=c.score;return {bs,m:Array.from(r.facialTransformationMatrixes[0].data)}};
+window.ready=true;</script>

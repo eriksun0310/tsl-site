@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><body><script type="module">
+import {HandLandmarker,FilesetResolver} from './node_modules/@mediapipe/tasks-vision/vision_bundle.mjs';
+const fs=await FilesetResolver.forVisionTasks('./node_modules/@mediapipe/tasks-vision/wasm');
+const hl=await HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'./hand_landmarker.task'},runningMode:'IMAGE',numHands:2,minHandDetectionConfidence:0.3,minHandPresenceConfidence:0.3});
+window.detect=async(url)=>{const im=new Image();im.src=url;await im.decode();const r=hl.detect(im);return {w:im.naturalWidth,h:im.naturalHeight,hands:r.landmarks.map((l,i)=>({lm:l.map(p=>[p.x,p.y,p.z]),world:r.worldLandmarks[i].map(p=>[p.x,p.y,p.z]),side:r.handednesses[i][0].categoryName,score:r.handednesses[i][0].score}))}};
+window.ready=true;</script>
