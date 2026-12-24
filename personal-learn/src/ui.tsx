@@ -21,10 +21,11 @@ export const Icon = ({ n }: { n: string }) => (<svg className="ic" viewBox="0 0 
 /** 嵌入辭典原本的影片網址（不下載、不轉存）。失敗就顯示前往辭典。 */
 export function Video({ w, autoKey }: { w: Word; autoKey?: string }) {
   const ref = useRef<HTMLVideoElement>(null)
-  const [fail, setFail] = useState(false)
+  const [failKey, setFailKey] = useState('')
+  const vk = w.id + (autoKey ?? '')
+  const fail = failKey === vk
   const [rate, setRate] = useState(1)
   const [loop, setLoop] = useState(true)
-  useEffect(() => { setFail(false) }, [w.id, autoKey])
   useEffect(() => { if (ref.current) ref.current.playbackRate = rate }, [rate, w.id, fail])
   if (!w.videoUrl || fail) {
     return (<div className="video"><div className="fail">{w.videoUrl ? '影片載入失敗（可能被辭典站擋下或沒有網路）。' : '這個詞沒有查到影片網址。'}<br /><a href={w.dictUrl} target="_blank" rel="noreferrer">前往辭典看這個詞</a></div></div>)
@@ -33,7 +34,7 @@ export function Video({ w, autoKey }: { w: Word; autoKey?: string }) {
     <div>
       <div className="video">
         <video key={w.id + (autoKey ?? '')} ref={ref} src={w.videoUrl} controls loop={loop} autoPlay muted playsInline preload="auto"
-          onError={() => setFail(true)}
+          onError={() => setFailKey(vk)}
           onLoadedMetadata={(e) => { e.currentTarget.playbackRate = rate }} />
       </div>
       <div className="row" style={{ marginTop: 8 }} role="group" aria-label="播放設定">

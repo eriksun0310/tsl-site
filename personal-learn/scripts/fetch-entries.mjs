@@ -1,3 +1,4 @@
+/* global process, setTimeout, fetch, console */
 // 慢速抓取辭典詞條「文字資料」（不抓影片）。可中斷續抓，結果存 data/raw-entries.json
 // 用法：node scripts/fetch-entries.mjs [上限筆數]
 import fs from 'node:fs'
@@ -5,7 +6,6 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
-const root = path.resolve(here, '../..')
 const out = path.resolve(here, '../data/raw-entries.json')
 const rows = JSON.parse(fs.readFileSync(path.resolve(here, '../data/ids.json'), 'utf8'))
 const ids = [...new Set(rows.map((r) => r.dictId))]

@@ -1,3 +1,4 @@
+/* global console */
 // 把 ids.json（詞與辭典 id）＋ raw-entries.json（辭典詞條文字）整理成 words.json 與 lessons.json
 // 用法：node scripts/build-data.mjs
 import fs from 'node:fs'
@@ -196,7 +197,6 @@ for (const l of lessons) {
     out.push({ id: 'R' + String(n / 5).padStart(2, '0'), no: n, kind: 'review', title: `階段複習：第 ${n - 4} 到 ${n} 課`, theme: '每課挑最難的 2 個詞再看一次', stage: lesson.stage, words: picks, review: [], why: '每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。', avgDifficulty: null })
   }
 }
-const wordsById = Object.fromEntries(words.map((w) => [w.id, w]))
 const inLesson = new Set(out.filter((l) => l.kind === 'lesson').flatMap((l) => l.words))
 const lost = words.filter((w) => !inLesson.has(w.id))
 fs.writeFileSync(path.join(data, 'words.json'), JSON.stringify(words, (k, v) => (k === '_ord' ? undefined : v), 1))

@@ -18,9 +18,9 @@ export default function App() {
   let page
   switch (seg[0]) {
     case 'lessons': page = <LessonList />; break
-    case 'lesson': page = <LessonPage id={seg[1]} />; break
+    case 'lesson': page = <LessonPage key={seg[1]} id={seg[1]} />; break
     case 'word': page = <WordPage id={decodeURIComponent(seg[1])} />; break
-    case 'browse': page = <Browse q={p.get('q') ?? ''} topic={p.get('topic') ? Number(p.get('topic')) : null} />; break
+    case 'browse': page = <Browse key={p.get('q') ?? ''} q={p.get('q') ?? ''} topic={p.get('topic') ? Number(p.get('topic')) : null} />; break
     case 'review': page = <Review />; break
     case 'settings': page = <Settings />; break
     default: page = <Home />

@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { lessons, lessonById, wordById, words, topics, searchWords, stageName, difficultyLabel, type Word } from './data'
+import { useMemo, useState } from 'react'
+import { lessons, lessonById, wordById, words, topics, searchWords, stageName, difficultyLabel } from './data'
 import { useProgress, dueIds, mark, today, resetAll, exportJson, importJson } from './store'
 import { Icon, WordCard, Video, Details } from './ui'
 
@@ -74,7 +74,6 @@ export function LessonPage({ id }: { id: string }) {
   const l = lessonById[id]
   const st = useProgress()
   const [i, setI] = useState(0)
-  useEffect(() => setI(0), [id])
   if (!l) return <p>找不到這一課。<a href="#/lessons">回課程列表</a></p>
   const w = wordById[l.words[i]]
   const idx = lessons.indexOf(l)
@@ -136,7 +135,6 @@ export function WordPage({ id }: { id: string }) {
 
 export function Browse({ q, topic }: { q: string; topic: number | null }) {
   const [text, setText] = useState(q)
-  useEffect(() => setText(q), [q])
   const res = useMemo(() => (q ? searchWords(q) : topic != null ? words.filter((w) => w.unit === topic) : []), [q, topic])
   return (
     <>
