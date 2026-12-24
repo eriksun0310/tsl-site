@@ -107,9 +107,12 @@ function SeqQ({ q, onDone }: { q: Question; onDone: (ok: boolean, rs: Result[]) 
       )}
       {stage === 'ready' && (
         <>
-          <b>連續看 3 支影片</b>
-          <div className="hole">會連續播 3 支，每支播一次。全部看完再回答。</div>
-          <div className="answerbar"><button className="btn primary big wide" disabled={!ready} onClick={() => { setI(0); setStage('play') }}>{ready ? <><Icon n="play" />開始播放</> : '影片載入中'}</button></div>
+          <b>連續看 3 支影片，看完再回答</b>
+          <div className="dots" aria-hidden="true">{[1, 2, 3].map((n) => <span key={n}>{n}</span>)}</div>
+          {/* 跟接下來的影片同一個框，整塊就是播放鍵 */}
+          <button type="button" className="video poster" disabled={!ready} onClick={() => { setI(0); setStage('play') }}>
+            {ready ? <><span className="playmark"><Icon n="play" /></span><b>開始播放</b><span>每支只播一次</span></> : <span>影片載入中</span>}
+          </button>
         </>
       )}
       {stage === 'play' && (
