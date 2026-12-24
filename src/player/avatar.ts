@@ -124,6 +124,14 @@ export async function loadAvatar(url: string, onProgress: (p: number) => void, s
         roughness: head ? 0.6 : 0.75,
         metalness: 0,
         specularIntensity: SPECULAR_MATCH_R137,
+        // 其他角色（VRM 動漫等）靠這些做出睫毛、眉毛、眼睛高光：底色係數、透明、雙面。Rocketbox 這些都是預設值，不受影響
+        color: src.color,
+        transparent: src.transparent,
+        opacity: src.opacity,
+        alphaTest: src.alphaTest,
+        side: src.side,
+        emissive: src.emissive,
+        emissiveMap: src.emissiveMap,
       });
       made.set(m, mm);
       m.dispose();
