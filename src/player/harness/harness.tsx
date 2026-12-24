@@ -85,6 +85,7 @@ if (q.get('mode') === 'view') {
   // ?expr=negation：強制表情（A6 表情截圖用）
   const expr = q.get('expr');
   if (expr) player.setExpression(expr as FaceExpression);
+  if (q.get('bake')) void import('./bake');
   void player.attach({ front, mine }).then(() => {
     player.seek(Number(q.get('t') ?? '1'));
     clock.tick(0);

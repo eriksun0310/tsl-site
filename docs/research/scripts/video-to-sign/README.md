@@ -23,3 +23,8 @@
 - 約兩成畫格偵測不到手，短缺（< 0.4 秒）線性補，較長就回 rest。
 - 嘴型只能從七種挑一種；頭與頸沒有分開。
 - 有約 0.2 秒偵測延遲（`--lag`）。
+
+## 烘焙成 GLB 動畫（試做）
+`node bake-glb.mjs out.json out.glb 30`：逐格取樣播放器算好的骨架（含反向運動學、頭、臉），輸出帶動畫的 GLB。
+用 `src/player/harness/glb-clip.html?src=<glb 路徑>&t=<秒>` 以純 Three.js AnimationMixer 播放，不經過我們的播放器。
+實測「對不起」：烘焙後的畫面與播放器畫面一致。檔案約 47 MB（貼圖以 PNG 重新輸出），要上線需另外只輸出動畫、不含網格與貼圖。

@@ -224,6 +224,8 @@ export function createEngine(): Engine {
         return;
       }
       avatar = a;
+      // 開發時給烘焙工具取用（只在開發伺服器；正式版不留）
+      if (import.meta.env.DEV) (globalThis as { __avatar?: Avatar }).__avatar = a;
       stage.scene.add(a.holder);
     },
 
