@@ -6,7 +6,7 @@
 
 ## 準備（一次）
 - `ffmpeg`、Node、`npm i @mediapipe/tasks-vision`（裝在專案外的資料夾，記為 `MP_DIR`）
-- 兩個模型放進 `MP_DIR`：`hand_landmarker.task`、`face_landmarker.task`（Google MediaPipe，Apache 2.0；不放進本專案）
+- 模型放進 `MP_DIR`：`hand_landmarker.task`、`face_landmarker.task`，以及選用的 `pose_landmarker_full.task`（身體姿態；有它才會自動校準比例，並從鼻子與肩的距離量出低頭、鞠躬）（Google MediaPipe，Apache 2.0；不放進本專案）
 - 專案開發伺服器在 5173 執行（`npm run dev`）
 
 ## 步驟
@@ -19,6 +19,7 @@
 5. 看 `像／不像`，不像的調參數或補錄。
 
 ## 已知限制
+- 低頭只做到頭部 pitch（上限約 0.8 弧度），身體不會跟著前傾。
 - 前後深度是由手的畫面大小估的，不是量測；手臂比例粗略。
 - 約兩成畫格偵測不到手，短缺（< 0.4 秒）線性補，較長就回 rest。
 - 嘴型只能從七種挑一種；頭與頸沒有分開。

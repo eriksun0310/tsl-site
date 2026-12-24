@@ -25,6 +25,7 @@ ap.add_argument('--id', default='videotest'); ap.add_argument('--gloss', default
 ap.add_argument('--cx', type=float, default=635); ap.add_argument('--cy', type=float, default=380)
 ap.add_argument('--sc', type=float, default=1060, help='每單位像素數（臂長/0.468）')
 ap.add_argument('--yaw', type=float, default=1); ap.add_argument('--pitch', type=float, default=1); ap.add_argument('--roll', type=float, default=1)
+ap.add_argument('--manual', action='store_true', help='不用姿態自動校準，用 --cx/--cy/--sc')
 ap.add_argument('--lag', type=float, default=0.2, help='偵測延遲補償（秒）')
 a = ap.parse_args()
 
@@ -32,6 +33,14 @@ det = json.load(open(a.detect))
 frames = [f for f in det if a.t0 <= f['t'] <= a.t1]
 if not frames: sys.exit('指定區間沒有畫格')
 W = frames[0].get('w', 1280); H = frames[0].get('h', 720)
+# ---- 用姿態偵測自動校準：肩中點與每單位像素（肩寬約 0.29 單位）----
+ps = [f['pose'] for f in frames if f.get('pose') and f['pose'][11][3] > 0.5 and f['pose'][12][3] > 0.5]
+if ps and not a.manual:
+    mx = statistics.median((p[11][0]+p[12][0])/2 for p in ps)*W
+    my = statistics.median((p[11][1]+p[12][1])/2 for p in ps)*H
+    sw = statistics.median(math.hypot((p[11][0]-p[12][0])*W, (p[11][1]-p[12][1])*H) for p in ps)
+    a.cx, a.cy, a.sc = mx, my, sw/0.29
+    print('姿態校準：肩中點 (%.0f, %.0f) 每單位 %.0f 像素' % (a.cx, a.cy, a.sc))
 F_PX = 1.1 * W            # 相機焦距估計（像素）
 M_PER_UNIT = 1.33         # 1 單位約 1.33 公尺
 
@@ -139,17 +148,32 @@ def keys(side):
 # ---- 頭與臉 ----
 def avg(b, *n): return sum(b[k] for k in n)/len(n)
 def sm1(v): return [sum(v[max(0, i-1):i+2])/len(v[max(0, i-1):i+2]) for i in range(len(v))]
-fr = [f for f in frames if f.get('face')]
+fr = [f for f in frames if f.get('face') or f.get('pose')]
 head = []; face = []
+def pose_h(f):
+    """鼻子到肩中點的高度（以肩寬為單位）。低頭、鞠躬時會變小。"""
+    q = f.get('pose')
+    if not q or q[0][3] < 0.5: return None
+    sw = math.hypot((q[11][0]-q[12][0])*W, (q[11][1]-q[12][1])*H) or 1
+    return ((q[11][1]+q[12][1])/2-q[0][1])*H/sw
 if len(fr) >= 3:
-    R = []
-    for f in fr:
-        m = f['face']['m']; fx, fy, fz = m[8], m[9], m[10]; ux, uy = m[4], m[5]
-        R.append((f['t']-a.t0+a.lag, math.atan2(fx, fz), math.asin(clamp(fy, -1, 1)), math.atan2(ux, uy), f['face']['bs']))
-    ys, ps, rs = sm1([r[1] for r in R]), sm1([r[2] for r in R]), sm1([r[3] for r in R])
-    n0 = min(10, len(R)); y0, p0, r0 = sum(ys[:n0])/n0, sum(ps[:n0])/n0, sum(rs[:n0])/n0   # 開頭平均當正前方
-    for (t, _, _, _, bs), y, p, r in zip(R, ys, ps, rs):
+    hs = [pose_h(f) for f in fr]; hv = [h for h in hs if h is not None]
+    h0 = max(sorted(hv)[-max(1, len(hv)//4):]) if hv else None       # 站直時的最大值當基準
+    R = []; ly = lr = 0.0
+    for f, h in zip(fr, hs):
+        fc = f.get('face'); bs = fc['bs'] if fc else None
+        if fc:
+            m = fc['m']; ly = math.atan2(m[8], m[10]); lr = math.atan2(m[4], m[5]); lp = math.asin(clamp(m[9], -1, 1))
+        else: lp = None
+        if h is not None and h0:
+            lp = math.acos(clamp(h/h0, 0, 1))                        # 低頭為正（播放器的 pitch 正值是往下）
+        R.append((f['t']-a.t0+a.lag, ly, lp if lp is not None else 0.0, lr, bs))
+    ys, ps_, rs = sm1([r[1] for r in R]), sm1([r[2] for r in R]), sm1([r[3] for r in R])
+    n0 = min(6, len(R)); y0, r0 = sum(ys[:n0])/n0, sum(rs[:n0])/n0
+    p0 = 0.0 if h0 else sum(ps_[:n0])/n0                             # 有姿態基準時，站直就是 0
+    for (t, _, _, _, bs), y, p, r in zip(R, ys, ps_, rs):
         head.append({'t': round(t, 3), 'yaw': round(clamp((y-y0)*a.yaw, -1.2, 1.2), 3), 'pitch': round(clamp((p-p0)*a.pitch, -0.8, 0.8), 3), 'roll': round(clamp((r-r0)*a.roll, -0.6, 0.6), 3)})
+        if bs is None: continue
         brows = clamp((avg(bs, 'browInnerUp', 'browOuterUpLeft', 'browOuterUpRight')-avg(bs, 'browDownLeft', 'browDownRight'))*1.6, -1, 1)
         eyes = clamp(avg(bs, 'eyeWideLeft', 'eyeWideRight')*2-avg(bs, 'eyeBlinkLeft', 'eyeBlinkRight')-avg(bs, 'eyeSquintLeft', 'eyeSquintRight')*0.8, -1, 1)
         cand = {'open': bs['jawOpen']*1.5, 'smile': avg(bs, 'mouthSmileLeft', 'mouthSmileRight')*1.8, 'corners-down': avg(bs, 'mouthFrownLeft', 'mouthFrownRight')*1.8,
@@ -162,7 +186,8 @@ base = [x for x in json.load(open(bf)) if x['id'] == bid][0]
 sign = dict(base); sign['id'] = a.id; sign['gloss'] = a.gloss
 motion = {'timing': {'duration': dur, 'coreStart': 0.4, 'coreEnd': round(dur-0.4, 2)}, 'dominant': {'keys': keys('right')},
           'nonDominant': {'mode': 'track', 'track': {'keys': keys('left')}}, 'segments': [{'kind': 'stroke', 'start': 0.4, 'end': round(dur-0.4, 2)}]}
-if head: motion['head'] = head; motion['face'] = face
+if head: motion['head'] = head
+if face: motion['face'] = face
 sign['motion'] = motion
 json.dump(sign, open(a.out, 'w'), ensure_ascii=False)
 print('右手', len(motion['dominant']['keys']), '左手', len(motion['nonDominant']['track']['keys']), '頭', len(head), '時長', dur, '深度基準 %.2f m' % Z0)

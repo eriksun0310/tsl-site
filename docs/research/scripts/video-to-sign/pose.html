@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><body><script type="module">
+import {PoseLandmarker,FilesetResolver} from './node_modules/@mediapipe/tasks-vision/vision_bundle.mjs';
+const fs=await FilesetResolver.forVisionTasks('./node_modules/@mediapipe/tasks-vision/wasm');
+const pl=await PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'./pose_landmarker_full.task'},runningMode:'IMAGE',numPoses:1});
+window.pose=async(url)=>{const im=new Image();im.src=url;await im.decode();const r=pl.detect(im);if(!r.landmarks.length) return null;return r.landmarks[0].map(p=>[p.x,p.y,p.z,p.visibility])};
+window.ready=true;</script>
