@@ -38,7 +38,7 @@ function MatchQ({ q, onDone }: { q: Question; onDone: (ok: boolean, rs: Result[]
     setPairs(p); setSel(q.ids.find((v) => !p[v]) ?? null)
   }
   const send = () => {
-    const rs = q.ids.map((v) => ({ id: v, ok: pairs[v] === v, note: pairs[v] === v ? '' : `配對：你配成 ${g(pairs[v])}` }))
+    const rs = q.ids.map((v) => ({ id: v, ok: pairs[v] === v, note: pairs[v] === v ? '' : `配對時配成「${g(pairs[v])}」` }))
     setSent(true); setSel(null); onDone(rs.every((r) => r.ok), rs)
   }
   const right = q.ids.filter((v) => pairs[v] === v).length
@@ -93,7 +93,7 @@ function SeqQ({ q, onDone }: { q: Question; onDone: (ok: boolean, rs: Result[]) 
   const full = slots.every(Boolean)
   const fill = (o: string) => { const n = slots.indexOf(null); if (n >= 0) setSlots(slots.map((x, m) => (m === n ? o : x))) }
   const send = () => {
-    const rs = q.ids.map((v, n) => ({ id: v, ok: slots[n] === v, note: slots[n] === v ? '' : `連考：你填成 ${g(slots[n]!)}` }))
+    const rs = q.ids.map((v, n) => ({ id: v, ok: slots[n] === v, note: slots[n] === v ? '' : `連考時填成「${g(slots[n]!)}」` }))
     const bad = rs.findIndex((r) => !r.ok)
     setView(bad >= 0 ? bad : null); setStage('sent'); onDone(!peeked && bad < 0, rs)
   }
@@ -216,6 +216,7 @@ export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish }: Qu
     return (
       <>
         <h1 className="pagetitle">{title}</h1>
+        <div className="quizcol">
         <div className="panel score"><div className="note">答對</div><div className="num">{score} / {full}</div></div>
         {wrong.length > 0 ? (
           <>
@@ -231,6 +232,7 @@ export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish }: Qu
           </>
         ) : <p>全部答對。</p>}
         <div className="stack block">{actions(wrong.length, full, restart)}</div>
+        </div>
       </>
     )
   }
@@ -273,6 +275,7 @@ export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish }: Qu
   return (
     <>
       <h1 className="pagetitle">{title}</h1>
+      <div className="quizcol">
       <div className="block prog always">
         <div className="short">{phase === 'retry' ? `再考一次錯的　${k + 1} / ${total}` : `第 ${k + 1} 題，共 ${total} 題`}</div>
         <div className="bar"><i style={{ width: `${phase === 'retry' ? 100 : ((k + (answered ? 1 : 0)) / total) * 100}%` }} /></div>
@@ -285,7 +288,7 @@ export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish }: Qu
             {verdict}
             {ans && !ans.ok && w.description && <div className="note">{w.description}</div>}
             {typing && !ans ? (
-              <form className="stack" onSubmit={(e) => { e.preventDefault(); if (!text.trim()) return; const ok = typedOk(text, w, wordById); answer(ok, `你打的：${text.trim()}`) }}>
+              <form className="stack" onSubmit={(e) => { e.preventDefault(); if (!text.trim()) return; const ok = typedOk(text, w, wordById); answer(ok, `你打了「${text.trim()}」`) }}>
                 <input className="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="輸入中文" aria-label="輸入這個手語的意思" autoComplete="off" />
                 <div className="opts">
                   <button className="btn primary" type="submit" disabled={!text.trim()}>送出</button>
@@ -296,7 +299,7 @@ export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish }: Qu
               <div className="opts">
                 {q.options.map((oid) => (
                   <button key={oid} className={'btn opt' + optClass(oid)} disabled={!!ans}
-                    onClick={() => answer(oid === q.id, `你選成：${wordById[oid].gloss}`, oid)}>{mark2(oid)}{wordById[oid].gloss}</button>
+                    onClick={() => answer(oid === q.id, `你選了「${wordById[oid].gloss}」`, oid)}>{mark2(oid)}{wordById[oid].gloss}</button>
                 ))}
               </div>
             ) : null}
@@ -313,7 +316,7 @@ export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish }: Qu
                   <Video w={wordById[oid]} autoKey={`${phase}${k}`} rate={rate} plain />
                   {ans
                     ? <div><b>{mark2(oid)}{oid === ans.chosen && oid !== q.id ? '你選的：' : ''}{wordById[oid].gloss}</b>{wordById[oid].description && <div className="note">{wordById[oid].description}</div>}</div>
-                    : <button className="btn" onClick={() => answer(oid === q.id, `你選成：${wordById[oid].gloss} 的影片`, oid)}>選 {'AB'[n]}</button>}
+                    : <button className="btn" onClick={() => answer(oid === q.id, `你選了「${wordById[oid].gloss}」的影片`, oid)}>選 {'AB'[n]}</button>}
                 </div>
               ))}
             </div>
@@ -347,6 +350,7 @@ export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish }: Qu
               </div>
             ) : null}
         </div>}
+      </div>
       </div>
     </>
   )

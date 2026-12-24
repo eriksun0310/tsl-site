@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>其他頁面怪的地方：改前後圖</title>
+<style>
+  :root { --bg:#F4F5F2; --panel:#fff; --ink:#1F2A27; --muted:#55635E; --line:#DCE1DD; --soft:#E3ECE8; --accent:#2E6B5B; --bad:#B5473A; --badbg:#FBECEA; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px 16px 48px; background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif; line-height:1.6; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:19px; margin:40px 0 4px; }
+  p.lead { color:var(--muted); margin:0 0 12px; max-width:800px; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media (max-width:760px) { .pair { grid-template-columns:1fr; } }
+  .side h3 { font-size:14px; margin:0 0 6px; }
+  .side.before h3 { color:var(--bad); } .side.after h3 { color:var(--accent); }
+  .screen { border:2px solid #9AA6A1; border-radius:12px; background:var(--bg); padding:12px; font-size:12px; min-height:230px; position:relative; overflow:hidden; }
+  .side.before .screen { background:#ECEDEA; }
+  .phone { max-width:250px; margin:0 auto; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .btn { display:inline-block; border:1px solid #B9C2BD; background:var(--panel); border-radius:8px; padding:7px 14px; text-align:center; }
+  .btn.p { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  .btn.w { display:block; }
+  .video { background:#1F2A27; border-radius:8px; color:#fff; display:flex; align-items:center; justify-content:center; }
+  .m { color:var(--muted); }
+  .bar { height:5px; border-radius:3px; background:#DDE2DE; } .bar i { display:block; height:100%; width:55%; background:var(--accent); border-radius:3px; }
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .fold { position:absolute; left:0; right:0; border-top:2px dashed var(--bad); color:var(--bad); font-size:11px; text-align:right; padding-right:6px; }
+  .mark { outline:2px solid var(--bad); outline-offset:2px; }
+  .li { display:flex; gap:8px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 10px; margin-top:5px; }
+  .li b { color:var(--accent); text-decoration:underline; min-width:3em; }
+  .chip { display:inline-block; background:var(--soft); color:var(--accent); border-radius:99px; padding:1px 10px; margin:2px 2px 2px 0; }
+  .chip.u { text-decoration:underline; }
+  .tag { background:var(--soft); color:var(--accent); border-radius:99px; padding:0 8px; font-size:11px; white-space:nowrap; }
+  ul.notes { margin:8px 0 0; padding-left:18px; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>其他頁面怪的地方：改前後圖</h1>
+  <p class="lead">用假資料（學到第 13 課）把每一頁在電腦和手機寬度都看過一遍。下面 5 處我認為怪，紅框是問題所在。首頁課程、上課頁、單詞頁、備份頁我沒找到要改的。</p>
+
+  <h2>1　電腦上：小考和複習一頁看不完，要往下捲才按得到</h2>
+  <div class="pair">
+    <div class="side before"><h3>改前</h3>
+      <div class="screen">
+        <div class="bar"><i></i></div>
+        <div class="panel" style="width:60%;margin:8px auto 0">
+          <div class="video" style="height:150px">影片（很高）</div>
+          <div style="margin:6px 0"><b>這是什麼意思？</b></div>
+          <div class="g2"><div class="btn">8</div><div class="btn">家人</div></div>
+          <div class="g2 mark" style="margin-top:6px"><div class="btn">小孩</div><div class="btn">胖</div></div>
+          <div class="btn p w mark" style="margin-top:8px">下一題</div>
+        </div>
+        <div class="fold" style="top:222px">螢幕到這裡，下面要捲</div>
+      </div>
+      <ul class="notes"><li>影片佔掉大半個螢幕，第二排選項和「下一題」被擠到畫面外，每一題都要捲一次</li></ul>
+    </div>
+    <div class="side after"><h3>改後</h3>
+      <div class="screen">
+        <div class="bar" style="width:60%;margin:0 auto"><i></i></div>
+        <div class="panel" style="width:60%;margin:8px auto 0">
+          <div class="video" style="height:96px">影片（矮一點）</div>
+          <div style="margin:6px 0"><b>這是什麼意思？</b></div>
+          <div class="g2"><div class="btn">8</div><div class="btn">家人</div></div>
+          <div class="g2" style="margin-top:6px"><div class="btn">小孩</div><div class="btn">胖</div></div>
+          <div class="btn p w" style="margin-top:8px">下一題</div>
+        </div>
+      </div>
+      <ul class="notes"><li>電腦上影片高度依螢幕高度縮，整題不用捲就看得完</li><li>上面的進度條跟卡片一樣寬</li><li>手機不變（手機本來就放得下）</li></ul>
+    </div>
+  </div>
+
+  <h2>2　電腦上：成績畫面三塊寬度都不一樣</h2>
+  <div class="pair">
+    <div class="side before"><h3>改前</h3>
+      <div class="screen">
+        <div class="panel mark" style="width:55%;margin:0 auto;text-align:center"><span class="m">答對</span><div style="font-size:22px;font-weight:700">1 / 10</div></div>
+        <div style="margin-top:10px"><b>答錯的 11 個詞</b></div>
+        <div class="li mark"><b>我們</b><span class="m" style="flex:1">自己比比看：比錯了</span>›</div>
+        <div class="li"><b>多少</b><span class="m" style="flex:1">你選成：數目 的影片</span>›</div>
+        <div class="btn p w" style="margin-top:8px">繼續複習剩下的 24 個</div>
+      </div>
+      <ul class="notes"><li>分數那塊窄、置中；清單和按鈕拉到最寬，看起來像沒對齊</li></ul>
+    </div>
+    <div class="side after"><h3>改後</h3>
+      <div class="screen">
+        <div style="width:60%;margin:0 auto">
+          <div class="panel" style="text-align:center"><span class="m">答對</span><div style="font-size:22px;font-weight:700">1 / 10</div></div>
+          <div style="margin-top:10px"><b>答錯的 11 個詞</b></div>
+          <div class="li"><b>我們</b><span class="m" style="flex:1">自己比比看：比錯了</span>›</div>
+          <div class="li"><b>多少</b><span class="m" style="flex:1">你選了「數目」的影片</span>›</div>
+          <div class="btn p w" style="margin-top:8px">繼續複習剩下的 24 個</div>
+        </div>
+      </div>
+      <ul class="notes"><li>分數、清單、按鈕排成同一欄、同一個寬度</li></ul>
+    </div>
+  </div>
+
+  <h2>3　成績畫面的說明文字不通順</h2>
+  <div class="pair">
+    <div class="side before"><h3>改前</h3>
+      <div class="screen" style="min-height:0">
+        <div class="li"><b>什麼</b><span class="m mark">你選成：人 的影片</span></div>
+        <div class="li"><b>3</b><span class="m mark">配對：你配成 恭喜／祝／祝福</span></div>
+        <div class="li"><b>三</b><span class="m mark">連考：你填成 辛苦／苦</span></div>
+      </div>
+    </div>
+    <div class="side after"><h3>改後</h3>
+      <div class="screen" style="min-height:0">
+        <div class="li"><b>什麼</b><span class="m">你選了「人」的影片</span></div>
+        <div class="li"><b>3</b><span class="m">配對時配成「恭喜／祝／祝福」</span></div>
+        <div class="li"><b>三</b><span class="m">連考時填成「辛苦／苦」</span></div>
+      </div>
+      <ul class="notes"><li>詞用引號框起來，一眼分得出哪個是詞</li></ul>
+    </div>
+  </div>
+
+  <h2>4　電腦上：首頁和課程卡的主要按鈕縮在左邊</h2>
+  <div class="pair">
+    <div class="side before"><h3>改前</h3>
+      <div class="screen" style="min-height:0">
+        <div class="panel"><span class="m">今天要做的事</span><div style="font-weight:700;font-size:15px">先複習 39 個到期的詞</div>
+          <span class="btn p mark" style="margin:6px 0">開始複習</span><div class="m">複習完再學第 13 課。</div></div>
+        <div class="m" style="margin-top:8px">已會 100 個（共 1359 個詞），還要再練 22 個</div>
+      </div>
+      <ul class="notes"><li>一個很寬的框，按鈕只有一小顆在左邊；下面整頁空的</li><li>跟你剛剛說怪的連考畫面是同一種問題</li></ul>
+    </div>
+    <div class="side after"><h3>改後</h3>
+      <div class="screen" style="min-height:0">
+        <div style="width:60%;margin:0 auto">
+          <div class="panel"><span class="m">今天要做的事</span><div style="font-weight:700;font-size:15px">先複習 39 個到期的詞</div>
+            <span class="btn p w" style="margin:6px 0">開始複習</span><div class="m">複習完再學第 13 課。</div></div>
+          <div class="m" style="margin-top:8px;text-align:center">已會 100 個（共 1359 個詞），還要再練 22 個</div>
+        </div>
+      </div>
+      <ul class="notes"><li>首頁內容收成中間一欄，按鈕跟框一樣寬</li><li>課程列表「繼續這一課」也改成跟卡片一樣寬</li></ul>
+    </div>
+  </div>
+
+  <h2>5　搜尋頁：主題有底線、手機上「已會」自己佔一行</h2>
+  <div class="pair">
+    <div class="side before"><h3>改前</h3>
+      <div class="screen phone" style="min-height:0">
+        <b>依主題瀏覽</b><div><span class="chip u mark">你、我、他（19）</span><span class="chip u">數字（14）</span></div>
+        <div class="panel" style="margin-top:8px;padding:6px 10px"><b>好</b>　<span class="m">一手握拳碰鼻。</span><div class="mark" style="display:inline-block;margin-top:4px"><span class="tag">已會</span></div></div>
+        <div class="panel" style="margin-top:5px;padding:6px 10px"><b>對不起</b>　<span class="m">雙手食指伸直相碰後…</span><div style="margin-top:4px"><span class="tag">已會</span></div></div>
+      </div>
+      <ul class="notes"><li>主題又是圓框又有底線，兩種樣式疊在一起</li><li>每個詞下面多一行只放「已會」，清單被拉得很長</li></ul>
+    </div>
+    <div class="side after"><h3>改後</h3>
+      <div class="screen phone" style="min-height:0">
+        <b>依主題瀏覽</b><div><span class="chip">你、我、他（19）</span><span class="chip">數字（14）</span></div>
+        <div class="panel" style="margin-top:8px;padding:6px 10px"><div style="display:flex;justify-content:space-between"><b>好</b><span class="tag">已會</span></div><span class="m">一手握拳碰鼻。</span></div>
+        <div class="panel" style="margin-top:5px;padding:6px 10px"><div style="display:flex;justify-content:space-between"><b>對不起</b><span class="tag">已會</span></div><span class="m">雙手食指伸直相碰後…</span></div>
+      </div>
+      <ul class="notes"><li>主題拿掉底線，只留圓框</li><li>「已會」移到詞名右邊同一行</li></ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

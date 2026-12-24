@@ -22,6 +22,7 @@ export function Home() {
   return (
     <>
       <h1 className="pagetitle">手語個人練習</h1>
+      <div className="narrow">
       <div className="panel today">
         <div className="note">今天要做的事</div>
         {due.length > 0 ? (
@@ -40,7 +41,8 @@ export function Home() {
           </>
         )}
       </div>
-      {!fresh && <p className="note">已會 {known} 個（共 {words.length} 個詞）・還要再練 {practice} 個</p>}
+      {!fresh && <p className="note center">已會 {known} 個（共 {words.length} 個詞）・還要再練 {practice} 個</p>}
+      </div>
     </>
   )
 }
@@ -203,7 +205,7 @@ export function WordList({ ids }: { ids: string[] }) {
           <a key={id} className="li" href={`#/word/${id}`}>
             <span className="g">{w.gloss}</span>
             <span className="d">{w.description ?? '（辭典未提供說明）'}</span>
-            <span className="chip">{st[id] ? (st[id].status === 'known' ? '已會' : '再練') : '未學'}</span>
+            <span className="chip st">{st[id] ? (st[id].status === 'known' ? '已會' : '再練') : '未學'}</span>
           </a>
         )
       })}
