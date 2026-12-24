@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小考三種題型：示意圖</title>
+<style>
+  :root { --bg:#F4F5F2; --panel:#fff; --ink:#1F2A27; --muted:#55635E; --line:#DCE1DD; --soft:#E3ECE8; --accent:#2E6B5B; --bad:#B5473A; --badbg:#FBECEA; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px 16px 48px; background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif; line-height:1.6; }
+  .wrap { max-width:1240px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:20px; margin:44px 0 4px; }
+  p.lead { color:var(--muted); margin:0 0 16px; max-width:780px; }
+  .flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; align-items:start; }
+  .col h3 { font-size:15px; margin:0 0 8px; text-align:center; color:var(--accent); }
+  .phone { width:270px; min-height:500px; margin:0 auto; border:2px solid #9AA6A1; border-radius:28px; background:var(--bg); overflow:hidden; display:flex; flex-direction:column; font-size:12px; }
+  .body { flex:1; padding:8px 12px; display:flex; flex-direction:column; gap:7px; }
+  .appbar { background:var(--panel); border-bottom:1px solid var(--line); height:38px; display:grid; grid-template-columns:34px 1fr 34px; align-items:center; text-align:center; font-weight:700; font-size:13px; }
+  .appbar i { font-style:normal; font-weight:400; font-size:15px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+  .t { font-weight:700; font-size:14px; }
+  .q { font-weight:700; font-size:22px; text-align:center; }
+  .big { font-weight:700; font-size:28px; text-align:center; }
+  .m { color:var(--muted); }
+  .btn { border:1px solid #B9C2BD; background:var(--panel); border-radius:8px; padding:9px 8px; text-align:center; font-size:13px; }
+  .btn.p { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  .btn.s { display:inline-block; padding:2px 8px; font-size:12px; }
+  .btn.ok { background:var(--soft); border:2px solid var(--accent); color:var(--accent); font-weight:700; }
+  .btn.no { background:var(--badbg); border:2px solid var(--bad); color:var(--bad); font-weight:700; }
+  .btn.dim { opacity:.45; }
+  .video { background:#1F2A27; border-radius:8px; color:#fff; display:flex; align-items:center; justify-content:center; height:130px; text-align:center; }
+  .vopt { border:2px solid var(--line); border-radius:10px; background:var(--panel); padding:4px; display:grid; gap:4px; text-align:center; }
+  .vopt .video { height:92px; }
+  .vopt.ok { border-color:var(--accent); background:var(--soft); }
+  .vopt.no { border-color:var(--bad); background:var(--badbg); }
+  .rowx { display:flex; gap:6px; align-items:center; }
+  .bar { height:5px; border-radius:3px; background:#E3E7E4; flex:1; }
+  .bar i { display:block; height:100%; background:var(--accent); border-radius:3px; }
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .fixed { background:var(--panel); border-top:1px solid var(--line); padding:8px 10px; }
+  .tag { display:inline-block; background:var(--soft); color:var(--accent); border-radius:99px; padding:0 8px; font-size:11px; }
+  .res { display:flex; justify-content:space-between; align-items:center; padding:8px 4px; border-bottom:1px solid var(--line); }
+  .res b { text-decoration:underline; color:var(--accent); }
+  .hole { background:var(--soft); border:1px dashed var(--accent); border-radius:8px; height:130px; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--accent); padding:0 16px; }
+  ul.notes { margin:10px auto 0; padding-left:18px; max-width:280px; font-size:14px; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-top:20px; max-width:860px; }
+  .box li { margin:4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>小考三種題型：示意圖</h1>
+  <p class="lead">每 5 課後面一次小考，範圍就是上面那 5 課的詞，每次 10 題，每次進來都重新隨機抽。10 題大約是：看影片選意思 5 題、分辨相近的詞 2 題、自己比比看 3 題，順序打亂。</p>
+
+  <h2>題型一　看影片選意思</h2>
+  <div class="flow">
+    <div class="col"><h3>作答</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:20%"></i></div><span class="m">第 3 題，共 10 題</span></div>
+          <div class="video">影片（看不到詞名）</div>
+          <div class="rowx"><span class="t">這是什麼意思？</span><span class="btn s" style="margin-left:auto">速度：正常</span></div>
+          <div class="opts"><div class="btn">你們</div><div class="btn">他們</div><div class="btn">大家</div><div class="btn">我們</div></div>
+          <div class="m" style="text-align:center;margin-top:4px"><u>改用打字回答</u></div>
+        </div>
+      </div>
+      <ul class="notes"><li>跟上一張圖一樣，沒有改</li></ul>
+    </div>
+    <div class="col"><h3>答錯時</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:30%"></i></div><span class="m">第 3 題，共 10 題</span></div>
+          <div class="video">影片（繼續重播）</div>
+          <div class="t" style="color:var(--bad)">答錯了，正確是：他們</div>
+          <div class="m">一手食指指向外邊並繞圈。</div>
+          <div class="opts"><div class="btn no">✕ 你們</div><div class="btn ok">✓ 他們</div><div class="btn dim">大家</div><div class="btn dim">我們</div></div>
+        </div>
+        <div class="fixed"><div class="btn p">下一題</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>題型二　分辨相近的詞</h2>
+  <p class="lead">反過來考：給你中文，播幾支很像的影片，選哪一支才是。專門練手形、位置只差一點的詞。</p>
+  <div class="flow">
+    <div class="col"><h3>作答</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:50%"></i></div><span class="m">第 6 題，共 10 題</span></div>
+          <div class="m" style="text-align:center">哪一支影片是</div>
+          <div class="q">他們</div>
+          <div class="vopt"><div class="video">影片 A（自動重播）</div><div class="btn">選 A</div></div>
+          <div class="vopt"><div class="video">影片 B（自動重播）</div><div class="btn">選 B</div></div>
+        </div>
+      </div>
+      <ul class="notes"><li>手機上放 2 支，上下排，兩支同時重播</li><li>另一支一定是比法相近的詞（這題是「你們」）</li><li>影片上沒有字，只能看動作</li></ul>
+    </div>
+    <div class="col"><h3>作答後</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:60%"></i></div><span class="m">第 6 題，共 10 題</span></div>
+          <div class="t" style="color:var(--bad);text-align:center">答錯了，「他們」是影片 B</div>
+          <div class="vopt no"><div class="video">影片 A</div><div><b>✕ 你選的：你們</b><div class="m">食指指向對方，左右移動</div></div></div>
+          <div class="vopt ok"><div class="video">影片 B</div><div><b>✓ 他們</b><div class="m">食指指向外邊並繞圈</div></div></div>
+        </div>
+        <div class="fixed"><div class="btn p">下一題</div></div>
+      </div>
+      <ul class="notes"><li>答完兩支都標上詞名和說明，直接看出差在哪</li><li>答對也會這樣標出來</li></ul>
+    </div>
+  </div>
+
+  <h2>題型三　自己比比看</h2>
+  <p class="lead">只給中文，你自己先比出來，再看影片對照。系統沒辦法看到你比得對不對，所以對錯由你自己按。</p>
+  <div class="flow">
+    <div class="col"><h3>① 先自己比</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:70%"></i></div><span class="m">第 8 題，共 10 題</span></div>
+          <div class="m" style="text-align:center">自己比比看</div>
+          <div class="q">謝謝</div>
+          <div class="hole">先不看影片，自己把「謝謝」比出來，比完再按下面的按鈕。</div>
+        </div>
+        <div class="fixed"><div class="btn p">比好了，看答案</div></div>
+      </div>
+      <ul class="notes"><li>這時候沒有影片，逼自己先回想</li></ul>
+    </div>
+    <div class="col"><h3>② 對照影片，自己判斷</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:70%"></i></div><span class="m">第 8 題，共 10 題</span></div>
+          <div class="q">謝謝</div>
+          <div class="video">影片（重播）</div>
+          <div class="m">一手拇指指向上，在身前重複彎曲。</div>
+          <div class="t" style="text-align:center;margin-top:4px">你剛剛比的跟影片一樣嗎？</div>
+        </div>
+        <div class="fixed"><div class="opts"><div class="btn p">比對了</div><div class="btn">比錯了</div></div></div>
+      </div>
+      <ul class="notes"><li>「比對了」算答對，「比錯了」算答錯</li><li>不確定就按「比錯了」，之後會再考</li></ul>
+    </div>
+  </div>
+
+  <h2>答錯的題，最後再考一次</h2>
+  <div class="flow">
+    <div class="col"><h3>10 題考完後，如果有錯</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:100%"></i></div><span class="m">再考一次錯的　1 / 2</span></div>
+          <div class="video">影片（看不到詞名）</div>
+          <div class="rowx"><span class="t">這是什麼意思？</span><span class="tag">剛剛答錯</span></div>
+          <div class="opts"><div class="btn">大家</div><div class="btn">你們</div><div class="btn">我們</div><div class="btn">他們</div></div>
+        </div>
+      </div>
+      <ul class="notes"><li>錯的每題再出現一次，選項重新打亂</li><li>這一輪不算進分數，分數只看原本的 10 題</li><li>這一輪再錯也不會無限重考，直接進成績畫面</li></ul>
+    </div>
+  </div>
+
+  <h2>成績畫面：錯的可以點進去看</h2>
+  <div class="flow">
+    <div class="col"><h3>考完</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="card"><div class="m" style="text-align:center">答對</div><div class="big">8 / 10</div></div>
+          <div class="t">答錯的 2 題（點一下看這個詞）</div>
+          <div class="card" style="padding:0 8px">
+            <div class="res"><span><b>他們</b><div class="m">你選成：你們</div></span><span>›</span></div>
+            <div class="res" style="border:0"><span><b>謝謝</b><div class="m">自己比比看：比錯了</div></span><span>›</span></div>
+          </div>
+          <div class="btn p">再考一次（重新抽 10 題）</div>
+          <div class="btn">繼續第 6 課</div>
+        </div>
+      </div>
+      <ul class="notes"><li>每一題錯的都是連結</li><li>10 題全對時，只顯示分數和「繼續第 6 課」</li></ul>
+    </div>
+    <div class="col"><h3>點「他們」之後</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>單詞</span><span></span></div>
+        <div class="body">
+          <div class="card"><div class="rowx"><span class="t" style="font-size:18px">他們</span><span class="tag">第 1 課</span><span class="btn s" style="margin-left:auto">速度：正常</span></div>
+            <div class="video" style="margin:6px 0;height:150px">影片（重播）</div>
+            <div>一手食指指向外邊並繞圈。</div>
+            <div class="m" style="margin-top:4px">▸ 更多資料（相近的詞：你們、他、這…）</div></div>
+        </div>
+        <div class="fixed"><div class="opts"><div class="btn p">已會</div><div class="btn">再練</div></div></div>
+      </div>
+      <ul class="notes"><li>就是原本的單詞頁，影片和說明都在</li><li>左上角返回，回到成績畫面，分數還在，不會重考</li></ul>
+    </div>
+  </div>
+
+  <div class="box">
+    <b>規則整理</b>
+    <ul>
+      <li>範圍：這次小考上面那 5 課的詞。每次 10 題，每次重新隨機抽，選項位置也打亂。</li>
+      <li>答對的詞記成「已會」，答錯的記成「再練」，錯的隔天起會出現在每天的「複習」分頁。</li>
+      <li>題型二需要「比法相近的詞」才能出題。這 5 課裡找不到相近的詞時，那一題會改成題型一。</li>
+      <li>題型三的對錯是你自己按的，系統不會檢查。</li>
+    </ul>
+    <b>還要你決定的一件事：</b>每天的「複習」分頁要不要也換成這三種題型？我建議要，全站複習只有一種玩法；不換的話，它維持現在的「看影片 → 顯示答案 → 自己按已會／再練」。
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>兩個待決定的項目：改前後示意圖</title>
+<style>
+  :root { --bg:#F4F5F2; --panel:#fff; --ink:#1F2A27; --muted:#55635E; --line:#DCE1DD; --soft:#E3ECE8; --accent:#2E6B5B; --ask:#7A5A00; --askbg:#FBF1DC; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px 16px 48px; background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif; line-height:1.6; }
+  .wrap { max-width:980px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:20px; margin:40px 0 4px; }
+  p.lead { color:var(--muted); margin:0 0 16px; }
+  .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; align-items:start; }
+  .col h3 { font-size:15px; margin:0 0 8px; color:var(--muted); font-weight:500; text-align:center; }
+  .col.after h3 { color:var(--accent); font-weight:700; }
+  .phone { width:270px; min-height:440px; margin:0 auto; border:2px solid #9AA6A1; border-radius:28px; background:var(--bg); overflow:hidden; display:flex; flex-direction:column; font-size:12px; }
+  .before .phone { background:#ECEDEA; }
+  .body { flex:1; padding:8px 12px; display:flex; flex-direction:column; gap:7px; }
+  .appbar { background:var(--panel); border-bottom:1px solid var(--line); height:38px; display:grid; grid-template-columns:34px 1fr 34px; align-items:center; text-align:center; font-weight:700; font-size:13px; }
+  .appbar i { font-style:normal; font-weight:400; font-size:15px; }
+  .tabbar { background:var(--panel); border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(4,1fr); text-align:center; color:var(--muted); padding:8px 0; }
+  .tabbar .on { color:var(--accent); font-weight:700; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+  .card.hl { border:2px solid var(--accent); }
+  .t { font-weight:700; font-size:14px; }
+  .m { color:var(--muted); }
+  .btn { border:1px solid #B9C2BD; background:var(--panel); border-radius:8px; padding:8px; text-align:center; }
+  .btn.p { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  .btn.s { display:inline-block; padding:2px 8px; }
+  .pill { border:1px solid #B9C2BD; background:var(--panel); border-radius:99px; padding:3px 12px; font-weight:700; font-size:15px; }
+  .video { background:#1F2A27; border-radius:8px; color:#fff; display:flex; align-items:center; justify-content:center; margin:6px 0; }
+  .rowx { display:flex; gap:6px; align-items:center; }
+  .bar { height:5px; border-radius:3px; background:#E3E7E4; flex:1; }
+  .bar i { display:block; height:100%; width:30%; background:var(--accent); border-radius:3px; }
+  .four { display:grid; grid-template-columns:34px 1fr 1fr 34px; gap:6px; align-items:start; text-align:center; }
+  .four .m { font-size:10px; }
+  .fixed { background:var(--panel); border-top:1px solid var(--line); padding:8px 10px; }
+  .q { outline:2px dashed var(--ask); outline-offset:1px; background:var(--askbg); }
+  ul.notes { margin:10px auto 0; padding-left:18px; max-width:270px; font-size:14px; }
+  .before ul.notes li { color:var(--ask); }
+  .after ul.notes li { color:var(--accent); }
+  .after ul.notes li.cost { color:#B5473A; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-top:16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>兩個待決定的項目：改前後示意圖</h1>
+  <p class="lead">黃色虛線是會被拿掉的部分。兩項互不相關，可以只改其中一項。</p>
+
+  <h2>1　按鈕下面的小字</h2>
+  <p class="lead">「過幾天再考你」「今天再考一次」是告訴第一次用的人按了會怎樣。改後：第 1 課還看得到，學完第 1 課之後就不再顯示。</p>
+  <div class="pair">
+    <div class="col before"><h3>改前（每一課都有小字）</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>第 5 課　數字（一）</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i></i></div><span class="m">3 / 10</span></div>
+          <div class="card"><div class="rowx"><span class="pill">三 ▾</span><span class="btn s" style="margin-left:auto">速度：正常</span></div>
+            <div class="video" style="height:150px">影片</div></div>
+        </div>
+        <div class="fixed"><div class="four">
+          <div>‹<div class="m">上一個</div></div>
+          <div><div class="btn p">已會</div><div class="m q">過幾天再考你</div></div>
+          <div><div class="btn">再練</div><div class="m q">今天再考一次</div></div>
+          <div>›<div class="m">下一個</div></div></div></div>
+      </div>
+      <ul class="notes"><li>學到第 5 課了，還是每個詞都看到同一句說明</li></ul>
+    </div>
+    <div class="col after"><h3>改後（學完第 1 課就不顯示）</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>第 5 課　數字（一）</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i></i></div><span class="m">3 / 10</span></div>
+          <div class="card"><div class="rowx"><span class="pill">三 ▾</span><span class="btn s" style="margin-left:auto">速度：正常</span></div>
+            <div class="video" style="height:150px">影片</div>
+            <div>伸出三指。</div></div>
+        </div>
+        <div class="fixed"><div class="four" style="align-items:center">
+          <div>‹<div class="m">上一個</div></div>
+          <div class="btn p">已會</div>
+          <div class="btn">再練</div>
+          <div>›<div class="m">下一個</div></div></div></div>
+      </div>
+      <ul class="notes"><li>底部按鈕列矮一行，多露出一行說明</li><li>第 1 課照舊有小字，新手還是看得到</li><li class="cost">代價：隔很久回來用，忘了兩顆的差別時沒有提示</li></ul>
+    </div>
+  </div>
+  <div class="box"><b>我的建議：改。</b>兩顆按鈕的意思字面上就看得懂，小字只對第一次有用。複習頁的小字也一起照這個規則。</div>
+
+  <h2>2　27 堂「階段複習」課</h2>
+  <p class="lead">現在課程列表每 5 課後面插一堂「階段複習」，內容是這 5 課裡比較難的詞再看一次。</p>
+  <div class="pair">
+    <div class="col before"><h3>改前（139 堂課＋27 堂階段複習）</h3>
+      <div class="phone">
+        <div class="appbar"><span></span><span>課程</span><i>≡</i></div>
+        <div class="body">
+          <div class="card"><div class="t">第 3 課　問候和社交用語（一）</div><div class="m">10 個詞</div></div>
+          <div class="card"><div class="t">第 4 課　問候和社交用語（二）</div><div class="m">9 個詞</div></div>
+          <div class="card"><div class="t">第 5 課　數字（一）</div><div class="m">10 個詞</div></div>
+          <div class="card q"><div class="t">階段複習：第 1 到 5 課</div><div class="m">10 個詞</div></div>
+          <div class="card"><div class="t">第 6 課　數字（二）＋數字和數量（一）</div><div class="m">10 個詞</div></div>
+          <div class="card"><div class="t">第 7 課　數字和數量（二）</div><div class="m">8 個詞</div></div>
+        </div>
+        <div class="tabbar"><span>首頁</span><span class="on">課程</span><span>搜尋</span><span>複習</span></div>
+      </div>
+      <ul class="notes"><li>有兩種「複習」：這個，和下面的「複習」分頁，容易搞混</li><li>階段複習裡按「再練」，那些詞同樣會進每天的複習，等於重複安排</li></ul>
+    </div>
+    <div class="col after"><h3>改後（只有 139 堂課）</h3>
+      <div class="phone">
+        <div class="appbar"><span></span><span>課程</span><i>≡</i></div>
+        <div class="body">
+          <div class="card"><div class="t">第 3 課　問候和社交用語（一）</div><div class="m">10 個詞</div></div>
+          <div class="card"><div class="t">第 4 課　問候和社交用語（二）</div><div class="m">9 個詞</div></div>
+          <div class="card"><div class="t">第 5 課　數字（一）</div><div class="m">10 個詞</div></div>
+          <div class="card"><div class="t">第 6 課　數字（二）＋數字和數量（一）</div><div class="m">10 個詞</div></div>
+          <div class="card"><div class="t">第 7 課　數字和數量（二）</div><div class="m">8 個詞</div></div>
+          <div class="card"><div class="t">第 8 課　數字和數量（三）</div><div class="m">8 個詞</div></div>
+        </div>
+        <div class="tabbar"><span>首頁</span><span class="on">課程</span><span>搜尋</span><span>複習</span></div>
+      </div>
+      <ul class="notes"><li>「複習」只剩一個地方：下面的分頁</li><li>課程列表一路都是第幾課，不會中間插別的</li><li>進度不受影響：詞的已會／再練紀錄都還在</li><li class="cost">代價：少了「每 5 課整批回頭看難詞」的固定提醒</li><li class="cost">標成「已會」的難詞，要等排到的日子才會再出現</li></ul>
+    </div>
+  </div>
+  <div class="box"><b>我的建議：拿掉。</b>你想回頭看的時候，已經可以用詞清單跳回去，或在學完畫面按「再看一次這課」；每天的「複習」分頁也會自動把詞排回來。資料檔不刪，只是不顯示，之後想加回來改一行就好。</div>
+</div>
+</body>
+</html>

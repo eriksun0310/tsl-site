@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>複習改成隨機小考：示意圖</title>
+<style>
+  :root { --bg:#F4F5F2; --panel:#fff; --ink:#1F2A27; --muted:#55635E; --line:#DCE1DD; --soft:#E3ECE8; --accent:#2E6B5B; --bad:#B5473A; --badbg:#FBECEA; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px 16px 48px; background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif; line-height:1.6; }
+  .wrap { max-width:1240px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:20px; margin:44px 0 4px; }
+  p.lead { color:var(--muted); margin:0 0 16px; max-width:760px; }
+  .flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; align-items:start; }
+  .col h3 { font-size:15px; margin:0 0 8px; text-align:center; color:var(--accent); }
+  .phone { width:270px; min-height:500px; margin:0 auto; border:2px solid #9AA6A1; border-radius:28px; background:var(--bg); overflow:hidden; display:flex; flex-direction:column; font-size:12px; }
+  .body { flex:1; padding:8px 12px; display:flex; flex-direction:column; gap:7px; }
+  .appbar { background:var(--panel); border-bottom:1px solid var(--line); height:38px; display:grid; grid-template-columns:34px 1fr 34px; align-items:center; text-align:center; font-weight:700; font-size:13px; }
+  .appbar i { font-style:normal; font-weight:400; font-size:15px; }
+  .tabbar { background:var(--panel); border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(4,1fr); text-align:center; color:var(--muted); padding:8px 0; }
+  .tabbar .on { color:var(--accent); font-weight:700; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+  .t { font-weight:700; font-size:14px; }
+  .big { font-weight:700; font-size:26px; text-align:center; }
+  .m { color:var(--muted); }
+  .btn { border:1px solid #B9C2BD; background:var(--panel); border-radius:8px; padding:9px 8px; text-align:center; font-size:13px; }
+  .btn.p { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  .btn.s { display:inline-block; padding:2px 8px; font-size:12px; }
+  .btn.ok { background:var(--soft); border:2px solid var(--accent); color:var(--accent); font-weight:700; }
+  .btn.no { background:var(--badbg); border:2px solid var(--bad); color:var(--bad); font-weight:700; }
+  .btn.dim { opacity:.45; }
+  .video { background:#1F2A27; border-radius:8px; color:#fff; display:flex; align-items:center; justify-content:center; height:130px; }
+  .rowx { display:flex; gap:6px; align-items:center; }
+  .bar { height:5px; border-radius:3px; background:#E3E7E4; flex:1; }
+  .bar i { display:block; height:100%; background:var(--accent); border-radius:3px; }
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .fixed { background:var(--panel); border-top:1px solid var(--line); padding:8px 10px; }
+  input.fake { width:100%; border:1px solid #B9C2BD; border-radius:8px; padding:9px 8px; font:inherit; font-size:14px; background:var(--panel); }
+  .res { display:flex; justify-content:space-between; padding:4px 2px; border-bottom:1px solid var(--line); }
+  ul.notes { margin:10px auto 0; padding-left:18px; max-width:280px; font-size:14px; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-top:20px; max-width:860px; }
+  .box li { margin:4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>複習改成隨機小考：示意圖</h1>
+  <p class="lead">我理解的是：複習要像抽考。從前面 5 課的詞裡隨機抽，播影片，讓你從選項裡選意思，或自己打字回答。對或錯由系統判斷，不用自己按「已會／再練」。下面是照這個想法畫的。</p>
+
+  <h2>一題的流程（選項）</h2>
+  <div class="flow">
+    <div class="col"><h3>① 看影片，選一個</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:20%"></i></div><span class="m">第 3 題，共 10 題</span></div>
+          <div class="video">影片（看不到詞名）</div>
+          <div class="rowx"><span class="t">這是什麼意思？</span><span class="btn s" style="margin-left:auto">速度：正常</span></div>
+          <div class="opts"><div class="btn">你們</div><div class="btn">他們</div><div class="btn">大家</div><div class="btn">我們</div></div>
+          <div class="m" style="text-align:center;margin-top:4px"><u>改用打字回答</u></div>
+        </div>
+      </div>
+      <ul class="notes"><li>4 個選項，位置每次打亂</li><li>錯的選項優先放比法相近的詞，才有考到</li></ul>
+    </div>
+    <div class="col"><h3>② 答對</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:30%"></i></div><span class="m">第 3 題，共 10 題</span></div>
+          <div class="video">影片（繼續重播）</div>
+          <div class="t" style="color:var(--accent)">答對了：他們</div>
+          <div class="opts"><div class="btn dim">你們</div><div class="btn ok">✓ 他們</div><div class="btn dim">大家</div><div class="btn dim">我們</div></div>
+        </div>
+        <div class="fixed"><div class="btn p">下一題</div></div>
+      </div>
+      <ul class="notes"><li>這個詞記成「已會」，照原本規則隔幾天再考</li></ul>
+    </div>
+    <div class="col"><h3>③ 答錯</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:30%"></i></div><span class="m">第 3 題，共 10 題</span></div>
+          <div class="video">影片（繼續重播）</div>
+          <div class="t" style="color:var(--bad)">答錯了，正確是：他們</div>
+          <div class="m">一手食指指向外邊並繞圈。</div>
+          <div class="opts"><div class="btn no">✕ 你們</div><div class="btn ok">✓ 他們</div><div class="btn dim">大家</div><div class="btn dim">我們</div></div>
+        </div>
+        <div class="fixed"><div class="btn p">下一題</div></div>
+      </div>
+      <ul class="notes"><li>同時寫「答錯了」和打叉，不只靠顏色</li><li>影片不停，可以馬上對照正確答案再看一次</li><li>這個詞記成「再練」，今天的複習會再出現</li></ul>
+    </div>
+    <div class="col"><h3>④ 考完</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="card"><div class="m" style="text-align:center">10 題答對</div><div class="big">8 題</div></div>
+          <div class="t">答錯的 2 個</div>
+          <div class="card"><div class="res"><span>他們</span><span class="m">你選：你們</span></div><div class="res" style="border:0"><span>對不起</span><span class="m">你選：沒關係</span></div></div>
+          <div class="btn p">再考一次答錯的</div>
+          <div class="btn">繼續第 6 課</div>
+        </div>
+      </div>
+      <ul class="notes"><li>全對時主按鈕變成「繼續第 6 課」</li><li>每次進來抽的 10 題都不一樣</li></ul>
+    </div>
+  </div>
+
+  <h2>打字回答（題目下面點「改用打字回答」）</h2>
+  <div class="flow">
+    <div class="col"><h3>打字作答</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:20%"></i></div><span class="m">第 3 題，共 10 題</span></div>
+          <div class="video">影片（看不到詞名）</div>
+          <div class="rowx"><span class="t">這是什麼意思？</span><span class="btn s" style="margin-left:auto">速度：正常</span></div>
+          <input class="fake" disabled placeholder="輸入中文">
+          <div class="rowx"><div class="btn p" style="flex:1">送出</div><div class="btn" style="flex:1">不知道，看答案</div></div>
+          <div class="m" style="text-align:center;margin-top:4px"><u>改回選項</u></div>
+        </div>
+      </div>
+      <ul class="notes"><li>比選項難，沒有提示可以猜</li><li>「不知道，看答案」算答錯</li><li>選了打字，之後每題都是打字，直到你切回來</li></ul>
+    </div>
+    <div class="col"><h3>怎麼算對</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="video">影片</div>
+          <div class="t" style="color:var(--accent)">答對了：謝謝／感謝</div>
+          <input class="fake" disabled value="感謝">
+          <div class="m">這個詞辭典寫「謝謝／感謝」，打其中一個就算對。</div>
+        </div>
+        <div class="fixed"><div class="btn p">下一題</div></div>
+      </div>
+      <ul class="notes"><li>有斜線的詞，打任何一個都對</li><li>前後多打空白不影響</li><li>數字打「8」或「八」都對</li><li>意思對但字不同（例如「感恩」）會被判錯，這點打字模式避不掉</li></ul>
+    </div>
+  </div>
+
+  <div class="box">
+    <b>需要你確認的四件事</b>（我畫的是我建議的做法）
+    <ul>
+      <li><b>預設用選項，打字是切換的。</b>手機上點選項最快；想挑戰再切打字。</li>
+      <li><b>對錯由系統記。</b>答對記「已會」、答錯記「再練」，不用再自己按那兩顆。上課頁（第一次學新詞）維持自己按「已會／再練」，因為那時是在學不是在考。</li>
+      <li><b>10 題怎麼抽：</b>從前面 5 課的詞裡隨機抽，但你答錯過或按過「再練」的詞比較容易被抽到。不是完全平均的隨機。</li>
+      <li><b>每天的「複習」分頁也改成同一種小考嗎？</b>我建議要，這樣全站的複習只有一種玩法。沒有到期詞時，那裡會有一顆「隨機小考 10 題」，從所有學過的詞裡抽。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

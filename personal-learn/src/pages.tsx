@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { lessons, lessonById, wordById, words, topics, searchWords } from './data'
 import { useProgress, dueIds, answerReview, resetAll, exportJson, importJson } from './store'
+import { quizTitle } from './quiz-page'
 import { Icon, WordCard, Video, AnswerButtons, SpeedButton } from './ui'
 
 const href = (h: string) => { location.hash = h }
@@ -46,11 +47,13 @@ export function Home() {
 function LessonItem({ id, current }: { id: string; current?: boolean }) {
   const st = useProgress()
   const l = lessonById[id]
+  // 小考每次重新抽題，沒有「做到哪」可言，只寫題數
+  if (l.kind === 'review') return (<a className="item" href={`#/lesson/${l.id}`}><div className="t">{quizTitle(l.title)}</div><div className="note">隨機抽 10 題</div></a>)
   const known = l.words.filter((w) => st[w]?.status === 'known').length
   const marked = l.words.some((w) => st[w])
   return (
     <a className={'item' + (current ? ' current' : '')} href={`#/lesson/${l.id}`}>
-      <div className="t">{l.kind === 'review' ? l.title : `第 ${l.no} 課　${l.title}`}</div>
+      <div className="t">第 {l.no} 課　{l.title}</div>
       {known === l.words.length && <span className="chip"><Icon n="check" />完成</span>}
       <div className="note">{marked ? `已會 ${known}／${l.words.length}` : `${l.words.length} 個詞`}</div>
       {marked && <div className="bar"><i style={{ width: `${(known / l.words.length) * 100}%` }} /></div>}
@@ -65,7 +68,7 @@ const LessonGrid = ({ items, currentId }: { items: typeof lessons; currentId?: s
 )
 
 function LessonFold({ label, items }: { label: string; items: typeof lessons }) {
-  // 課數不含階段複習
+  // 課數不含小考
   const n = items.filter((l) => l.kind === 'lesson').length
   return (
     <details className="fold">
@@ -123,7 +126,7 @@ export function LessonPage({ id }: { id: string }) {
   }
   return (
     <>
-      <p className="note crumb"><a href="#/lessons">課程</a> / {l.kind === 'review' ? '階段複習' : `第 ${l.no} 課`}</p>
+      <p className="note crumb"><a href="#/lessons">課程</a> / 第 {l.no} 課</p>
       <h1 className="pagetitle">{l.title}</h1>
       <div className="block prog">
         <div className="long">{done ? `${l.words.length} 個都看過了` : `第 ${i + 1} 個，共 ${l.words.length} 個・已標記 ${marked} 個`}</div>
@@ -132,7 +135,7 @@ export function LessonPage({ id }: { id: string }) {
           <i style={{ width: `${(marked / l.words.length) * 100}%` }} />
         </div>
       </div>
-      <p className="note crumb">{l.kind === 'review' ? '這幾課裡比較難的詞，再看一次。' : `${l.words.length} 個詞，其中 ${l.words.length - two} 個單手、${two} 個雙手。`}</p>
+      <p className="note crumb">{l.words.length} 個詞，其中 {l.words.length - two} 個單手、{two} 個雙手。</p>
       <div className="tabs block desk" role="tablist">
         {l.words.map((id2, k) => {
           const s = st[id2]?.status
@@ -153,7 +156,7 @@ export function LessonPage({ id }: { id: string }) {
             <div className="row">
               {count('practice') > 0 && <a className="btn primary" href="#/review"><Icon n="repeat" />複習再練的 {count('practice')} 個</a>}
               {nxt
-                ? <a className={'btn' + (count('practice') > 0 ? '' : ' primary')} href={`#/lesson/${nxt.id}`}>下一課<Icon n="right" /></a>
+                ? <a className={'btn' + (count('practice') > 0 ? '' : ' primary')} href={`#/lesson/${nxt.id}`}>{nxt.kind === 'review' ? '小考' : '下一課'}<Icon n="right" /></a>
                 : <a className={'btn' + (count('practice') > 0 ? '' : ' primary')} href="#/lessons">回課程列表</a>}
               <button className={count('practice') > 0 ? 'linkbtn' : 'btn'} onClick={() => { go(0); setScrollTick((n) => n + 1) }}><Icon n="retry" />再看一次這課</button>
             </div>

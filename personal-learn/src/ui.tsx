@@ -17,6 +17,7 @@ const P: Record<string, string> = {
   copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
   sliders: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5',
   down: 'M5 9l7 7 7-7',
+  x: 'M6 6l12 12M18 6L6 18',
   eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z',
 }
 export const Icon = ({ n }: { n: string }) => (<svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={P[n]} /></svg>)
@@ -30,7 +31,8 @@ export function SpeedButton({ rate, onChange }: { rate: number; onChange: (r: nu
 }
 
 /** 嵌入辭典原本的影片網址（不下載、不轉存），固定重複播放。失敗就顯示前往辭典。 */
-export function Video({ w, autoKey, rate }: { w: Word; autoKey?: string; rate: number }) {
+/** plain：不顯示瀏覽器的播放列（小考同時放兩支影片時用） */
+export function Video({ w, autoKey, rate, plain }: { w: Word; autoKey?: string; rate: number; plain?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [failKey, setFailKey] = useState('')
   const vk = w.id + (autoKey ?? '')
@@ -41,7 +43,7 @@ export function Video({ w, autoKey, rate }: { w: Word; autoKey?: string; rate: n
   }
   return (
     <div className="video">
-      <video key={vk} ref={ref} src={w.videoUrl} controls loop autoPlay muted playsInline preload="auto"
+      <video key={vk} ref={ref} src={w.videoUrl} controls={!plain} loop autoPlay muted playsInline preload="auto"
         onError={() => setFailKey(vk)}
         onLoadedMetadata={(e) => { e.currentTarget.playbackRate = rate }} />
     </div>
