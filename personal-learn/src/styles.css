@@ -237,7 +237,27 @@ svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-wid
 .wrongli .d { min-width: 0; }
 .wrongli svg { flex: none; }
 .wrongli .g { color: var(--accent); text-decoration: underline; }
+.matchgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+.vcard { display: grid; gap: var(--s1); padding: var(--s1); border: 2px solid var(--line); border-radius: var(--r); background: var(--panel); color: var(--ink); font: inherit; text-align: center; cursor: pointer; align-content: start; min-height: 0; }
+.vcard > span { display: grid; justify-items: center; min-height: 1.6em; }
+.vcard b { display: inline-flex; align-items: center; gap: var(--s1); }
+.vcard.sel, .btn.opt.sel { border: 2px solid var(--accent); background: var(--soft); }
+.vcard.ok { border-color: var(--accent); background: var(--soft); color: var(--accent); }
+.vcard.no { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+.vcard .note, .btn.opt .note { font-weight: 400; color: var(--muted); }
+.zoom { position: fixed; inset: 0; z-index: 30; display: grid; align-content: center; gap: var(--s4); padding: var(--s4); background: var(--video-bg); justify-items: center; }
+.zoom .video { width: 100%; max-width: 720px; }
+.dots { display: flex; gap: var(--s2); justify-content: center; }
+.dots span { width: var(--s6); height: var(--s6); border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; background: var(--panel); }
+.dots span.on { background: var(--accent); border-color: var(--accent); color: var(--panel); font-weight: 700; }
+.slots { display: grid; gap: var(--s2); }
+.slot { display: grid; grid-template-columns: var(--s5) minmax(0, 1fr); gap: var(--s2); align-items: center; }
+.slot > b { text-align: center; }
+.slot .btn.opt { display: flex; gap: var(--s2); justify-content: center; align-items: center; flex-wrap: wrap; }
+.btn.opt.empty { border-style: dashed; color: var(--muted); cursor: default; }
+.preload { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
 @media (max-width: 719px) {
+  .matchgrid .video { aspect-ratio: auto; height: 15vh; }
   .quizcard .answerbar:empty { display: none; }
   .picks { grid-template-columns: 1fr; gap: var(--s2); }
   .picks .video { aspect-ratio: auto; height: 24vh; }

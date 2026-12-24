@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小考新增兩種題型：配對、連考（示意圖）</title>
+<style>
+  :root { --bg:#F4F5F2; --panel:#fff; --ink:#1F2A27; --muted:#55635E; --line:#DCE1DD; --soft:#E3ECE8; --accent:#2E6B5B; --bad:#B5473A; --badbg:#FBECEA; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px 16px 48px; background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif; line-height:1.6; }
+  .wrap { max-width:1240px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:20px; margin:44px 0 4px; }
+  p.lead { color:var(--muted); margin:0 0 16px; max-width:780px; }
+  .flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; align-items:start; }
+  .col h3 { font-size:15px; margin:0 0 8px; text-align:center; color:var(--accent); }
+  .phone { width:270px; min-height:500px; margin:0 auto; border:2px solid #9AA6A1; border-radius:28px; background:var(--bg); overflow:hidden; display:flex; flex-direction:column; font-size:12px; }
+  .body { flex:1; padding:8px 12px; display:flex; flex-direction:column; gap:7px; }
+  .appbar { background:var(--panel); border-bottom:1px solid var(--line); height:38px; display:grid; grid-template-columns:34px 1fr 34px; align-items:center; text-align:center; font-weight:700; font-size:13px; }
+  .appbar i { font-style:normal; font-weight:400; font-size:15px; }
+  .t { font-weight:700; font-size:14px; }
+  .m { color:var(--muted); }
+  .btn { border:1px solid #B9C2BD; background:var(--panel); border-radius:8px; padding:9px 8px; text-align:center; font-size:13px; }
+  .btn.p { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  .btn.ok { background:var(--soft); border:2px solid var(--accent); color:var(--accent); font-weight:700; }
+  .btn.no { background:var(--badbg); border:2px solid var(--bad); color:var(--bad); font-weight:700; }
+  .btn.sel { border:2px solid var(--accent); font-weight:700; }
+  .btn.dim { opacity:.45; }
+  .video { background:#1F2A27; border-radius:8px; color:#fff; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .rowx { display:flex; gap:6px; align-items:center; }
+  .bar { height:5px; border-radius:3px; background:#E3E7E4; flex:1; }
+  .bar i { display:block; height:100%; background:var(--accent); border-radius:3px; }
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .vc { border:2px solid var(--line); border-radius:10px; background:var(--panel); padding:4px; text-align:center; display:grid; gap:2px; }
+  .vc .video { height:84px; }
+  .vc.sel { border-color:var(--accent); background:var(--soft); }
+  .vc.ok { border-color:var(--accent); background:var(--soft); }
+  .vc.no { border-color:var(--bad); background:var(--badbg); }
+  .fixed { background:var(--panel); border-top:1px solid var(--line); padding:8px 10px; }
+  .dots { display:flex; gap:6px; justify-content:center; }
+  .dots span { width:26px; height:26px; border-radius:50%; border:1px solid #B9C2BD; display:flex; align-items:center; justify-content:center; background:var(--panel); }
+  .dots span.on { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:700; }
+  .slot { display:grid; grid-template-columns:22px 1fr; gap:6px; align-items:center; }
+  .slot b { text-align:center; }
+  ul.notes { margin:10px auto 0; padding-left:18px; max-width:280px; font-size:14px; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-top:20px; max-width:860px; }
+  .box li { margin:4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>小考新增兩種題型：配對、連考</h1>
+  <p class="lead">加在現有三種題型（看影片選意思、分辨相近的詞、自己比比看）之外。每次小考 10 題裡，配對 1 題、連考 1 題，其餘 8 題照舊。</p>
+
+  <h2>題型四　配對</h2>
+  <p class="lead">4 支影片、4 個中文，把它們一一配起來。手機上影片排成 2×2，先點影片、再點中文。</p>
+  <div class="flow">
+    <div class="col"><h3>① 點一支影片</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:30%"></i></div><span class="m">第 4 題，共 10 題</span></div>
+          <div class="t">把影片和意思配起來</div>
+          <div class="g2">
+            <div class="vc sel"><div class="video">影片 1</div><b>1　選取中</b></div>
+            <div class="vc"><div class="video">影片 2</div><span class="m">2</span></div>
+            <div class="vc"><div class="video">影片 3</div><span class="m">3</span></div>
+            <div class="vc"><div class="video">影片 4</div><span class="m">4</span></div>
+          </div>
+          <div class="m">影片 1 是哪一個？</div>
+          <div class="g2"><div class="btn">謝謝</div><div class="btn">對不起</div><div class="btn">再見</div><div class="btn">歡迎</div></div>
+        </div>
+      </div>
+      <ul class="notes"><li>4 支影片同時重播，沒有聲音、沒有字</li><li>影片比其他題型小，看不清楚可以點影片放大</li></ul>
+    </div>
+    <div class="col"><h3>② 配到一半</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:30%"></i></div><span class="m">第 4 題，共 10 題</span></div>
+          <div class="t">把影片和意思配起來</div>
+          <div class="g2">
+            <div class="vc"><div class="video">影片 1</div><b>1　再見</b></div>
+            <div class="vc"><div class="video">影片 2</div><b>2　謝謝</b></div>
+            <div class="vc sel"><div class="video">影片 3</div><b>3　選取中</b></div>
+            <div class="vc"><div class="video">影片 4</div><span class="m">4</span></div>
+          </div>
+          <div class="m">影片 3 是哪一個？</div>
+          <div class="g2"><div class="btn dim">謝謝</div><div class="btn">對不起</div><div class="btn dim">再見</div><div class="btn">歡迎</div></div>
+        </div>
+        <div class="fixed"><div class="btn dim">4 個都配好才能送出</div></div>
+      </div>
+      <ul class="notes"><li>配過的中文變淡；想改，再點那支影片重選</li><li>配的當下不告訴你對錯，全部配完才對答案</li></ul>
+    </div>
+    <div class="col"><h3>③ 送出後</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:40%"></i></div><span class="m">第 4 題，共 10 題</span></div>
+          <div class="t" style="color:var(--bad)">配對了 2 個，錯 2 個</div>
+          <div class="g2">
+            <div class="vc no"><div class="video">影片 1</div><b>✕ 對不起</b><span class="m">你配成：再見</span></div>
+            <div class="vc ok"><div class="video">影片 2</div><b>✓ 謝謝</b></div>
+            <div class="vc ok"><div class="video">影片 3</div><b>✓ 歡迎</b></div>
+            <div class="vc no"><div class="video">影片 4</div><b>✕ 再見</b><span class="m">你配成：對不起</span></div>
+          </div>
+        </div>
+        <div class="fixed"><div class="btn p">下一題</div></div>
+      </div>
+      <ul class="notes"><li>每支影片下面標出正確的詞</li><li>4 個全對，這一題才算答對</li></ul>
+    </div>
+  </div>
+
+  <h2>題型五　連考（連續看 3 支再作答）</h2>
+  <p class="lead">連續播 3 支影片，每支只播一次，全部播完才能作答。練短時間記住好幾個手勢。</p>
+  <div class="flow">
+    <div class="col"><h3>① 準備</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:60%"></i></div><span class="m">第 7 題，共 10 題</span></div>
+          <div class="t">連續看 3 支影片</div>
+          <div class="video" style="height:130px;background:var(--soft);color:var(--accent);border:1px dashed var(--accent)">會連續播 3 支，每支播一次。<br>全部看完再回答。</div>
+        </div>
+        <div class="fixed"><div class="btn p">開始播放</div></div>
+      </div>
+      <ul class="notes"><li>你按了才開始，不會突然播</li></ul>
+    </div>
+    <div class="col"><h3>② 播放中</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:60%"></i></div><span class="m">第 7 題，共 10 題</span></div>
+          <div class="dots"><span>1</span><span class="on">2</span><span>3</span></div>
+          <div class="video" style="height:150px">第 2 支（只播一次）</div>
+          <div class="m" style="text-align:center">播放中，不能暫停、不能調速度</div>
+        </div>
+      </div>
+      <ul class="notes"><li>一支播完自動接下一支，中間停一下</li><li>上面的 1 2 3 讓你知道現在是第幾支</li></ul>
+    </div>
+    <div class="col"><h3>③ 作答</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:60%"></i></div><span class="m">第 7 題，共 10 題</span></div>
+          <div class="t">剛剛 3 支，照順序是什麼？</div>
+          <div class="slot"><b>1</b><div class="btn sel">你們</div></div>
+          <div class="slot"><b>2</b><div class="btn" style="border-style:dashed;color:var(--muted)">點下面的詞填進來</div></div>
+          <div class="slot"><b>3</b><div class="btn" style="border-style:dashed;color:var(--muted)">　</div></div>
+          <div class="g2"><div class="btn dim">你們</div><div class="btn">老師</div><div class="btn">朋友</div><div class="btn">名字</div><div class="btn">是</div><div class="btn">好</div></div>
+          <div class="m" style="text-align:center"><u>再看一次（這題算答錯）</u></div>
+        </div>
+        <div class="fixed"><div class="btn dim">3 格都填才能送出</div></div>
+      </div>
+      <ul class="notes"><li>6 個詞裡選 3 個，照播放順序填</li><li>填錯了點那一格可以清掉重填</li></ul>
+    </div>
+    <div class="col"><h3>④ 送出後</h3>
+      <div class="phone">
+        <div class="appbar"><i>‹</i><span>小考：第 1 到 5 課</span><span></span></div>
+        <div class="body">
+          <div class="rowx"><div class="bar"><i style="width:70%"></i></div><span class="m">第 7 題，共 10 題</span></div>
+          <div class="t" style="color:var(--bad)">對 2 個，錯 1 個</div>
+          <div class="slot"><b>1</b><div class="btn ok">✓ 你們</div></div>
+          <div class="slot"><b>2</b><div class="btn no">✕ 名字　<span style="font-weight:400">你填：朋友</span></div></div>
+          <div class="slot"><b>3</b><div class="btn ok">✓ 是</div></div>
+          <div class="video" style="height:110px">第 2 支「名字」重播</div>
+          <div class="m" style="text-align:center">點上面任何一格，可以再看那一支</div>
+        </div>
+        <div class="fixed"><div class="btn p">下一題</div></div>
+      </div>
+      <ul class="notes"><li>錯的那支自動重播給你看</li><li>3 個全對、順序也對，這一題才算答對</li></ul>
+    </div>
+  </div>
+
+  <div class="box">
+    <b>這兩種題型的規則</b>
+    <ul>
+      <li>10 題裡配對 1 題、連考 1 題。一題算一分，要全部對才得分。</li>
+      <li>一題裡有好幾個詞，進度是一個詞一個詞記：配對了的詞記「已會」，配錯的記「再練」。</li>
+      <li>成績畫面「答錯的」清單裡，列的是錯的那幾個詞（不是整題），一樣可以點進去看。</li>
+      <li>答錯再考一次的那一輪，配對和連考錯的詞改用「看影片選意思」重考，不會整題再來一次。</li>
+      <li>配對的 4 個詞會避開影片完全一樣的同義詞，免得沒辦法分辨。</li>
+    </ul>
+    <b>要先跟你說的兩件事</b>
+    <ul>
+      <li>配對在手機上每支影片大約只有螢幕一半寬，動作小的詞可能看不清楚，所以加了「點影片放大」。你在 iPhone 上試過覺得太小的話，可以改成 3 支。</li>
+      <li>連考的影片來自辭典網站，一支接一支播時，網路慢會在中間等載入。我會先把 3 支都載好才讓你按「開始播放」。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

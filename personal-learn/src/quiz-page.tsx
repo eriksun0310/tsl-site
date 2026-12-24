@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
+import type { Word } from './data'
 import { lessons, lessonById, wordById } from './data'
 import { mark, useProgress } from './store'
 import { Icon, Video, SpeedButton } from './ui'
-import { quizPool, buildQuiz, reshuffle, typedOk, type Question } from './quiz'
+import { quizPool, buildQuiz, retryQuestions, typedOk, type Question } from './quiz'
 
-/** 一題的作答結果；note 是成績畫面上「你選成什麼」那一行 */
+/** 一個詞的作答結果；note 是成績畫面上「你選成什麼」那一行 */
 type Result = { id: string; ok: boolean; note: string }
 type Answer = { ok: boolean; chosen?: string }
 const RESULT_KEY = 'tsl-quiz-result', RETURN_KEY = 'tsl-quiz-return'
@@ -12,12 +13,145 @@ const RESULT_KEY = 'tsl-quiz-result', RETURN_KEY = 'tsl-quiz-return'
 /** 階段複習在畫面上叫「小考」 */
 export const quizTitle = (title: string) => title.replace('階段複習', '小考')
 
-function loadResult(id: string): Result[] | null {
+type Saved = { score: number; total: number; wrong: Result[] }
+function loadResult(id: string): Saved | null {
   try {
     if (sessionStorage.getItem(RETURN_KEY) !== id) return null
     const v = JSON.parse(sessionStorage.getItem(RESULT_KEY) ?? 'null')
-    return v && v.lesson === id && Array.isArray(v.results) ? v.results : null
+    return v && v.lesson === id && Array.isArray(v.wrong) ? v : null
   } catch { return null }
+}
+const g = (id: string) => wordById[id].gloss
+
+/** 配對：4 支影片配 4 個中文，全部配完才對答案 */
+function MatchQ({ q, onDone }: { q: Question; onDone: (ok: boolean, rs: Result[]) => void }) {
+  const [pairs, setPairs] = useState<Record<string, string>>({})
+  const [sel, setSel] = useState<string | null>(q.ids[0])
+  const [sent, setSent] = useState(false)
+  const [zoom, setZoom] = useState<Word | null>(null)
+  const full = q.ids.every((v) => pairs[v])
+  const used = new Set(Object.values(pairs))
+  const choose = (o: string) => {
+    if (!sel) return
+    const p = Object.fromEntries(Object.entries(pairs).filter(([, x]) => x !== o))
+    p[sel] = o
+    setPairs(p); setSel(q.ids.find((v) => !p[v]) ?? null)
+  }
+  const send = () => {
+    const rs = q.ids.map((v) => ({ id: v, ok: pairs[v] === v, note: pairs[v] === v ? '' : `配對：你配成 ${g(pairs[v])}` }))
+    setSent(true); setSel(null); onDone(rs.every((r) => r.ok), rs)
+  }
+  const right = q.ids.filter((v) => pairs[v] === v).length
+  return (
+    <>
+      {sent
+        ? <div className={'verdict ' + (right === 4 ? 'good' : 'bad')} role="status"><Icon n={right === 4 ? 'check' : 'x'} />{right === 4 ? '4 個都配對了' : `配對了 ${right} 個，錯 ${4 - right} 個`}</div>
+        : <b>把影片和意思配起來</b>}
+      <div className="matchgrid">
+        {q.ids.map((v, n) => (
+          <button key={v} type="button" className={'vcard' + (sent ? (pairs[v] === v ? ' ok' : ' no') : sel === v ? ' sel' : '')}
+            aria-label={`影片 ${n + 1}`} onClick={() => (sent || sel === v ? setZoom(wordById[v]) : setSel(v))}>
+            <Video w={wordById[v]} autoKey="m" rate={1} plain />
+            {sent
+              ? <span><b><Icon n={pairs[v] === v ? 'check' : 'x'} />{g(v)}</b>{pairs[v] !== v && <span className="note">你配成：{g(pairs[v])}</span>}</span>
+              : <span>{n + 1}　{pairs[v] ? <b>{g(pairs[v])}</b> : sel === v ? '選取中' : ''}</span>}
+          </button>
+        ))}
+      </div>
+      {!sent && (
+        <>
+          <div className="note">{sel ? `影片 ${q.ids.indexOf(sel) + 1} 是哪一個？再點一次影片可以放大。` : '想改就點那支影片重選。'}</div>
+          <div className="opts">
+            {q.options.map((o) => (<button key={o} type="button" className={'btn opt' + (used.has(o) ? ' dim' : '')} disabled={!sel} onClick={() => choose(o)}>{g(o)}</button>))}
+          </div>
+          <div className="answerbar"><button className="btn primary big wide" disabled={!full} onClick={send}>{full ? '送出' : '4 個都配好才能送出'}</button></div>
+        </>
+      )}
+      {zoom && (
+        <div className="zoom" role="dialog" aria-label="放大影片" onClick={() => setZoom(null)}>
+          <Video w={zoom} autoKey="z" rate={1} plain />
+          <button type="button" className="btn">關閉</button>
+        </div>
+      )}
+    </>
+  )
+}
+
+/** 連考：連續播 3 支、每支一次，全部播完才照順序作答 */
+function SeqQ({ q, onDone }: { q: Question; onDone: (ok: boolean, rs: Result[]) => void }) {
+  const [stage, setStage] = useState<'ready' | 'play' | 'answer' | 'sent'>('ready')
+  const [i, setI] = useState(0)
+  const [loaded, setLoaded] = useState<string[]>([])
+  const [waited, setWaited] = useState(false) // 等太久就不等了，照樣可以開始
+  const [slots, setSlots] = useState<(string | null)[]>([null, null, null])
+  const [peeked, setPeeked] = useState(false)
+  const [view, setView] = useState<number | null>(null)
+  useEffect(() => { const t = setTimeout(() => setWaited(true), 6000); return () => clearTimeout(t) }, [])
+  const ready = waited || q.ids.every((v) => loaded.includes(v))
+  const got = (v: string) => setLoaded((l) => (l.includes(v) ? l : [...l, v]))
+  const advance = () => setTimeout(() => { if (i < 2) setI(i + 1); else setStage('answer') }, 600)
+  const full = slots.every(Boolean)
+  const fill = (o: string) => { const n = slots.indexOf(null); if (n >= 0) setSlots(slots.map((x, m) => (m === n ? o : x))) }
+  const send = () => {
+    const rs = q.ids.map((v, n) => ({ id: v, ok: slots[n] === v, note: slots[n] === v ? '' : `連考：你填成 ${g(slots[n]!)}` }))
+    const bad = rs.findIndex((r) => !r.ok)
+    setView(bad >= 0 ? bad : null); setStage('sent'); onDone(!peeked && bad < 0, rs)
+  }
+  const right = q.ids.filter((v, n) => slots[n] === v).length
+  return (
+    <>
+      {(stage === 'ready' || stage === 'play') && (
+        <div className="preload" aria-hidden="true">
+          {q.ids.map((v) => (<video key={v} src={wordById[v].videoUrl ?? undefined} preload="auto" muted playsInline onCanPlayThrough={() => got(v)} onError={() => got(v)} />))}
+        </div>
+      )}
+      {stage === 'ready' && (
+        <>
+          <b>連續看 3 支影片</b>
+          <div className="hole">會連續播 3 支，每支播一次。全部看完再回答。</div>
+          <div className="answerbar"><button className="btn primary big wide" disabled={!ready} onClick={() => { setI(0); setStage('play') }}>{ready ? <><Icon n="play" />開始播放</> : '影片載入中'}</button></div>
+        </>
+      )}
+      {stage === 'play' && (
+        <>
+          <div className="dots" role="status" aria-label={`第 ${i + 1} 支，共 3 支`}>{[0, 1, 2].map((n) => <span key={n} className={n === i ? 'on' : ''}>{n + 1}</span>)}</div>
+          <div className="video"><video key={i} src={wordById[q.ids[i]].videoUrl ?? undefined} autoPlay muted playsInline onEnded={advance} onError={advance} /></div>
+          <div className="note center">播放中，每支只播一次</div>
+        </>
+      )}
+      {(stage === 'answer' || stage === 'sent') && (
+        <>
+          {stage === 'sent'
+            ? <div className={'verdict ' + (right === 3 ? 'good' : 'bad')} role="status"><Icon n={right === 3 ? 'check' : 'x'} />{right === 3 ? '3 個都對了' : `對 ${right} 個，錯 ${3 - right} 個`}{peeked && '（看了第二次，這題不算分）'}</div>
+            : <b>剛剛 3 支，照順序是什麼？</b>}
+          <div className="slots">
+            {q.ids.map((v, n) => (
+              <div key={n} className="slot">
+                <b>{n + 1}</b>
+                {stage === 'sent'
+                  ? <button type="button" className={'btn opt ' + (slots[n] === v ? 'ok' : 'no')} onClick={() => setView(n)}><Icon n={slots[n] === v ? 'check' : 'x'} />{g(v)}{slots[n] !== v && <span className="note">你填：{g(slots[n]!)}</span>}</button>
+                  : slots[n]
+                    ? <button type="button" className="btn opt sel" aria-label={`第 ${n + 1} 格：${g(slots[n]!)}，點一下清掉`} onClick={() => setSlots(slots.map((x, m) => (m === n ? null : x)))}>{g(slots[n]!)}</button>
+                    : <div className="btn opt empty">{n === slots.indexOf(null) ? '點下面的詞填進來' : ''}</div>}
+              </div>
+            ))}
+          </div>
+          {stage === 'answer' && (
+            <>
+              <div className="opts">
+                {q.options.map((o) => (<button key={o} type="button" className={'btn opt' + (slots.includes(o) ? ' dim' : '')} disabled={slots.includes(o) || full} onClick={() => fill(o)}>{g(o)}</button>))}
+              </div>
+              <button className="linkbtn center" onClick={() => { setPeeked(true); setI(0); setStage('play') }}>再看一次（這題算答錯）</button>
+              <div className="answerbar"><button className="btn primary big wide" disabled={!full} onClick={send}>{full ? '送出' : '3 格都填才能送出'}</button></div>
+            </>
+          )}
+          {stage === 'sent' && (view === null
+            ? <div className="note center">點上面任何一格，可以再看那一支</div>
+            : <><Video w={wordById[q.ids[view]]} autoKey={`s${view}`} rate={1} plain /><div className="note center">第 {view + 1} 支「{g(q.ids[view])}」，點別格可以換一支看</div></>)}
+        </>
+      )}
+    </>
+  )
 }
 
 export function QuizPage({ id }: { id: string }) {
@@ -29,7 +163,10 @@ export function QuizPage({ id }: { id: string }) {
   const [phase, setPhase] = useState<'main' | 'retry' | 'done'>(saved ? 'done' : 'main')
   const [qs, setQs] = useState<Question[]>(() => (saved ? [] : make()))
   const [k, setK] = useState(0)
-  const [results, setResults] = useState<Result[]>(saved ?? [])
+  const [results, setResults] = useState<Result[]>(saved?.wrong ?? []) // 一個詞一筆
+  const [score, setScore] = useState(saved?.score ?? 0) // 一題一分
+  const [full, setFull] = useState(saved?.total ?? qs.length)
+  const [answered, setAnswered] = useState(false)
   const [ans, setAns] = useState<Answer | null>(null)
   const [shown, setShown] = useState(false) // 自己比比看：已經按「看答案」
   const [typing, setTyping] = useState(false)
@@ -38,7 +175,7 @@ export function QuizPage({ id }: { id: string }) {
   useEffect(() => { sessionStorage.removeItem(RETURN_KEY) }, [])
   if (!l) return <p>找不到這堂小考。<a href="#/lessons">回課程列表</a></p>
 
-  const restart = () => { setQs(make()); setK(0); setResults([]); setAns(null); setShown(false); setText(''); setPhase('main'); window.scrollTo(0, 0) }
+  const restart = () => { const n = make(); setQs(n); setFull(n.length); setScore(0); setAnswered(false); setK(0); setResults([]); setAns(null); setShown(false); setText(''); setPhase('main'); window.scrollTo(0, 0) }
   const nxt = lessons[lessons.indexOf(l) + 1]
 
   if (phase === 'done') {
@@ -49,10 +186,10 @@ export function QuizPage({ id }: { id: string }) {
     return (
       <>
         <h1 className="pagetitle">{quizTitle(l.title)}</h1>
-        <div className="panel score"><div className="note">答對</div><div className="num">{results.length - wrong.length} / {results.length}</div></div>
+        <div className="panel score"><div className="note">答對</div><div className="num">{score} / {full}</div></div>
         {wrong.length > 0 ? (
           <>
-            <h2>答錯的 {wrong.length} 題（點一下看這個詞）</h2>
+            <h2>答錯的 {wrong.length} 個詞（點一下看這個詞）</h2>
             <div className="list">
               {wrong.map((r) => (
                 <a key={r.id} className="li wrongli" href={`#/word/${r.id}`} onClick={() => sessionStorage.setItem(RETURN_KEY, id)}>
@@ -63,7 +200,7 @@ export function QuizPage({ id }: { id: string }) {
           </>
         ) : <p>全部答對。</p>}
         <div className="stack block">
-          {wrong.length > 0 && <button className="btn primary big wide" onClick={restart}><Icon n="retry" />再考一次（重新抽 {results.length} 題）</button>}
+          {wrong.length > 0 && <button className="btn primary big wide" onClick={restart}><Icon n="retry" />再考一次（重新抽 {full} 題）</button>}
           {go}
           {wrong.length === 0 && <button className="linkbtn" onClick={restart}>再考一次</button>}
         </div>
@@ -74,24 +211,27 @@ export function QuizPage({ id }: { id: string }) {
   const q = qs[k]
   const w = wordById[q.id]
   const total = qs.length
-  const finish = (all: Result[]) => {
-    sessionStorage.setItem(RESULT_KEY, JSON.stringify({ lesson: id, results: all }))
+  const finish = () => {
+    sessionStorage.setItem(RESULT_KEY, JSON.stringify({ lesson: id, score, total: full, wrong: results.filter((r) => !r.ok) }))
     setPhase('done'); window.scrollTo(0, 0)
   }
-  const answer = (ok: boolean, note: string, chosen?: string) => {
-    setAns({ ok, chosen })
+  /** 一題作答完：ok 是這一題有沒有得分，rs 是這一題裡每個詞的對錯 */
+  const record = (ok: boolean, rs: Result[]) => {
+    setAnswered(true)
     if (phase !== 'main') return // 再考一次錯的那一輪不算分、不改進度
-    mark(q.id, ok)
-    setResults((r) => [...r, { id: q.id, ok, note }])
+    for (const r of rs) mark(r.id, r.ok)
+    setResults((all) => [...all, ...rs])
+    if (ok) setScore((n) => n + 1)
   }
+  const answer = (ok: boolean, note: string, chosen?: string) => { setAns({ ok, chosen }); record(ok, [{ id: q.id, ok, note }]) }
   const next = () => {
-    setAns(null); setShown(false); setText('')
+    setAns(null); setShown(false); setText(''); setAnswered(false)
     if (k + 1 < total) { setK(k + 1); window.scrollTo(0, 0); return }
     if (phase === 'main') {
       const missed = new Set(results.filter((r) => !r.ok).map((r) => r.id))
-      if (missed.size) { setQs(reshuffle(qs.filter((x) => missed.has(x.id)))); setK(0); setPhase('retry'); window.scrollTo(0, 0); return }
+      if (missed.size) { setQs(retryQuestions(qs, missed, quizPool(lessons, id, wordById), wordById)); setK(0); setPhase('retry'); window.scrollTo(0, 0); return }
     }
-    finish(results)
+    finish()
   }
   const verdict = ans && (
     <div className={'verdict ' + (ans.ok ? 'good' : 'bad')} role="status">
@@ -107,7 +247,7 @@ export function QuizPage({ id }: { id: string }) {
       <h1 className="pagetitle">{quizTitle(l.title)}</h1>
       <div className="block prog always">
         <div className="short">{phase === 'retry' ? `再考一次錯的　${k + 1} / ${total}` : `第 ${k + 1} 題，共 ${total} 題`}</div>
-        <div className="bar"><i style={{ width: `${phase === 'retry' ? 100 : ((k + (ans ? 1 : 0)) / total) * 100}%` }} /></div>
+        <div className="bar"><i style={{ width: `${phase === 'retry' ? 100 : ((k + (answered ? 1 : 0)) / total) * 100}%` }} /></div>
       </div>
       <div className="panel card quizcard">
         {q.type === 'meaning' && (
@@ -163,8 +303,10 @@ export function QuizPage({ id }: { id: string }) {
             ) : <div className="hole">先不看影片，自己把「{w.gloss}」比出來，比完再按下面的按鈕。</div>}
           </>
         )}
-        <div className="answerbar">
-          {ans ? <button className="btn primary big wide" onClick={next}>{k + 1 < total ? '下一題' : phase === 'main' && results.some((r) => !r.ok) ? '再考一次錯的' : '看成績'}<Icon n="right" /></button>
+        {q.type === 'match' && <MatchQ key={`${phase}${k}`} q={q} onDone={record} />}
+        {q.type === 'seq' && <SeqQ key={`${phase}${k}`} q={q} onDone={record} />}
+        {(answered || q.type === 'sign') && <div className="answerbar">
+          {answered ? <button className="btn primary big wide" onClick={next}>{k + 1 < total ? '下一題' : phase === 'main' && results.some((r) => !r.ok) ? '再考一次錯的' : '看成績'}<Icon n="right" /></button>
             : q.type === 'sign' && !shown ? <button className="btn primary big wide" onClick={() => setShown(true)}><Icon n="eye" />比好了，看答案</button>
             : q.type === 'sign' ? (
               <div className="opts">
@@ -172,7 +314,7 @@ export function QuizPage({ id }: { id: string }) {
                 <button className="btn big" onClick={() => answer(false, '自己比比看：比錯了')}><Icon n="x" />比錯了</button>
               </div>
             ) : null}
-        </div>
+        </div>}
       </div>
     </>
   )

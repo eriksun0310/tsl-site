@@ -1,8 +1,10 @@
 // 小考的出題規則（不碰畫面、不碰存檔，方便測試）
 import type { Word, Lesson } from './data'
 
-export type QType = 'meaning' | 'pick' | 'sign' // 看影片選意思／分辨相近的詞／自己比比看
-export type Question = { id: string; type: QType; options: string[] }
+// 看影片選意思／分辨相近的詞／自己比比看／配對／連考
+export type QType = 'meaning' | 'pick' | 'sign' | 'match' | 'seq'
+/** ids：這一題考到的詞（配對 4 個、連考 3 個照播放順序，其餘 1 個）；id 是第一個；options：選項 */
+export type Question = { id: string; ids: string[]; type: QType; options: string[] }
 type Dict = Record<string, Word>
 type Rng = () => number
 
@@ -71,25 +73,54 @@ function pickRival(w: Word, pool: string[], dict: Dict, dup: Set<string>, rng: R
   return near.find((id) => pool.includes(id)) ?? near[0]
 }
 
-/** 抽 n 題：按過「再練」的詞比較容易被抽到；題型約為 分辨 2、自己比 3、其餘選意思，順序打亂 */
+/** 從 ids 依序挑出 k 個互相都分得開的詞（不同名、不同影片、不是同一詞條）；湊不滿回傳 undefined */
+function distinctGroup(ids: string[], dict: Dict, k: number, base: string[] = []): string[] | undefined {
+  const got: string[] = []
+  for (const id of ids) {
+    if (got.length >= k) break
+    if ([...base, ...got].every((o) => rival(dict[o], dict[id]) && rival(dict[id], dict[o]))) got.push(id)
+  }
+  return got.length === k ? got : undefined
+}
+
+/**
+ * 抽 n 題：按過「再練」的詞比較容易被抽到。
+ * 詞夠多時含配對 1 題（4 個詞）、連考 1 題（3 個詞）；其餘約為 分辨 2、自己比 3、剩下選意思。順序打亂。
+ */
 export function buildQuiz(pool: string[], dict: Dict, practice: Set<string>, rng: Rng = Math.random, n = 10): Question[] {
-  const bag = pool.map((id) => ({ id, key: Math.pow(rng(), 1 / (practice.has(id) ? 3 : 1)) }))
-  const chosen = bag.sort((a, b) => b.key - a.key).slice(0, n).map((x) => x.id)
+  const order = pool.map((id) => ({ id, key: Math.pow(rng(), 1 / (practice.has(id) ? 3 : 1)) })).sort((a, b) => b.key - a.key).map((x) => x.id)
+  const qs: Question[] = []
+  let rest = order
+  const drop = (ids: string[]) => { rest = rest.filter((id) => !ids.includes(id)) }
+  if (n >= 4 && pool.length >= n + 8) {
+    const m = distinctGroup(rest, dict, 4)
+    if (m) { drop(m); qs.push({ id: m[0], ids: shuffle(m, rng), type: 'match', options: shuffle(m, rng) }) }
+    const sq = distinctGroup(rest, dict, 3)
+    // 連考的另外 3 個選項不佔題目名額，從整個範圍裡挑
+    const extra = sq && distinctGroup(shuffle(pool.filter((id) => !sq.includes(id)), rng), dict, 3, sq)
+    if (sq && extra) { drop(sq); qs.push({ id: sq[0], ids: sq, type: 'seq', options: shuffle([...sq, ...extra], rng) }) }
+  }
   const count: Record<string, number> = {}
   for (const w of Object.values(dict)) count[w.gloss] = (count[w.gloss] ?? 0) + 1
   const dup = new Set(Object.keys(count).filter((g) => count[g] > 1))
-  const qs: Question[] = []
   let picks = 0, signs = 0
-  for (const id of shuffle(chosen, rng)) {
+  for (const id of shuffle(rest.slice(0, n - qs.length), rng)) {
     const w = dict[id]
     const other = picks < 2 ? pickRival(w, pool, dict, dup, rng) : undefined
-    if (other) { picks++; qs.push({ id, type: 'pick', options: shuffle([id, other], rng) }) }
-    else if (signs < 3) { signs++; qs.push({ id, type: 'sign', options: [] }) }
-    else qs.push({ id, type: 'meaning', options: meaningOptions(w, pool, dict, rng) })
+    if (other) { picks++; qs.push({ id, ids: [id], type: 'pick', options: shuffle([id, other], rng) }) }
+    else if (signs < 3) { signs++; qs.push({ id, ids: [id], type: 'sign', options: [] }) }
+    else qs.push({ id, ids: [id], type: 'meaning', options: meaningOptions(w, pool, dict, rng) })
   }
   return shuffle(qs, rng)
 }
 
-/** 答錯再考一次時，把選項重新打亂 */
-export const reshuffle = (qs: Question[], rng: Rng = Math.random): Question[] =>
-  shuffle(qs, rng).map((q) => ({ ...q, options: shuffle(q.options, rng) }))
+/** 答錯再考一次：單詞題原題重考、選項重排；配對和連考裡錯的詞改成「看影片選意思」 */
+export function retryQuestions(qs: Question[], wrong: Set<string>, pool: string[], dict: Dict, rng: Rng = Math.random): Question[] {
+  const out: Question[] = []
+  for (const q of qs) {
+    if (q.type === 'match' || q.type === 'seq') {
+      for (const id of q.ids) if (wrong.has(id)) out.push({ id, ids: [id], type: 'meaning', options: meaningOptions(dict[id], pool, dict, rng) })
+    } else if (wrong.has(q.id)) out.push({ ...q, options: shuffle(q.options, rng) })
+  }
+  return shuffle(out, rng)
+}
