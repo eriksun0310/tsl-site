@@ -145,6 +145,11 @@ export function LessonPage({ id }: { id: string }) {
   const idx = lessons.indexOf(l)
   const nxt = lessons[idx + 1]
   const two = l.words.filter((x) => wordById[x].hands === 'two').length
+  // 同一課有同名的詞（比法 A、B 放在一起教）：名字後面標出是哪一種
+  const label = (x: string) => {
+    const word = wordById[x]
+    return l.words.some((y) => y !== x && wordById[y].gloss === word.gloss) && word.variant ? `${word.gloss} ${word.variant}` : word.gloss
+  }
   // 完成畫面的數字把句子也算進去
   const count = (s: 'known' | 'practice') => [...l.words, ...sents].filter((x) => st[x]?.status === s).length
   const marked = l.words.filter((x) => st[x]).length
@@ -176,7 +181,7 @@ export function LessonPage({ id }: { id: string }) {
         {l.words.map((id2, k) => {
           const s = st[id2]?.status
           const cur = !done && !inSents && k === i
-          const gloss = wordById[id2].gloss
+          const gloss = label(id2)
           return (
             <button key={id2} role="tab" aria-selected={cur} aria-label={s ? `${gloss}，${s === 'known' ? '已會' : '再練'}` : gloss}
               className={'tab' + (cur ? ' cur' : '') + (s ? ` ${s}` : '')} onClick={() => go(k)}>
@@ -220,7 +225,7 @@ export function LessonPage({ id }: { id: string }) {
               const s2 = st[id2]?.status
               return (
                 <button key={id2} className={'sheet-li' + (!done && !inSents && k === i ? ' cur' : '')} onClick={() => go(k)}>
-                  <span>{k + 1}　{wordById[id2].gloss}</span>
+                  <span>{k + 1}　{label(id2)}</span>
                   <span className={s2 === 'known' ? 'status-known' : 'note'}>{!done && !inSents && k === i ? '現在' : s2 === 'known' ? '已會' : s2 === 'practice' ? '再練' : '還沒看'}</span>
                 </button>
               )

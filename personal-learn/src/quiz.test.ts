@@ -215,3 +215,12 @@ test('文章都沒有 3D 角色和主站的提示', () => {
     for (const x of a.sections) for (const p of x.paragraphs) assert.ok(!/3D|單元會補/.test(p), p)
   }
 })
+
+test('照意思分的課：每個詞照分組表排在同一課，併掉的寫法不重複排', () => {
+  const plan = read('lesson-groups.json')
+  const regular = lessons.filter((l: { kind: string }) => l.kind === 'lesson')
+  const all = regular.flatMap((l: { words: string[] }) => l.words)
+  assert.equal(all.length, new Set(all).size)
+  plan.groups.forEach((g: { words: string[] }, i: number) => assert.deepEqual(regular[i].words, g.words))
+  for (const id of Object.keys(plan.skip)) assert.ok(!all.includes(id), id)
+})

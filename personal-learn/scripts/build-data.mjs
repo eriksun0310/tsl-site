@@ -191,12 +191,25 @@ const lessons = cuts.map(([i, j], idx) => {
   }).join('＋')
   return { title, theme: us.length > 1 ? '兩個主題合併' : unitInfo[us[0]].theme, stage: unitInfo[us[0]].stage, words: ws }
 })
+// 照意思分課（人工整理在 data/lesson-groups.json）：分好的組取代上面照難度切出來的課；沒列到的詞仍照原本的切法。
+// skip 是和別的詞同一支辭典影片的寫法（九＝9），不重複排課，併成那個詞的別名。
+const { skip = {}, groups: planGroups = [] } = opt('lesson-groups.json', {})
+const planWord = Object.fromEntries(words.map((w) => [w.id, w]))
+const grouped = new Set([...planGroups.flatMap((g) => g.words), ...Object.keys(skip)])
+const planned = [
+  ...planGroups.map((g) => {
+    const ws = g.words.map((id) => { if (!planWord[id]) throw new Error('lesson-groups.json 有不存在的詞 ' + id); return planWord[id] })
+    return { title: g.title, level: g.level ?? null, grouped: true, theme: ws[0].theme, stage: ws[0].stage, words: ws }
+  }),
+  ...lessons.map((l) => ({ ...l, words: l.words.filter((w) => !grouped.has(w.id)) })).filter((l) => l.words.length),
+]
+
 // 編號與複習
 const out = []
 let n = 0
 const hardest = (l, k) => [...l.words].sort((a, b) => b.difficulty.score - a.difficulty.score).slice(0, k).map((w) => w.id)
 const regs = []
-for (const l of lessons) {
+for (const l of planned) {
   n++
   const id = 'L' + String(n).padStart(3, '0')
   const review = []
@@ -218,7 +231,8 @@ for (const l of lessons) {
     if (d.compound) r.push('由兩個詞組成')
     return r.length ? r.join('、') : '手形與動作單純'
   }
-  lesson.why = `${l.words.length} 個詞，由容易到難（難度先分級，同級照常用順序）。最前面的「${sorted[0].gloss}」${why(sorted[0])}；最後的「${sorted[sorted.length - 1].gloss}」${why(sorted[sorted.length - 1])}。平均難度 ${lesson.avgDifficulty}（${two} 個雙手、${face} 個在臉部）。主題是「${l.title}」，主題順序依推測的常用程度。`
+  lesson.level = l.level ?? null
+  lesson.why = l.grouped ? `${l.words.length} 個詞，照意思分在一起，常用的排前面。` : `${l.words.length} 個詞，由容易到難（難度先分級，同級照常用順序）。最前面的「${sorted[0].gloss}」${why(sorted[0])}；最後的「${sorted[sorted.length - 1].gloss}」${why(sorted[sorted.length - 1])}。平均難度 ${lesson.avgDifficulty}（${two} 個雙手、${face} 個在臉部）。主題是「${l.title}」，主題順序依推測的常用程度。`
   regs.push({ ...lesson, words: l.words })
   out.push(lesson)
   if (n % 5 === 0) {
@@ -227,13 +241,9 @@ for (const l of lessons) {
   }
 }
 
-// ---- A1／A2 分段（推測：官方沒有公布 A 等的範圍，照能力指標的描述對單元分）----
-const A1 = new Set([1, 2, 53, 3, 4, 5, 6]), A2 = new Set([7, 8, 9, 10, 11])
+// ---- A1／A2 分段（推測：官方沒有公布 A 等的範圍，照能力指標的描述分；分在哪一級寫在 lesson-groups.json）----
 const unitOf = Object.fromEntries(words.map((w) => [w.id, w.unit]))
-for (const l of out) {
-  const u = unitOf[l.words[0]]
-  l.level = l.kind === 'lesson' ? (A1.has(u) ? 'A1' : A2.has(u) ? 'A2' : null) : null
-}
+for (const l of out) if (l.kind !== 'lesson') l.level = null
 
 // ---- 句子：辭典例句（整句影片網址、辭典寫的詞序、中文）----
 const lessonNoOf = {}
@@ -246,7 +256,7 @@ for (const w of words) {
 /** 例句裡的一個詞名 → 課程裡的詞（多個同名時取最早教的）；沒有就找補充詞；都沒有回傳 null */
 const resolve = (t) => {
   const c = nameIds[t] ?? nameIds[oldStrip(t)]
-  if (c) return [...c].sort((x, y) => lessonNoOf[x] - lessonNoOf[y])[0]
+  if (c) return [...new Set([...c].map((id) => skip[id] ?? id))].sort((x, y) => lessonNoOf[x] - lessonNoOf[y])[0]
   return extraKey[t] ?? null
 }
 const seen = new Set()
@@ -279,7 +289,7 @@ for (const sn of sents) {
   l.sentences.push(sn.id); sn.lesson = l.id; delete sn._min
   for (const k of sn.tokens) if (k.w?.startsWith('x-') && !placed.has(k.w)) { placed.add(k.w); l.extra.push(k.w) }
 }
-const usedWords = words.filter((w) => w.unit !== EXTRA_UNIT || placed.has(w.id))
+const usedWords = words.filter((w) => !skip[w.id] && (w.unit !== EXTRA_UNIT || placed.has(w.id)))
 
 // ---- 課程以外的詞條：照第一個手形分主題 ----
 const haveDict = new Set(usedWords.map((w) => w.dictId))
@@ -354,6 +364,12 @@ for (const w of allWords) {
   }
   const alias = [...new Set(names.map(strip))].filter((n) => n !== strip(w.dictName ?? '') && !w.gloss.split('／').includes(n))
   if (alias.length) w.alias = alias
+}
+// 併掉的寫法（九＝9）當別名：搜得到、詞卡上看得到
+for (const [from, to] of Object.entries(skip)) {
+  const w = allWords.find((x) => x.id === to)
+  const g = words.find((x) => x.id === from).gloss
+  if (!w.alias?.includes(g)) (w.alias ??= []).push(g)
 }
 const wordOf = Object.fromEntries(allWords.map((w) => [w.id, w]))
 const match = (rawName, prev) => {
