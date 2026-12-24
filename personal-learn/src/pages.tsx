@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { lessons, lessonById, wordById, words, topics, searchWords } from './data'
 import { useProgress, dueIds, answerReview, resetAll, exportJson, importJson } from './store'
-import { Icon, WordCard, Video, AnswerButtons } from './ui'
+import { Icon, WordCard, Video, AnswerButtons, SpeedButton } from './ui'
 
 const href = (h: string) => { location.hash = h }
 const regular = lessons.filter((l) => l.kind === 'lesson')
@@ -39,16 +39,6 @@ export function Home() {
         )}
       </div>
       {!fresh && <p className="note">已會 {known} 個（共 {words.length} 個詞）・還要再練 {practice} 個</p>}
-      <h2>{fresh ? '前幾課' : '接下來的課'}</h2>
-      <div className="list">
-        {regular.slice(Math.max(0, next.no - 1), next.no + 2).map((l) => (
-          <a key={l.id} className="li" href={`#/lesson/${l.id}`}>
-            <span className="g">第 {l.no} 課</span><span className="d">{l.title}</span>
-            <span className="chip">{l.words.length} 個詞</span>
-          </a>
-        ))}
-      </div>
-      <p><a href="#/lessons">看全部 {regular.length} 課</a></p>
     </>
   )
 }
@@ -61,10 +51,11 @@ function LessonItem({ id, current }: { id: string; current?: boolean }) {
   return (
     <a className={'item' + (current ? ' current' : '')} href={`#/lesson/${l.id}`}>
       <div className="t">{l.kind === 'review' ? l.title : `第 ${l.no} 課　${l.title}`}</div>
-      {current && <span className="chip">現在</span>}
       {known === l.words.length && <span className="chip"><Icon n="check" />完成</span>}
       <div className="note">{marked ? `已會 ${known}／${l.words.length}` : `${l.words.length} 個詞`}</div>
-      <div className="bar"><i style={{ width: `${(known / l.words.length) * 100}%` }} /></div>
+      {marked && <div className="bar"><i style={{ width: `${(known / l.words.length) * 100}%` }} /></div>}
+      {/* 整張卡就是連結；這顆只是讓「現在該按哪裡」一眼看得出來 */}
+      {current && <span className="btn primary go"><Icon n="book" />{marked ? '繼續這一課' : '開始這一課'}</span>}
     </a>
   )
 }
@@ -87,8 +78,6 @@ function LessonFold({ label, items }: { label: string; items: typeof lessons }) 
 export function LessonList() {
   const st = useProgress()
   const next = nextLesson(st)
-  const sizes = regular.map((l) => l.words.length)
-  const every = lessons.find((l) => l.kind === 'review')?.no
   // 從目前這課起直接顯示 9 個項目，前後的收起來
   const from = next ? lessons.indexOf(next) : 0
   const before = lessons.slice(0, from)
@@ -97,15 +86,7 @@ export function LessonList() {
   return (
     <>
       <h1 className="pagetitle">課程</h1>
-      <p className="note">共 {regular.length} 課，每課 {Math.min(...sizes)} 到 {Math.max(...sizes)} 個詞；每 {every} 課有一次階段複習。</p>
-      <div className="row block">
-        {next ? (
-          <>
-            <span>你上到第 {next.no} 課：{next.title}</span>
-            <a className="btn primary big" href={`#/lesson/${next.id}`}><Icon n="book" />繼續第 {next.no} 課</a>
-          </>
-        ) : <span>每一課的詞都標記過了。</span>}
-      </div>
+      {!next && <p>每一課的詞都標記過了。</p>}
       {before.length > 0 && <LessonFold label="前面的" items={before} />}
       <LessonGrid items={shown} currentId={next?.id} />
       {after.length > 0 && <LessonFold label="後面的" items={after} />}
@@ -120,6 +101,7 @@ export function LessonPage({ id }: { id: string }) {
   const [i, setI] = useState(() => Math.max(0, l ? l.words.findIndex((x) => !st[x]) : 0))
   const [done, setDone] = useState(false)
   const [scrollTick, setScrollTick] = useState(0)
+  const [listOpen, setListOpen] = useState(false) // 手機：這一課的詞清單
   const cardRef = useRef<HTMLDivElement>(null)
   // 畫面更新完再捲到詞卡頂端（扣掉固定在上方的選單）
   useEffect(() => {
@@ -127,11 +109,6 @@ export function LessonPage({ id }: { id: string }) {
     const header = document.querySelector<HTMLElement>('.top')?.offsetHeight ?? 0
     window.scrollTo(0, cardRef.current.getBoundingClientRect().top + window.scrollY - header)
   }, [scrollTick])
-  // 手機上詞的分頁是橫向捲動的一列：換詞時把目前這個捲到中間
-  useEffect(() => {
-    const el = document.querySelector<HTMLElement>('.tab.cur'), box = el?.parentElement
-    if (el && box) box.scrollLeft = el.offsetLeft - box.clientWidth / 2 + el.offsetWidth / 2
-  }, [i])
   if (!l) return <p>找不到這一課。<a href="#/lessons">回課程列表</a></p>
   const w = wordById[l.words[i]]
   const idx = lessons.indexOf(l)
@@ -139,7 +116,7 @@ export function LessonPage({ id }: { id: string }) {
   const two = l.words.filter((x) => wordById[x].hands === 'two').length
   const count = (s: 'known' | 'practice') => l.words.filter((x) => st[x]?.status === s).length
   const marked = l.words.filter((x) => st[x]).length
-  const go = (k: number) => { setI(k); setDone(false) }
+  const go = (k: number) => { setI(k); setDone(false); setListOpen(false) }
   const afterMark = () => {
     if (i === l.words.length - 1) setDone(true); else setI(i + 1)
     setScrollTick((n) => n + 1)
@@ -156,7 +133,7 @@ export function LessonPage({ id }: { id: string }) {
         </div>
       </div>
       <p className="note crumb">{l.kind === 'review' ? '這幾課裡比較難的詞，再看一次。' : `${l.words.length} 個詞，其中 ${l.words.length - two} 個單手、${two} 個雙手。`}</p>
-      <div className="tabs block" role="tablist">
+      <div className="tabs block desk" role="tablist">
         {l.words.map((id2, k) => {
           const s = st[id2]?.status
           const cur = !done && k === i
@@ -183,7 +160,7 @@ export function LessonPage({ id }: { id: string }) {
           </div>
         ) : (
           <>
-            <WordCard w={w} onMarked={afterMark} step={{ prev: i > 0 ? () => go(i - 1) : undefined, next: i < l.words.length - 1 ? () => go(i + 1) : undefined }} />
+            <WordCard w={w} onMarked={afterMark} onTitle={() => setListOpen(true)} step={{ prev: i > 0 ? () => go(i - 1) : undefined, next: i < l.words.length - 1 ? () => go(i + 1) : undefined }} />
             <div className="row between block stepnav">
               <button className="btn small" disabled={i === 0} onClick={() => go(i - 1)}><Icon n="left" />上一個</button>
               <button className="btn small" disabled={i === l.words.length - 1} onClick={() => go(i + 1)}>下一個<Icon n="right" /></button>
@@ -191,12 +168,22 @@ export function LessonPage({ id }: { id: string }) {
           </>
         )}
       </div>
-      {l.review.length > 0 && (
-        <>
-          <h2>本課複習：前面學過的詞</h2>
-          <p className="note">從前 1、3、7 課挑最難的詞，再看一眼。</p>
-          <WordList ids={l.review} />
-        </>
+      {listOpen && (
+        <div className="sheet-wrap mob" role="dialog" aria-label="這一課的詞">
+          <button className="sheet-dim" aria-label="關閉" onClick={() => setListOpen(false)} />
+          <div className="sheet">
+            <div className="note">這一課的 {l.words.length} 個詞，點一個就跳過去</div>
+            {l.words.map((id2, k) => {
+              const s2 = st[id2]?.status
+              return (
+                <button key={id2} className={'sheet-li' + (!done && k === i ? ' cur' : '')} onClick={() => go(k)}>
+                  <span>{k + 1}　{wordById[id2].gloss}</span>
+                  <span className={s2 === 'known' ? 'status-known' : 'note'}>{!done && k === i ? '現在' : s2 === 'known' ? '已會' : s2 === 'practice' ? '再練' : '還沒看'}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
       )}
     </>
   )
@@ -239,23 +226,27 @@ function TopicChips() {
 
 export function Browse({ q, topic }: { q: string; topic: number | null }) {
   const [text, setText] = useState(q)
-  const res = useMemo(() => (q ? searchWords(q) : topic != null ? words.filter((w) => w.unit === topic) : []), [q, topic])
+  const term = text.trim()
+  const res = useMemo(() => (term ? searchWords(term) : topic != null ? words.filter((w) => w.unit === topic) : []), [term, topic])
+  // 邊打字邊找；網址跟著記下來，從單詞頁按返回時結果還在
+  const type = (v: string) => {
+    setText(v)
+    history.replaceState(null, '', v.trim() ? `#/browse?q=${encodeURIComponent(v.trim())}` : '#/browse')
+  }
   return (
     <>
       <h1 className="pagetitle">搜尋與主題</h1>
-      <p className="note">想查某個詞怎麼比，在這裡找。</p>
-      <form className="row" onSubmit={(e) => { e.preventDefault(); href(`#/browse?q=${encodeURIComponent(text)}`) }}>
-        <input className="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="搜尋詞、說明、手形（例：一b）、主題" aria-label="搜尋" />
-        <button className="btn primary" type="submit"><Icon n="search" />搜尋</button>
+      <form className="row" role="search" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur() }}>
+        <input className="search" type="search" enterKeyHint="search" value={text} onChange={(e) => type(e.target.value)} placeholder="輸入想查的詞" aria-label="搜尋詞、說明、手形或主題" />
       </form>
-      {q && res.length === 0 ? (
+      {term && res.length === 0 ? (
         <>
-          <p>找不到「{q}」。換個詞試試，或從主題找：</p>
+          <p>找不到「{term}」。換個詞試試，或從主題找：</p>
           <TopicChips />
         </>
-      ) : (q || topic != null) ? (
+      ) : (term || topic != null) ? (
         <>
-          <h2>{q ? `「${q}」找到 ${res.length} 個` : `${topics.find((t) => t.unit === topic)?.title}（${res.length}）`}</h2>
+          <h2>{term ? `「${term}」找到 ${res.length} 個` : `${topics.find((t) => t.unit === topic)?.title}（${res.length}）`}</h2>
           <WordList ids={res.map((w) => w.id)} />
         </>
       ) : (
@@ -273,6 +264,7 @@ export function Review() {
   const [queue, setQueue] = useState(() => dueWords(st))
   const [k, setK] = useState(0)
   const [show, setShow] = useState(false)
+  const [rate, setRate] = useState(1)
   if (!queue.length) return (<><h1 className="pagetitle">今日複習</h1><p>今天沒有要複習的詞。</p><a className="btn primary" href="#/lessons">去上課</a></>)
   if (k >= queue.length) {
     const ids = [...new Set(queue)]
@@ -294,19 +286,25 @@ export function Review() {
   return (
     <>
       <h1 className="pagetitle">今日複習</h1>
-      <p className="note">{k + 1} / {queue.length}。先看影片想一想是什麼意思，再按顯示答案。</p>
+      <div className="block prog always">
+        <div className="short">{k + 1} / {queue.length}</div>
+        <div className="bar"><i style={{ width: `${(k / queue.length) * 100}%` }} /></div>
+      </div>
       <div className="panel card split quiz">
-        <div className="media"><Video w={w} autoKey={String(k)} /></div>
+        <div className="media"><Video w={w} autoKey={String(k)} rate={rate} /></div>
         <div className="side">
-          <div className="answer" aria-live="polite">
-            {show
-              ? <><div className="gloss">{w.gloss}</div>{w.description && <div>{w.description}</div>}</>
-              : <div className="note">這個詞是什麼意思？</div>}
+          <div className="row between qrow">
+            <div className="answer" aria-live="polite">
+              {show
+                ? <><div className="gloss">{w.gloss}</div>{w.description && <div>{w.description}</div>}</>
+                : <div className="note">這個詞是什麼意思？</div>}
+            </div>
+            <SpeedButton rate={rate} onChange={setRate} />
           </div>
           {show ? (
             <AnswerButtons onAnswer={next} practiceNote="這一輪最後再出現一次" />
           ) : (
-            <div><button className="btn primary" onClick={() => setShow(true)}><Icon n="eye" />顯示答案</button></div>
+            <div className="answerbar"><button className="btn primary big wide" onClick={() => setShow(true)}><Icon n="eye" />顯示答案</button></div>
           )}
         </div>
       </div>

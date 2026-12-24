@@ -182,3 +182,31 @@ svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-wid
   .stepbtn { padding-top: var(--s1); gap: 0; }
   .stepbtn svg.ic { width: 24px; height: 24px; }
 }
+
+/* 功能精簡後的共用樣式 */
+.head.row { gap: var(--s2); flex-wrap: nowrap; }
+.head .speed { margin-left: auto; white-space: nowrap; }
+.row.qrow { align-items: flex-start; flex-wrap: nowrap; }
+.row.qrow .speed { flex: none; }
+.row.qrow .answer { flex: 1; min-width: 0; }
+.item .go { margin-top: var(--s3); }
+.prog.always { display: flex; flex-direction: row-reverse; align-items: center; gap: var(--s3); }
+.prog.always .short { display: block; font-size: var(--fs-caption); color: var(--muted); white-space: nowrap; }
+.prog.always .bar { flex: 1; margin: 0; }
+.more .meta { margin-bottom: var(--s2); }
+@media (max-width: 719px) {
+  .item .go { display: flex; }
+  .btn.wide { width: 100%; }
+  /* 點詞名打開這一課的詞清單 */
+  .pill.mob { display: inline-flex; align-items: center; gap: var(--s1); font: inherit; font-size: var(--fs-title); font-weight: 700; line-height: 1.2; color: var(--ink); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 999px; padding: var(--s1) var(--s3) var(--s1) var(--s4); min-height: 40px; cursor: pointer; }
+  .pill.mob:active { background: var(--soft); }
+  .sheet-wrap.mob { display: block; position: fixed; inset: 0; z-index: 10; }
+  .sheet-dim { position: absolute; inset: 0; width: 100%; border: 0; background: var(--ink); opacity: .35; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 75vh; overflow-y: auto; background: var(--panel); border-radius: var(--s4) var(--s4) 0 0; padding: var(--s4) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom)); display: grid; gap: 0; }
+  .sheet > .note { margin-bottom: var(--s2); }
+  .sheet-li { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); min-height: 48px; padding: 0 var(--s3); font: inherit; color: var(--ink); background: none; border: 0; border-top: 1px solid var(--line); text-align: left; cursor: pointer; }
+  .sheet-li.cur { background: var(--soft); font-weight: 700; }
+  .sheet-li:active { background: var(--soft); }
+  .answer { min-height: 0; }
+  .quiz .answerbar { margin-top: 0; }
+}
