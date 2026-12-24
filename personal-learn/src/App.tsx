@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Icon } from './ui'
+import { lessonById } from './data'
 import { Home, LessonList, LessonPage, WordPage, Browse, Review, Settings } from './pages'
 
 function useHash() {
@@ -25,15 +26,38 @@ export default function App() {
     case 'settings': page = <Settings />; break
     default: page = <Home />
   }
+  // 手機：上方只放這一頁的名稱，四個分頁在畫面最下面；進到課程、單詞、備份頁時改成「返回」
+  const sub = seg[0] === 'lesson' || seg[0] === 'word' || seg[0] === 'settings'
+  const l = seg[0] === 'lesson' ? lessonById[seg[1]] : undefined
+  const title = seg[0] === 'lesson' ? (l ? (l.kind === 'review' ? '階段複習' : `第 ${l.no} 課`) : '課程')
+    : seg[0] === 'word' ? '單詞' : seg[0] === 'settings' ? '備份與重設'
+    : seg[0] === 'lessons' ? '課程' : seg[0] === 'browse' ? '搜尋' : seg[0] === 'review' ? '今日複習' : '手語個人練習'
+  const back = () => {
+    if (seg[0] === 'lesson') location.hash = '#/lessons'
+    else if (history.length > 1) history.back()
+    else location.hash = seg[0] === 'word' ? '#/browse' : '#/'
+  }
   return (
     <>
-      <header className="top"><div className="top-in">
-        <a className="brand" href="#/">手語個人練習</a>
-        <nav className="nav" aria-label="主選單">
-          {nav.map(([to, t, ic]) => (<a key={to} href={to} aria-current={cur === to ? 'page' : undefined}><Icon n={ic} />{t}</a>))}
+      <header className="top">
+        <div className="top-in desk">
+          <a className="brand" href="#/">手語個人練習</a>
+          <nav className="nav" aria-label="主選單">
+            {nav.map(([to, t, ic]) => (<a key={to} href={to} aria-current={cur === to ? 'page' : undefined}><Icon n={ic} />{t}</a>))}
+          </nav>
+        </div>
+        <div className="appbar mob">
+          {sub ? <button className="iconbtn" onClick={back} aria-label="返回"><Icon n="left" /></button> : <span />}
+          <div className="ttl">{title}</div>
+          {sub ? <span /> : <a className="iconbtn" href="#/settings" aria-label="備份與重設"><Icon n="sliders" /></a>}
+        </div>
+      </header>
+      <main className={(sub ? 'is-sub' : 'has-tabs') + (seg[0] === 'settings' ? ' is-settings' : '')}>{page}<p className="note foot">僅供個人學習，不公開、不散布辭典影片。<a className="desk" href="#/settings">備份與重設</a></p></main>
+      {!sub && (
+        <nav className="tabbar mob" aria-label="主選單">
+          {nav.map(([to, t, ic]) => (<a key={to} href={to} aria-current={cur === to ? 'page' : undefined}><Icon n={ic} /><span>{t}</span></a>))}
         </nav>
-      </div></header>
-      <main>{page}<p className="note foot">僅供個人學習，不公開、不散布辭典影片。<a href="#/settings">備份與重設</a></p></main>
+      )}
     </>
   )
 }

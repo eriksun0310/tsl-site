@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手機版改成 App 樣式：改前後示意圖</title>
+<style>
+  :root { --bg:#F4F5F2; --panel:#fff; --ink:#1F2A27; --muted:#55635E; --line:#DCE1DD; --soft:#E3ECE8; --accent:#2E6B5B; --bad:#B5473A; --badbg:#FBECEA; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px 16px 48px; background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif; line-height:1.6; }
+  .wrap { max-width:980px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:20px; margin:40px 0 4px; }
+  p.lead { color:var(--muted); margin:0 0 16px; }
+  .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; align-items:start; }
+  .col h3 { font-size:15px; margin:0 0 8px; color:var(--muted); font-weight:500; }
+  .col.after h3 { color:var(--accent); font-weight:700; }
+  .phone { width:270px; height:540px; margin:0 auto; border:2px solid #9AA6A1; border-radius:28px; background:var(--bg); overflow:hidden; display:flex; flex-direction:column; font-size:12px; position:relative; }
+  .before .phone { background:#ECEDEA; }
+  .body { flex:1; padding:10px 12px; overflow:hidden; display:flex; flex-direction:column; gap:8px; }
+  .hdr { background:var(--bg); border-bottom:1px solid var(--line); padding:8px 12px; }
+  .hdr b { font-size:14px; display:block; margin-bottom:6px; }
+  .pills { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; text-align:center; color:var(--muted); }
+  .pills span { padding:3px 0; border-radius:99px; }
+  .pills .on { background:var(--soft); color:var(--accent); }
+  .appbar { background:var(--panel); border-bottom:1px solid var(--line); height:40px; display:grid; grid-template-columns:36px 1fr 36px; align-items:center; text-align:center; font-weight:700; font-size:14px; }
+  .appbar i { font-style:normal; color:var(--ink); font-weight:400; font-size:16px; }
+  .tabbar { background:var(--panel); border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(4,1fr); text-align:center; color:var(--muted); padding:6px 0 8px; }
+  .tabbar span { display:grid; gap:1px; justify-items:center; }
+  .tabbar svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .tabbar .on { color:var(--accent); font-weight:700; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px; }
+  .card.hl { border-color:var(--accent); }
+  .t { font-weight:700; font-size:15px; }
+  .m { color:var(--muted); }
+  .btn { border:1px solid #B9C2BD; background:var(--panel); border-radius:8px; padding:8px 0; text-align:center; }
+  .btn.p { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  .video { background:#1F2A27; border-radius:8px; height:120px; color:#fff; display:flex; align-items:center; justify-content:center; }
+  .chips { display:flex; gap:4px; flex-wrap:wrap; }
+  .chips.one { flex-wrap:nowrap; overflow:hidden; }
+  .chips span { border:1px solid #B9C2BD; border-radius:99px; padding:2px 9px; background:var(--panel); white-space:nowrap; }
+  .chips .cur { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .fixed { background:var(--panel); border-top:1px solid var(--line); padding:8px 12px 10px; }
+  .bad { outline:2px dashed var(--bad); outline-offset:2px; }
+  .good { outline:2px solid var(--accent); outline-offset:2px; }
+  ul.notes { margin:10px auto 0; padding-left:18px; max-width:270px; font-size:14px; }
+  .before ul.notes li { color:var(--bad); }
+  .after ul.notes li { color:var(--accent); }
+  .home { width:270px; margin:0 auto; background:#3A4A45; border-radius:28px; padding:28px 20px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; color:#fff; font-size:11px; text-align:center; }
+  .ico { width:46px; height:46px; border-radius:11px; background:#6C7A75; margin:0 auto 4px; }
+  .ico.me { background:var(--accent); display:flex; align-items:center; justify-content:center; }
+  .ico.me svg { width:26px; height:26px; fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .urlbar { background:#D5D9D6; color:var(--muted); padding:5px 12px; font-size:11px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>手機版改成 App 樣式：改前後示意圖</h1>
+  <p class="lead">只改手機寬度的樣子，平板和桌機維持現在這樣。內容、課程、進度都不動。</p>
+
+  <h2>1　選單從上面搬到下面</h2>
+  <p class="lead">現在選單在最上面，單手拿手機要伸長拇指才按得到；App 的習慣是放在最下面。</p>
+  <div class="pair">
+    <div class="col before"><h3>改前</h3>
+      <div class="phone">
+        <div class="hdr bad"><b>手語個人練習</b><div class="pills"><span class="on">首頁</span><span>課程</span><span>搜尋</span><span>複習</span></div></div>
+        <div class="body">
+          <div class="t" style="font-size:18px">手語個人練習</div>
+          <div class="card hl"><div class="m">今天要做的事</div><div class="t">繼續上第 1 課</div><div class="btn p" style="margin-top:8px">繼續第 1 課</div></div>
+          <div class="m">已會 2 個・再練 2 個</div>
+          <div class="card">第 2 課　你、我、他（二）</div>
+          <div class="card">第 3 課　問候和社交用語（一）</div>
+          <div class="m bad" style="margin-top:auto">僅供個人學習…　備份與重設</div>
+        </div>
+      </div>
+      <ul class="notes"><li>選單在上面，還佔兩行</li><li>站名出現兩次</li><li>「備份與重設」藏在頁尾小字</li></ul>
+    </div>
+    <div class="col after"><h3>改後</h3>
+      <div class="phone">
+        <div class="appbar good"><span></span><span>手語個人練習</span><i>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5"/></svg></i></div>
+        <div class="body">
+          <div class="card hl"><div class="m">今天要做的事</div><div class="t">繼續上第 1 課</div><div class="btn p" style="margin-top:8px">繼續第 1 課</div></div>
+          <div class="m">已會 2 個・再練 2 個</div>
+          <div class="card">第 2 課　你、我、他（二）</div>
+          <div class="card">第 3 課　問候和社交用語（一）</div>
+        </div>
+        <div class="tabbar good">
+          <span class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg>首頁</span>
+          <span><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3V4zM5 17a3 3 0 013-3h11"/></svg>課程</span>
+          <span><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4"/></svg>搜尋</span>
+          <span><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0113.5-5.8L20 8M20 4v4h-4M20 12a8 8 0 01-13.5 5.8L4 16M4 20v-4h4"/></svg>複習</span>
+        </div>
+      </div>
+      <ul class="notes"><li>上面只留一行頁名</li><li>四個分頁固定在最下面，圖示加文字</li><li>右上角一個圖示進「備份與重設」</li></ul>
+    </div>
+  </div>
+
+  <h2>2　上課時是專心模式</h2>
+  <p class="lead">進到一課裡面，下面的分頁收起來，左上角變成返回，整個畫面留給影片和兩顆按鈕。</p>
+  <div class="pair">
+    <div class="col before"><h3>改前</h3>
+      <div class="phone">
+        <div class="hdr"><b>手語個人練習</b><div class="pills"><span>首頁</span><span class="on">課程</span><span>搜尋</span><span>複習</span></div></div>
+        <div class="body">
+          <div class="m">課程 / 第 1 課</div>
+          <div class="t">你、我、他（一）</div>
+          <div class="m">第 5 個，共 10 個・已標記 4 個</div>
+          <div class="chips bad"><span>我</span><span>你</span><span>他</span><span>這</span><span class="cur">你們</span><span>他們</span><span>大家</span><span>什麼</span><span>誰</span><span>那</span></div>
+          <div class="card"><div class="t">你們</div><div class="video" style="height:90px;margin-top:6px">影片</div></div>
+        </div>
+        <div class="fixed"><div class="two"><div class="btn p">已會</div><div class="btn">再練</div></div></div>
+      </div>
+      <ul class="notes"><li>影片上面有五層東西，影片被擠小</li><li>詞的按鈕排成兩三行</li></ul>
+    </div>
+    <div class="col after"><h3>改後</h3>
+      <div class="phone">
+        <div class="appbar good"><i>‹</i><span>第 1 課</span><span></span></div>
+        <div class="body">
+          <div class="m">第 5 個，共 10 個・已標記 4 個</div>
+          <div class="chips one good"><span>他</span><span>這</span><span class="cur">你們</span><span>他們</span><span>大家</span><span>什麼</span><span>誰</span></div>
+          <div class="card"><div class="t">你們</div><div class="video" style="height:150px;margin-top:6px">影片</div>
+            <div class="m" style="margin-top:6px">速度：正常　重複播放：開</div></div>
+          <div class="card m">說明　一手食指在身前畫圈。</div>
+        </div>
+        <div class="fixed good"><div class="m" style="margin-bottom:4px">看完影片選一個：</div><div class="two"><div class="btn p">已會</div><div class="btn">再練</div></div></div>
+      </div>
+      <ul class="notes"><li>左上角返回，中間寫「第 1 課」</li><li>詞的按鈕變成一列，左右滑，目前的詞自動置中</li><li>影片變大；兩顆按鈕固定在最下面</li></ul>
+    </div>
+  </div>
+
+  <h2>3　複習頁</h2>
+  <p class="lead">複習是四個分頁之一，所以下面的分頁留著，「已會／再練」貼在分頁上面。</p>
+  <div class="pair">
+    <div class="col before"><h3>改前</h3>
+      <div class="phone">
+        <div class="hdr"><b>手語個人練習</b><div class="pills"><span>首頁</span><span>課程</span><span>搜尋</span><span class="on">複習</span></div></div>
+        <div class="body">
+          <div class="t" style="font-size:18px">今日複習</div>
+          <div class="m">1 / 2。先看影片想一想是什麼意思，再按顯示答案。</div>
+          <div class="card"><div class="video">影片</div><div class="t" style="margin-top:6px">你</div><div class="m">一手食指指向對方。</div></div>
+        </div>
+        <div class="fixed"><div class="two"><div class="btn p">已會</div><div class="btn">再練</div></div></div>
+      </div>
+    </div>
+    <div class="col after"><h3>改後</h3>
+      <div class="phone">
+        <div class="appbar"><span></span><span>今日複習</span><i></i></div>
+        <div class="body">
+          <div class="m">1 / 2。先看影片想一想是什麼意思，再按顯示答案。</div>
+          <div class="card"><div class="video" style="height:140px">影片</div><div class="t" style="margin-top:6px">你</div><div class="m">一手食指指向對方。</div></div>
+        </div>
+        <div class="fixed good"><div class="two"><div class="btn p">已會</div><div class="btn">再練</div></div></div>
+        <div class="tabbar">
+          <span>首頁</span><span>課程</span><span>搜尋</span><span class="on">複習</span>
+        </div>
+      </div>
+      <ul class="notes"><li>頁名只出現一次，在最上面那一條</li></ul>
+    </div>
+  </div>
+
+  <h2>4　可以加到手機主畫面</h2>
+  <p class="lead">用手機瀏覽器的「加入主畫面」之後，會有自己的圖示，點開是全螢幕，沒有網址列。</p>
+  <div class="pair">
+    <div class="col before"><h3>改前</h3>
+      <div class="phone">
+        <div class="urlbar bad">192.168.33.39:5191</div>
+        <div class="hdr"><b>手語個人練習</b><div class="pills"><span class="on">首頁</span><span>課程</span><span>搜尋</span><span>複習</span></div></div>
+        <div class="body"><div class="card hl"><div class="t">繼續上第 1 課</div><div class="btn p" style="margin-top:8px">繼續第 1 課</div></div></div>
+        <div class="urlbar">‹　›　分享　書籤　分頁</div>
+      </div>
+      <ul class="notes"><li>每次都要開瀏覽器、找網址</li><li>瀏覽器的上下兩條佔掉畫面</li></ul>
+    </div>
+    <div class="col after"><h3>改後</h3>
+      <div class="home">
+        <div><div class="ico"></div>相機</div><div><div class="ico"></div>地圖</div><div><div class="ico"></div>訊息</div>
+        <div><div class="ico me good"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9.5"/></svg></div>手語練習</div>
+      </div>
+      <ul class="notes"><li>主畫面多一個「手語練習」圖示</li><li>點開是全螢幕，看起來就是一個 App</li><li>圖示先用綠底白勾，之後可以換</li></ul>
+    </div>
+  </div>
+
+  <h2>不會改的</h2>
+  <p class="lead">平板和桌機的版面、課程內容、進度資料、顏色和字體都不動。這不是真的上架 App，還是網頁；手機要連得到電腦上的這個網站才打得開。</p>
+</div>
+</body>
+</html>

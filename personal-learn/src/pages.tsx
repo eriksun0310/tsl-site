@@ -19,7 +19,7 @@ export function Home() {
   const fresh = Object.keys(st).length === 0
   return (
     <>
-      <h1>手語個人練習</h1>
+      <h1 className="pagetitle">手語個人練習</h1>
       <div className="panel today">
         <div className="note">今天要做的事</div>
         {due.length > 0 ? (
@@ -96,7 +96,7 @@ export function LessonList() {
   const after = lessons.slice(from + shown.length)
   return (
     <>
-      <h1>課程</h1>
+      <h1 className="pagetitle">課程</h1>
       <p className="note">共 {regular.length} 課，每課 {Math.min(...sizes)} 到 {Math.max(...sizes)} 個詞；每 {every} 課有一次階段複習。</p>
       <div className="row block">
         {next ? (
@@ -127,6 +127,11 @@ export function LessonPage({ id }: { id: string }) {
     const header = document.querySelector<HTMLElement>('.top')?.offsetHeight ?? 0
     window.scrollTo(0, cardRef.current.getBoundingClientRect().top + window.scrollY - header)
   }, [scrollTick])
+  // 手機上詞的分頁是橫向捲動的一列：換詞時把目前這個捲到中間
+  useEffect(() => {
+    const el = document.querySelector<HTMLElement>('.tab.cur'), box = el?.parentElement
+    if (el && box) box.scrollLeft = el.offsetLeft - box.clientWidth / 2 + el.offsetWidth / 2
+  }, [i])
   if (!l) return <p>找不到這一課。<a href="#/lessons">回課程列表</a></p>
   const w = wordById[l.words[i]]
   const idx = lessons.indexOf(l)
@@ -141,7 +146,7 @@ export function LessonPage({ id }: { id: string }) {
   }
   return (
     <>
-      <p className="note"><a href="#/lessons">課程</a> / {l.kind === 'review' ? '階段複習' : `第 ${l.no} 課`}</p>
+      <p className="note crumb"><a href="#/lessons">課程</a> / {l.kind === 'review' ? '階段複習' : `第 ${l.no} 課`}</p>
       <h1>{l.title}</h1>
       <div className="block">
         <div>{done ? `${l.words.length} 個都看過了` : `第 ${i + 1} 個，共 ${l.words.length} 個・已標記 ${marked} 個`}</div>
@@ -218,7 +223,7 @@ export function WordPage({ id }: { id: string }) {
   const w = wordById[id]
   if (!w) return <p>找不到這個詞。</p>
   const back = () => { if (history.length > 1) history.back(); else href('#/browse') }
-  return (<><p><button className="btn small" onClick={back}><Icon n="left" />返回</button></p><WordCard w={w} showLesson /></>)
+  return (<><p className="crumb"><button className="btn small" onClick={back}><Icon n="left" />返回</button></p><WordCard w={w} showLesson /></>)
 }
 
 function TopicChips() {
@@ -236,7 +241,7 @@ export function Browse({ q, topic }: { q: string; topic: number | null }) {
   const res = useMemo(() => (q ? searchWords(q) : topic != null ? words.filter((w) => w.unit === topic) : []), [q, topic])
   return (
     <>
-      <h1>搜尋與主題</h1>
+      <h1 className="pagetitle">搜尋與主題</h1>
       <p className="note">想查某個詞怎麼比，在這裡找。</p>
       <form className="row" onSubmit={(e) => { e.preventDefault(); href(`#/browse?q=${encodeURIComponent(text)}`) }}>
         <input className="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="搜尋詞、說明、手形（例：一b）、主題" aria-label="搜尋" />
@@ -267,7 +272,7 @@ export function Review() {
   const [queue, setQueue] = useState(() => dueWords(st))
   const [k, setK] = useState(0)
   const [show, setShow] = useState(false)
-  if (!queue.length) return (<><h1>今日複習</h1><p>今天沒有要複習的詞。</p><a className="btn primary" href="#/lessons">去上課</a></>)
+  if (!queue.length) return (<><h1 className="pagetitle">今日複習</h1><p>今天沒有要複習的詞。</p><a className="btn primary" href="#/lessons">去上課</a></>)
   if (k >= queue.length) {
     const ids = [...new Set(queue)]
     const known = ids.filter((x) => st[x]?.status === 'known').length
@@ -287,7 +292,7 @@ export function Review() {
   const next = (ok: boolean) => { setQueue(answerReview(queue, k, ok)); setShow(false); setK(k + 1) }
   return (
     <>
-      <h1>今日複習</h1>
+      <h1 className="pagetitle">今日複習</h1>
       <p className="note">{k + 1} / {queue.length}。先看影片想一想是什麼意思，再按顯示答案。</p>
       <div className="panel card split quiz">
         <div className="media"><Video w={w} autoKey={String(k)} /></div>
@@ -326,7 +331,7 @@ export function Settings() {
   const clear = () => { if (confirm('要清除全部進度嗎？')) { resetAll(); setManual(''); setMsg('已清除') } }
   return (
     <>
-      <h1>備份與重設</h1>
+      <h1 className="pagetitle">備份與重設</h1>
       <p className="note">進度只存在這台裝置的這個瀏覽器。換瀏覽器或清除瀏覽器資料前，先複製備份。</p>
       <p>目前記了 {count} 個詞的進度。</p>
       <div className="row block">

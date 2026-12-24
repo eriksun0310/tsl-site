@@ -15,6 +15,7 @@ const P: Record<string, string> = {
   right: 'M9 5l7 7-7 7',
   play: 'M8 5l11 7-11 7z',
   copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
+  sliders: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5',
   eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z',
 }
 export const Icon = ({ n }: { n: string }) => (<svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={P[n]} /></svg>)
