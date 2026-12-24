@@ -29,7 +29,7 @@ export default function App() {
   // 手機：上方只放這一頁的名稱，四個分頁在畫面最下面；進到課程、單詞、備份頁時改成「返回」
   const sub = seg[0] === 'lesson' || seg[0] === 'word' || seg[0] === 'settings'
   const l = seg[0] === 'lesson' ? lessonById[seg[1]] : undefined
-  const title = seg[0] === 'lesson' ? (l ? (l.kind === 'review' ? '階段複習' : `第 ${l.no} 課`) : '課程')
+  const title = seg[0] === 'lesson' ? (l ? (l.kind === 'review' ? l.title : `第 ${l.no} 課　${l.title}`) : '課程')
     : seg[0] === 'word' ? '單詞' : seg[0] === 'settings' ? '備份與重設'
     : seg[0] === 'lessons' ? '課程' : seg[0] === 'browse' ? '搜尋' : seg[0] === 'review' ? '今日複習' : '手語個人練習'
   const back = () => {

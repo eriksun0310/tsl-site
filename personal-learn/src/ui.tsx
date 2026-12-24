@@ -84,11 +84,15 @@ export function Details({ w }: { w: Word }) {
 }
 
 /** 「已會／再練」兩顆大按鈕，各自下方一行說明按了會怎樣 */
-export function AnswerButtons({ onAnswer, practiceNote }: { onAnswer: (ok: boolean) => void; practiceNote: string }) {
+/** 上一個／下一個：沒有前後詞時傳 undefined，按鈕會變成不能按 */
+export type Step = { prev?: () => void; next?: () => void }
+
+export function AnswerButtons({ onAnswer, practiceNote, step }: { onAnswer: (ok: boolean) => void; practiceNote: string; step?: Step }) {
   return (
     <div className="answerbar">
       <div className="block">看完影片選一個：</div>
-      <div className="answers">
+      <div className={'answers' + (step ? ' has-step' : '')}>
+        {step && <button className="stepbtn" disabled={!step.prev} onClick={step.prev}><Icon n="left" />上一個</button>}
         <div>
           <button className="btn primary big" onClick={() => onAnswer(true)}><Icon n="check" />已會</button>
           <span className="note">過幾天再考你</span>
@@ -97,16 +101,17 @@ export function AnswerButtons({ onAnswer, practiceNote }: { onAnswer: (ok: boole
           <button className="btn big" onClick={() => onAnswer(false)}><Icon n="retry" />再練</button>
           <span className="note">{practiceNote}</span>
         </div>
+        {step && <button className="stepbtn" disabled={!step.next} onClick={step.next}><Icon n="right" />下一個</button>}
       </div>
     </div>
   )
 }
 
-export function MarkButtons({ id, onDone }: { id: string; onDone?: (ok: boolean) => void }) {
+export function MarkButtons({ id, onDone, step }: { id: string; onDone?: (ok: boolean) => void; step?: Step }) {
   const st = useProgress()[id]
   return (
     <div className="marks">
-      <AnswerButtons onAnswer={(ok) => { mark(id, ok); onDone?.(ok) }} practiceNote="今天複習時再出現" />
+      <AnswerButtons onAnswer={(ok) => { mark(id, ok); onDone?.(ok) }} practiceNote="今天再考一次" step={step} />
       {st && (
         <div className="row">
           <span className="note">{st.status === 'known' ? '已會' : '再練'}・{dueLabel(st.due)}</span>
@@ -117,7 +122,7 @@ export function MarkButtons({ id, onDone }: { id: string; onDone?: (ok: boolean)
   )
 }
 
-export function WordCard({ w, onMarked, showLesson }: { w: Word; onMarked?: () => void; showLesson?: boolean }) {
+export function WordCard({ w, onMarked, showLesson, step }: { w: Word; onMarked?: () => void; showLesson?: boolean; step?: Step }) {
   const lid = lessonOfWord[w.id]
   return (
     <div className="card panel split">
@@ -127,7 +132,7 @@ export function WordCard({ w, onMarked, showLesson }: { w: Word; onMarked?: () =
       </div>
       <div className="media"><Video w={w} /></div>
       <div className="side">
-        <MarkButtons id={w.id} onDone={onMarked} />
+        <MarkButtons id={w.id} onDone={onMarked} step={step} />
         <Details w={w} />
       </div>
     </div>

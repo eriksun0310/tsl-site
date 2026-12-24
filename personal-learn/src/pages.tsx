@@ -147,14 +147,14 @@ export function LessonPage({ id }: { id: string }) {
   return (
     <>
       <p className="note crumb"><a href="#/lessons">課程</a> / {l.kind === 'review' ? '階段複習' : `第 ${l.no} 課`}</p>
-      <h1>{l.title}</h1>
+      <h1 className="pagetitle">{l.title}</h1>
       <div className="block">
         <div>{done ? `${l.words.length} 個都看過了` : `第 ${i + 1} 個，共 ${l.words.length} 個・已標記 ${marked} 個`}</div>
         <div className="bar" role="progressbar" aria-label="本課已標記的詞" aria-valuemin={0} aria-valuemax={l.words.length} aria-valuenow={marked}>
           <i style={{ width: `${(marked / l.words.length) * 100}%` }} />
         </div>
       </div>
-      <p className="note">{l.kind === 'review' ? '這幾課裡比較難的詞，再看一次。' : `${l.words.length} 個詞，其中 ${l.words.length - two} 個單手、${two} 個雙手。`}</p>
+      <p className="note crumb">{l.kind === 'review' ? '這幾課裡比較難的詞，再看一次。' : `${l.words.length} 個詞，其中 ${l.words.length - two} 個單手、${two} 個雙手。`}</p>
       <div className="tabs block" role="tablist">
         {l.words.map((id2, k) => {
           const s = st[id2]?.status
@@ -182,8 +182,8 @@ export function LessonPage({ id }: { id: string }) {
           </div>
         ) : (
           <>
-            <WordCard w={w} onMarked={afterMark} />
-            <div className="row between block">
+            <WordCard w={w} onMarked={afterMark} step={{ prev: i > 0 ? () => go(i - 1) : undefined, next: i < l.words.length - 1 ? () => go(i + 1) : undefined }} />
+            <div className="row between block stepnav">
               <button className="btn small" disabled={i === 0} onClick={() => go(i - 1)}><Icon n="left" />上一個</button>
               <button className="btn small" disabled={i === l.words.length - 1} onClick={() => go(i + 1)}>下一個<Icon n="right" /></button>
             </div>

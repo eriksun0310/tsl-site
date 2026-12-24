@@ -121,6 +121,7 @@ svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-wid
 
 /* 手機：做成 App 的樣子。上方一條只有頁名，四個分頁固定在最下面，內容貼齊螢幕 */
 .mob { display: none; }
+.stepbtn { display: none; }
 @media (max-width: 719px) {
   html { -webkit-tap-highlight-color: transparent; }
   .desk { display: none; }
@@ -146,5 +147,15 @@ svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-wid
   .tabs::-webkit-scrollbar { display: none; }
   .tab { flex: none; min-height: 40px; padding: var(--s1) var(--s4); }
   .answerbar { bottom: var(--bottom); }
+  /* 上一個／下一個搬進底部按鈕列的兩側，拇指按得到；原本卡片下面那一排收起來 */
+  .stepnav { display: none; }
+  .answerbar > .block { display: none; }
+  .answerbar { padding-left: var(--s3); padding-right: var(--s3); padding-top: var(--s3); }
+  .answers.has-step { grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr) 48px; gap: var(--s2); }
+  .answers .note { font-size: var(--fs-caption); line-height: 1.3; }
+  .stepbtn { display: grid; justify-items: center; align-content: start; gap: var(--s1); padding: var(--s3) 0 0; background: none; border: 0; font: inherit; font-size: var(--fs-caption); line-height: 1.3; color: var(--ink); cursor: pointer; border-radius: var(--r); white-space: nowrap; }
+  .stepbtn svg.ic { width: 28px; height: 28px; }
+  .stepbtn:active { background: var(--soft); }
+  .stepbtn:disabled { opacity: .3; }
   main.is-sub .answerbar { padding-bottom: calc(var(--s3) + env(safe-area-inset-bottom)); }
 }
