@@ -2,6 +2,7 @@
  * 播放器測試台（只在 vite 開發伺服器用，不會進 build）：
  *   /src/player/harness/index.html?word=wo&t=1&hand=right&cam=shoulder   定格（手動時鐘＋固定畫面），給截圖比對
  *   ...&expr=negation|question-yn|question-wh|emphasis  強制表情
+ *   ...&avatar=/avatar-trials/<名字>/model.glb            換角色模型（試角色用，檔案放 public/avatar-trials/）
  *   /src/player/harness/index.html?mode=view&word=ta                      真的 SignPlayerView，自動播放（手機測試）
  *   /src/player/harness/index.html?mode=view&sentence=wo,ni,ta            句子連播
  * window.__player 是 SignPlayer，window.__clock 是手動時鐘。
@@ -66,7 +67,7 @@ if (q.get('mode') === 'view') {
 } else {
   // 定格：兩個框的大小跟原型在 1280 寬視窗時一樣（526 × 394.5）
   const clock = createManualFrameClock();
-  const player: SignPlayer = createSignPlayer({ frameClock: clock, deterministic: true });
+  const player: SignPlayer = createSignPlayer({ frameClock: clock, deterministic: true, ...(q.get('avatar') ? { avatarUrl: q.get('avatar')! } : {}) });
   w.__player = player;
   w.__clock = clock;
   const box = (id: string) => {
