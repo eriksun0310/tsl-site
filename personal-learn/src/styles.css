@@ -122,6 +122,7 @@ svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-wid
 /* 手機：做成 App 的樣子。上方一條只有頁名，四個分頁固定在最下面，內容貼齊螢幕 */
 .mob { display: none; }
 .stepbtn { display: none; }
+.prog .short { display: none; }
 @media (max-width: 719px) {
   html { -webkit-tap-highlight-color: transparent; }
   .desk { display: none; }
@@ -158,4 +159,26 @@ svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-wid
   .stepbtn:active { background: var(--soft); }
   .stepbtn:disabled { opacity: .3; }
   main.is-sub .answerbar { padding-bottom: calc(var(--s3) + env(safe-area-inset-bottom)); }
+}
+
+/* 手機螢幕小：上課畫面壓緊，把高度留給影片 */
+@media (max-width: 719px) {
+  main.is-sub { padding-top: var(--s2); }
+  .prog { display: flex; flex-direction: row-reverse; align-items: center; gap: var(--s3); margin: var(--s1) 0 var(--s2); }
+  .prog .long { display: none; }
+  .prog .short { display: block; font-size: var(--fs-caption); color: var(--muted); white-space: nowrap; line-height: 1; }
+  .prog .bar { flex: 1; margin: 0; }
+  .tabs.block { margin: 0 calc(-1 * var(--s4)) var(--s2); }
+  .tab { min-height: 36px; padding: 2px var(--s3); }
+  .card.panel { padding: var(--s2) var(--s3); gap: var(--s2); }
+  .card .gloss { font-size: var(--fs-title); line-height: 1.2; }
+  .video { aspect-ratio: 16/11; }
+  .controls { flex-wrap: nowrap; gap: var(--s2); margin-top: var(--s1); }
+  .controls .btn.small { min-height: 32px; padding: 2px var(--s2); white-space: nowrap; }
+  .controls .textlink { margin-left: auto; white-space: nowrap; }
+  .answerbar { margin: 0 calc(-1 * var(--s3)); padding: var(--s2) var(--s2) var(--s2); }
+  main.is-sub .answerbar { padding-bottom: calc(var(--s2) + env(safe-area-inset-bottom)); }
+  .answers .btn.big { padding-top: var(--s2); padding-bottom: var(--s2); min-height: 46px; }
+  .stepbtn { padding-top: var(--s1); gap: 0; }
+  .stepbtn svg.ic { width: 24px; height: 24px; }
 }

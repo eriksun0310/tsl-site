@@ -44,8 +44,8 @@ export function Video({ w, autoKey }: { w: Word; autoKey?: string }) {
       </div>
       <div className="row controls" role="group" aria-label="播放設定">
         <button className="btn small" onClick={() => setRate(nextRate)}>速度：{rate === 1 ? '正常' : `${rate}×`}</button>
-        <button className={'btn small' + (loop ? ' on' : '')} onClick={() => setLoop(!loop)}><Icon n="repeat" />重複播放{loop ? '：開' : '：關'}</button>
-        <a className="textlink" href={w.dictUrl} target="_blank" rel="noreferrer"><Icon n="ext" />前往辭典</a>
+        <button className={'btn small' + (loop ? ' on' : '')} onClick={() => setLoop(!loop)}><Icon n="repeat" />重複<span className="desk">播放</span>{loop ? '：開' : '：關'}</button>
+        <a className="textlink" href={w.dictUrl} target="_blank" rel="noreferrer"><Icon n="ext" /><span className="desk">前往</span>辭典</a>
       </div>
     </div>
   )

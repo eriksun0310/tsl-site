@@ -148,8 +148,9 @@ export function LessonPage({ id }: { id: string }) {
     <>
       <p className="note crumb"><a href="#/lessons">課程</a> / {l.kind === 'review' ? '階段複習' : `第 ${l.no} 課`}</p>
       <h1 className="pagetitle">{l.title}</h1>
-      <div className="block">
-        <div>{done ? `${l.words.length} 個都看過了` : `第 ${i + 1} 個，共 ${l.words.length} 個・已標記 ${marked} 個`}</div>
+      <div className="block prog">
+        <div className="long">{done ? `${l.words.length} 個都看過了` : `第 ${i + 1} 個，共 ${l.words.length} 個・已標記 ${marked} 個`}</div>
+        <div className="short" aria-hidden="true">{done ? l.words.length : i + 1} / {l.words.length}</div>
         <div className="bar" role="progressbar" aria-label="本課已標記的詞" aria-valuemin={0} aria-valuemax={l.words.length} aria-valuenow={marked}>
           <i style={{ width: `${(marked / l.words.length) * 100}%` }} />
         </div>
