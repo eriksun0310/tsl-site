@@ -304,3 +304,7 @@ a.chip.btn-like { text-decoration: none; }
 .li.linkli { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s3); row-gap: 0; align-items: center; }
 .li.linkli .g, .li.linkli .d { grid-column: 1; min-width: 0; }
 .li.linkli svg.ic { grid-column: 2; grid-row: 1 / span 2; }
+
+/* 同名詞條的比法切換 */
+.variants { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s2); }
+.tokpanel + .tokpanel { margin-top: var(--s2); }

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { lessons, lessonById, lessonOfWord, wordById, itemById, sentById, sentences, words, topics, searchWords, resources } from './data'
+import { lessons, lessonById, lessonOfWord, wordById, itemById, sentById, sentences, words, courseWords, sentencesOfWord, CATALOG_UNIT, topics, searchWords, resources, type Word } from './data'
 import { useProgress, dueIds, postpone, resetAll, exportJson, importJson } from './store'
 import { Quiz, quizTitle } from './quiz-page'
 import { buildQuiz, sentenceQs } from './quiz'
@@ -17,7 +17,7 @@ const dueSents = (st: ReturnType<typeof useProgress>) => dueIds(st).filter((id) 
 export function Home() {
   const st = useProgress()
   const due = [...dueWords(st), ...dueSents(st)]
-  const recs = Object.keys(st).filter((id) => wordById[id]).map((id) => st[id])
+  const recs = Object.keys(st).filter((id) => wordById[id]?.unit < CATALOG_UNIT).map((id) => st[id])
   const known = recs.filter((r) => r.status === 'known').length
   const practice = recs.filter((r) => r.status === 'practice').length
   const lv = (x: string) => regular.filter((l) => l.level === x)
@@ -46,14 +46,14 @@ export function Home() {
           </>
         )}
       </div>
-      {!fresh && <p className="note center">已會 {known} 個（共 {words.length} 個詞）・還要再練 {practice} 個</p>}
+      {!fresh && <p className="note center">已會 {known} 個（課程共 {courseWords.length} 個詞）・還要再練 {practice} 個</p>}
       <div className="panel goal">
         <div className="note">目標：能力認證 A 等</div>
         {(['A1', 'A2'] as const).map((x) => (
           <div key={x} className="row goalrow"><b>{x}</b><div className="bar"><i style={{ width: `${(doneIn(x) / lv(x).length) * 100}%` }} /></div><span className="note">{doneIn(x)} / {lv(x).length} 課</span></div>
         ))}
         {fresh && <a className="textlink" href={`#/lesson/${lessons[0].id}`}>第一次學手語？先看 3 篇入門<Icon n="right" /></a>}
-        <a className="textlink" href="#/resources">考試怎麼考、其他學習資源<Icon n="right" /></a>
+        <a className="textlink" href="#/resources">考試怎麼考、表達題、延伸閱讀<Icon n="right" /></a>
       </div>
       </div>
     </>
@@ -115,6 +115,7 @@ export function LessonList() {
       {before.length > 0 && <LessonFold label="前面的" items={before} />}
       <LessonGrid items={shown} currentId={next?.id} />
       {after.length > 0 && <LessonFold label="後面的" items={after} />}
+      <p><a className="textlink" href="#/resources">表達題練習、延伸閱讀<Icon n="right" /></a></p>
     </>
   )
 }
@@ -236,7 +237,7 @@ export function WordList({ ids }: { ids: string[] }) {
         const w = wordById[id]
         return (
           <a key={id} className="li" href={`#/word/${id}`}>
-            <span className="g">{w.gloss}</span>
+            <span className="g">{w.gloss}{w.variant && <small> 比法 {w.variant}</small>}{w.alias && <small>（{w.alias.join('、')}）</small>}</span>
             <span className="d">{w.description ?? '（辭典未提供說明）'}</span>
             <span className="chip st">{st[id] ? (st[id].status === 'known' ? '已會' : '再練') : '未學'}</span>
           </a>
@@ -253,16 +254,45 @@ export function WordPage({ id }: { id: string }) {
   if (sn) return (<><p className="crumb"><button className="btn small" onClick={back0}><Icon n="left" />返回</button></p><div className="quizcol"><div className="panel card quizcard"><SentenceView s={sn} /></div></div></>)
   if (!w) return <p>找不到這個詞。</p>
   const back = () => { if (history.length > 1) history.back(); else href('#/browse') }
-  return (<><p className="crumb"><button className="btn small" onClick={back}><Icon n="left" />返回</button></p><WordCard w={w} showLesson /></>)
+  return (<><p className="crumb"><button className="btn small" onClick={back}><Icon n="left" />返回</button></p><WordCard key={w.id} w={w} showLesson /><WordSentences key={'s' + w.id} w={w} /></>)
 }
 
-function TopicChips() {
+/** 這個詞的辭典例句，先列 8 句 */
+function WordSentences({ w }: { w: Word }) {
+  const [all, setAll] = useState(false)
+  const list = sentencesOfWord(w)
+  if (!list.length) return null
+  return (
+    <>
+      <h2>辭典例句（{list.length}）</h2>
+      <div className="list">{(all ? list : list.slice(0, 8)).map((s) => (<a key={s.id} className="li wrongli" href={`#/word/${s.id}`}><span className="d">{s.zh}</span><Icon n="right" /></a>))}</div>
+      {!all && list.length > 8 && <button className="linkbtn" onClick={() => setAll(true)}>顯示全部 {list.length} 句</button>}
+    </>
+  )
+}
+
+function ChipGroup({ list, unit }: { list: typeof topics; unit: string }) {
   const [all, setAll] = useState(false)
   return (
     <div className="chips">
-      {(all ? topics : topics.slice(0, 12)).map((t) => (<a key={t.unit} className="chip btn-like" href={`#/browse?topic=${t.unit}`}>{t.title}（{t.words.length}）</a>))}
-      {!all && topics.length > 12 && <button className="linkbtn" onClick={() => setAll(true)}>顯示全部主題（共 {topics.length} 個）</button>}
+      {(all ? list : list.slice(0, 12)).map((t) => (<a key={t.unit} className="chip btn-like" href={`#/browse?topic=${t.unit}`}>{t.title}（{t.words.length}）</a>))}
+      {!all && list.length > 12 && <button className="linkbtn" onClick={() => setAll(true)}>顯示全部{unit}（共 {list.length} 個）</button>}
     </div>
+  )
+}
+
+function TopicChips() {
+  const course = topics.filter((t) => t.unit < CATALOG_UNIT), rest = topics.filter((t) => t.unit >= CATALOG_UNIT)
+  return (
+    <>
+      <ChipGroup list={course} unit="主題" />
+      {rest.length > 0 && (
+        <>
+          <h2>課程以外的詞（照手形找，{words.length - courseWords.length} 個）</h2>
+          <ChipGroup list={rest} unit="手形" />
+        </>
+      )}
+    </>
   )
 }
 
@@ -308,7 +338,7 @@ export function Review() {
   const [had] = useState(() => due.length > 0 || sessionStorage.getItem('tsl-quiz-return') === 'review')
   if (!had) return (<><h1 className="pagetitle">今日複習</h1><p>今天沒有要複習的詞和句子。</p><a className="btn primary" href="#/lessons">去上課</a></>)
   // 干擾選項從學過的那幾課裡找
-  const pool = [...new Set(Object.keys(st).flatMap((id) => lessonById[lessonOfWord[id]]?.words ?? [id]))].filter((id) => wordById[id]?.videoUrl)
+  const pool = [...new Set(Object.keys(st).flatMap((id) => lessonById[lessonOfWord[id]]?.words ?? (wordById[id] ? [id, ...words.filter((w) => w.unit === wordById[id].unit).slice(0, 10).map((w) => w.id)] : [])))].filter((id) => wordById[id]?.videoUrl)
   const next = nextLesson(st)
   // 句子題的其他選項：學到的那幾課的句子
   const upto = Math.max(0, ...Object.keys(st).map((id) => lessonById[lessonOfWord[id] ?? sentById[id]?.lesson]?.no ?? 0))

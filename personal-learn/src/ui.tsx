@@ -70,6 +70,7 @@ export function Details({ w }: { w: Word }) {
             </>
           )}
           <dt>辭典詞條</dt><dd>{w.dictName ?? <Dash t="未抓到" />}（編號 {w.dictId}）</dd>
+          {w.alias && <><dt>辭典別名</dt><dd>{w.alias.join('、')}</dd></>}
           <dt>主題</dt><dd>{w.topic ?? <Dash />}</dd>
           <dt>詞類</dt><dd>{w.pos ?? <Dash />}</dd>
           <dt>難度</dt><dd>{difficultyLabel(w.difficulty.score)}（{w.difficulty.score}）</dd>
@@ -116,6 +117,9 @@ export function MarkButtons({ id, onDone, step }: { id: string; onDone?: (ok: bo
 export function WordCard({ w, onMarked, showLesson, step, onTitle }: { w: Word; onMarked?: () => void; showLesson?: boolean; step?: Step; onTitle?: () => void }) {
   const lid = lessonOfWord[w.id]
   const [rate, setRate] = useState(1)
+  // 同名詞條：可以在卡片上換看另一種比法；已會／再練還是記在這一課的詞上
+  const [alt, setAlt] = useState({ of: w.id, id: w.id })
+  const shown = alt.of === w.id ? wordById[alt.id] : w
   return (
     <div className="card panel split">
       <div className="head row">
@@ -124,10 +128,20 @@ export function WordCard({ w, onMarked, showLesson, step, onTitle }: { w: Word; 
         {showLesson && lid && <a className="chip" href={`#/lesson/${lid}`}>第 {Number(lid.slice(1))} 課</a>}
         <SpeedButton rate={rate} onChange={setRate} />
       </div>
-      <div className="media"><Video w={w} rate={rate} /></div>
+      <div className="media">
+        <Video w={shown} rate={rate} />
+        {w.variants && (
+          <div className="variants">
+            <span className="note">辭典有 {w.variants.length} 個同名詞條</span>
+            <div className="chips">
+              {w.variants.map((id) => (<button key={id} type="button" className={'chip btn-like' + (shown.id === id ? ' on' : '')} aria-pressed={shown.id === id} onClick={() => setAlt({ of: w.id, id })}>比法 {wordById[id].variant}</button>))}
+            </div>
+          </div>
+        )}
+      </div>
       <div className="side">
         <MarkButtons id={w.id} onDone={onMarked} step={step} />
-        <Details w={w} />
+        <Details w={shown} />
       </div>
     </div>
   )

@@ -105,7 +105,8 @@ test('打字：斜線任一個、數字的國字、前後空白都算對；別�
 
 // ---- 句子題 ----
 import { sentenceQs, quizLessons } from './quiz.ts'
-const sents = read('sentences.json')
+// 排進課程的句子（課程以外詞條的例句 lesson 是空的，只掛在詞的頁面）
+const sents = read('sentences.json').filter((s: { lesson: string }) => s.lesson)
 // 句子包成跟詞一樣的形狀（跟 data.ts 的 asWord 同樣的欄位）
 const sdict = Object.fromEntries(sents.map((s: { id: string; zh: string; videoUrl: string }) => [s.id, { id: s.id, gloss: s.zh, videoUrl: s.videoUrl, similar: { sameEntry: [], sameCodes: [] }, sentence: s }]))
 const all = { ...dict, ...sdict }
@@ -127,7 +128,8 @@ test('句子裡對得上的詞都查得到，而且不會比這一課晚教', ()
   const noOf: Record<string, number> = {}
   for (const l of lessons) if (l.kind === 'lesson') for (const id of [...l.words, ...(l.extra ?? [])]) noOf[id] = l.no
   const lno = Object.fromEntries(lessons.map((l: { id: string; no: number }) => [l.id, l.no]))
-  for (const s of sents) for (const k of s.tokens) if (k.w) {
+  // 原形對應（k.base）和課程以外的詞是另外補上的對照，不算在「先教過」裡
+  for (const s of sents) for (const k of s.tokens) if (k.w && !k.base && !k.alts && !dict[k.w].alias?.includes(k.t) && noOf[k.w] !== undefined) {
     assert.ok(dict[k.w], `${s.id} 的 ${k.t}`)
     assert.ok(noOf[k.w] <= lno[s.lesson], `${s.id} 的 ${k.t} 在第 ${noOf[k.w]} 課，句子在第 ${lno[s.lesson]} 課`)
   }
@@ -169,4 +171,47 @@ test('課程裡的文章和模擬考都放得進去，原本的課和小考順�
   assert.deepEqual(lessons.filter((l: { kind: string }) => l.kind === 'mock').map((l: { id: string }) => l.id), ['M-A1', 'M-A2'])
   const nos = lessons.filter((l: { kind: string }) => l.kind === 'lesson').map((l: { no: number }) => l.no)
   assert.deepEqual(nos, nos.map((_: number, i: number) => i + 1))
+})
+
+// ---- 收進全部辭典詞條之後的資料 ----
+const sentences = read('sentences.json'), articles = read('articles.json')
+type W = { id: string; unit: number; dictId: number; variant?: string; variants?: string[] }
+
+test('詞 id 不重複；原本的 id 照舊（進度存在 localStorage）', () => {
+  assert.equal(Object.keys(dict).length, words.length)
+  for (const id of ['wo', 'ni']) assert.ok(dict[id])
+})
+
+test('課程以外的詞不排進任何一課', () => {
+  const inLesson = new Set(lessons.flatMap((l: { words: string[]; review: string[] }) => [...l.words, ...l.review]))
+  for (const w of words as W[]) if (w.unit >= 1000) assert.ok(!inLesson.has(w.id), w.id)
+})
+
+test('同名詞條互相指得到，比法從 A 排', () => {
+  for (const w of words as W[]) {
+    if (!w.variants) continue
+    assert.ok(w.variants.length >= 2 && w.variants.includes(w.id))
+    assert.equal(w.variant, 'ABCDEFGH'[w.variants.indexOf(w.id)])
+    for (const v of w.variants) assert.equal(dict[v].variants.length, w.variants.length)
+  }
+})
+
+test('例句裡對到的詞都存在；原形要寫明，全部比法要含預設的那一個', () => {
+  const inLesson = new Set(lessons.flatMap((l: { sentences?: string[] }) => l.sentences ?? []))
+  for (const s of sentences) {
+    assert.equal(!!s.lesson, inLesson.has(s.id), s.id)
+    assert.equal(s.reviewed, false)
+    for (const k of s.tokens) {
+      if (k.w) assert.ok(dict[k.w], `${s.id} ${k.t}`)
+      if (k.base) assert.ok(k.t.startsWith(k.base) && k.t !== k.base)
+      if (k.alts) assert.ok(k.alts.includes(k.w) && k.alts.every((v: string) => dict[v]))
+    }
+  }
+})
+
+test('文章都沒有 3D 角色和主站的提示', () => {
+  for (const a of articles) {
+    assert.equal(a.reviewed, false)
+    for (const x of a.sections) for (const p of x.paragraphs) assert.ok(!/3D|單元會補/.test(p), p)
+  }
 })

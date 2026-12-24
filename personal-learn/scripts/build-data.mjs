@@ -15,14 +15,20 @@ const baseRows = rd(path.join(data, 'ids.json'))
 const raw = rd(path.join(data, 'raw-entries.json'))
 const rawSent = opt('raw-sentences.json', {})
 const rawExtra = opt('raw-extra.json', {})
-const strip = (t) => t.replace(/_[A-Za-z0-9]+$/, '')
+// 辭典全部詞條（scripts/fetch-all.mjs）：課程以外的詞只進搜尋和主題瀏覽，不動現有的課
+const rawAll = opt('raw-all.json', { detail: {}, sent: {} })
+// 去掉辭典詞名後面的 _A、_B（括號註記像「(地名)」要留著，那是不同的詞）
+const strip = (t) => t.trim().replace(/\s*_[A-Z]\s*(?=$|[(（])/, '')
+// 排例句到各課時沿用原本的比對方式，課的內容才不會變
+const oldStrip = (t) => t.replace(/_[A-Za-z0-9]+$/, '')
+const phaseOf = (e) => [1, 2, 3, 4, 5].filter((k) => e[`location${k}`]).map((k) => ({ loc: e[`location${k}`], hs: [e[`lo${k}_hs1`] ?? null, e[`lo${k}_hs2`] ?? null] }))
 // 例句用到、課程沒教的詞：辭典查得到的才收，歸在「句子裡的詞」這個主題（900），不佔一般課的名額
 const EXTRA_UNIT = 900
 const extraKey = {}
 const extraRows = []
 for (const [name, e] of Object.entries(rawExtra)) {
   if (!e || !e.id) continue
-  const phase = [1, 2, 3, 4, 5].filter((k) => e[`location${k}`]).map((k) => ({ loc: e[`location${k}`], hs: [e[`lo${k}_hs1`] ?? null, e[`lo${k}_hs2`] ?? null] }))
+  const phase = phaseOf(e)
   const key = 'x-' + e.id
   extraKey[name] = key
   if (extraRows.some((r) => r.key === key)) continue
@@ -73,7 +79,7 @@ function hsComplexity(code) {
 }
 
 const fixDesc = (s) => (s ? s.replace(/\s+([。，；])/g, '$1').trim() : null)
-const words = rows.map((r) => {
+const toWord = (r) => {
   const e = raw[r.dictId] ?? null
   const phases = r.phase ?? []
   const desc = fixDesc(e?.description)
@@ -121,18 +127,21 @@ const words = rows.map((r) => {
     missing: [!e && '辭典詞條', e && !e.video_url && '影片網址', e && !desc && '說明文字', !phases.length && '位置／手形碼'].filter(Boolean),
     _key: JSON.stringify(phases),
   }
-})
+}
+const words = rows.map(toWord)
 // 同形或相近：同一辭典詞條（同義詞）、位置與手形碼完全相同
-const byEntry = {}, byKey = {}
-for (const w of words) {
-  ;(byEntry[w.dictId] ??= []).push(w.id)
-  if (w._key !== '[]') (byKey[w._key] ??= []).push(w.id)
+const linkSimilar = (targets, among) => {
+  const byEntry = {}, byKey = {}
+  for (const w of among) {
+    ;(byEntry[w.dictId] ??= []).push(w.id)
+    if (w._key !== '[]') (byKey[w._key] ??= []).push(w.id)
+  }
+  for (const w of targets) {
+    w.similar.sameEntry = byEntry[w.dictId].filter((i) => i !== w.id)
+    w.similar.sameCodes = (byKey[w._key] ?? []).filter((i) => i !== w.id && !w.similar.sameEntry.includes(i)).slice(0, 8)
+  }
 }
-for (const w of words) {
-  w.similar.sameEntry = byEntry[w.dictId].filter((i) => i !== w.id)
-  w.similar.sameCodes = (byKey[w._key] ?? []).filter((i) => i !== w.id && !w.similar.sameEntry.includes(i)).slice(0, 8)
-  delete w._key
-}
+linkSimilar(words, words)
 
 // ---- 課程 ----
 // 常用程度的依據（推測）：專案課綱路線 grade-c 的單元順序（人稱→問候→數字→家人→時間→…），
@@ -232,11 +241,11 @@ for (const l of out) if (l.kind === 'lesson') for (const id of l.words) lessonNo
 const nameIds = {}
 for (const w of words) {
   if (w.unit === EXTRA_UNIT) continue
-  for (const n of [w.dictName ?? '', strip(w.dictName ?? ''), ...w.gloss.split('／')]) if (n) (nameIds[n] ??= new Set()).add(w.id)
+  for (const n of [w.dictName ?? '', oldStrip(w.dictName ?? ''), ...w.gloss.split('／')]) if (n) (nameIds[n] ??= new Set()).add(w.id)
 }
 /** 例句裡的一個詞名 → 課程裡的詞（多個同名時取最早教的）；沒有就找補充詞；都沒有回傳 null */
 const resolve = (t) => {
-  const c = nameIds[t] ?? nameIds[strip(t)]
+  const c = nameIds[t] ?? nameIds[oldStrip(t)]
   if (c) return [...c].sort((x, y) => lessonNoOf[x] - lessonNoOf[y])[0]
   return extraKey[t] ?? null
 }
@@ -245,7 +254,7 @@ const sents = []
 for (const [entryId, list] of Object.entries(rawSent)) for (const r of list) {
   if (seen.has(r.clip) || !r.video_url || !r.translation) continue
   seen.add(r.clip)
-  const tokens = r.gloss.split(/[/／]/).filter(Boolean).map((t) => ({ t: strip(t), w: resolve(t) }))
+  const tokens = r.gloss.split(/[/／]/).filter((t) => t.trim()).map((t) => ({ t: strip(t), w: resolve(t), _raw: t }))
   const nos = tokens.map((k) => lessonNoOf[k.w]).filter(Boolean)
   sents.push({
     id: 'sen-' + r.clip.split('/').pop(), zh: r.translation.trim(), tokens,
@@ -272,16 +281,119 @@ for (const sn of sents) {
 }
 const usedWords = words.filter((w) => w.unit !== EXTRA_UNIT || placed.has(w.id))
 
+// ---- 課程以外的詞條：照第一個手形分主題 ----
+const haveDict = new Set(usedWords.map((w) => w.dictId))
+const catRows = []
+for (const [id, e] of Object.entries(rawAll.detail)) {
+  if (!e?.name || haveDict.has(Number(id))) continue
+  raw[id] = e
+  const phase = phaseOf(e)
+  catRows.push({ key: 'x-' + id, dictId: Number(id), gloss: strip(e.name), unit: '1000', reviewed: false, sources: [`https://twtsl.ccu.edu.tw/TSL/word/${id}`], hands: phase.some((p) => p.hs[1]) ? 'two' : 'one', phase, srcLesson: 999, srcIdx: catRows.length })
+}
+const catalog = catRows.map(toWord)
+const shapeCount = {}
+for (const w of catalog) { w._shape = w.handshapes[0] ?? ''; shapeCount[w._shape] = (shapeCount[w._shape] ?? 0) + 1 }
+const shapes = Object.keys(shapeCount).sort((a, b) => !a - !b || shapeCount[b] - shapeCount[a])
+for (const w of catalog) {
+  w.unit = 1000 + shapes.indexOf(w._shape)
+  w.topic = w._shape ? `手形「${w._shape}」` : '沒有手形資料'
+  w.theme = '課程以外的辭典詞條'
+}
+const allWords = [...usedWords, ...catalog]
+linkSimilar(catalog, allWords)
+
+// ---- 同名詞條（比法 A／B）----
+const groups = {}
+for (const w of allWords) {
+  const n = w.dictName?.trim()
+  if (n && n !== strip(n)) (groups[strip(n)] ??= new Map()).set(w.dictId, n)
+}
+for (const [, g] of Object.entries(groups)) {
+  if (g.size < 2) continue
+  const dictIds = [...g.entries()].sort((a, b) => a[1].localeCompare(b[1]) || a[0] - b[0]).map(([d]) => d)
+  const first = dictIds.map((d) => allWords.find((w) => w.dictId === d).id)
+  for (const w of allWords) {
+    const k = dictIds.indexOf(w.dictId)
+    if (k < 0) continue
+    w.variant = 'ABCDEFGH'[k]
+    w.variants = first.map((id, i) => (i === k ? w.id : id))
+  }
+}
+
+// ---- 課程以外詞條的例句（只掛在詞的頁面，不排進課）----
+for (const [entryId, list] of Object.entries(rawAll.sent)) for (const r of list) {
+  if (seen.has(r.clip) || !r.video_url || !r.translation || !r.gloss) continue
+  seen.add(r.clip)
+  sents.push({
+    id: 'sen-' + r.clip.split('/').pop(), zh: r.translation.trim(), tokens: r.gloss.split(/[/／]/).filter((t) => t.trim()).map((t) => ({ t: strip(t), w: null, _raw: t })),
+    videoUrl: 'https://twtsl.ccu.edu.tw' + r.video_url,
+    dictUrl: `https://twtsl.ccu.edu.tw/TSL/word/${entryId}`, entry: raw[entryId]?.name ?? null,
+    reviewed: false, lesson: '',
+  })
+}
+
+// ---- 例句裡的詞名對到詞條 ----
+// 課程的詞排在前面，同名時先取課程教的那一個
+const byDictName = {}, byBase = {}
+const numbered = {} // 名稱 → 清單上帶 _A、_B 的詞條
+for (const w of allWords) {
+  const n = w.dictName?.trim()
+  if (n) byDictName[n] ??= w.id
+  for (const k of new Set([n ? strip(n) : '', ...w.gloss.split('／')])) if (k) byBase[k] ??= w.id
+}
+// 別名（同一詞條的其他名稱）排在正式詞名後面
+for (const w of allWords) {
+  const names = [w.dictName, ...(rawAll.names?.[w.dictId] ?? [])].filter(Boolean).map((n) => n.trim())
+  for (const n of names) {
+    byDictName[n] ??= w.id
+    byBase[strip(n)] ??= w.id
+    if (n !== strip(n)) {
+      const g = (numbered[strip(n)] ??= new Map())
+      if (!g.has(w.dictId)) g.set(w.dictId, { id: w.id, name: n })
+    }
+  }
+  const alias = [...new Set(names.map(strip))].filter((n) => n !== strip(w.dictName ?? '') && !w.gloss.split('／').includes(n))
+  if (alias.length) w.alias = alias
+}
+const wordOf = Object.fromEntries(allWords.map((w) => [w.id, w]))
+const match = (rawName, prev) => {
+  const full = rawName.trim(), name = strip(full)
+  // 詞序裡寫明哪一種比法（看_N）：就是那一個
+  if (full !== name && byDictName[full]) return { w: prev && wordOf[prev].dictId === wordOf[byDictName[full]].dictId ? prev : byDictName[full] }
+  let w = prev ?? byBase[name]
+  // 「考試S」這種少打底線的寫法
+  const typo = !w && /^(.*[^A-Za-z])([A-Z])$/.exec(name)
+  if (typo && byDictName[`${typo[1]}_${typo[2]}`]) return { w: byDictName[`${typo[1]}_${typo[2]}`] }
+  let base
+  if (!w) {
+    // 帶人稱的變化形（送我、問我）：對到原形，畫面要寫明
+    const m = /^(.+?)(我|你|他|她|他們|自己)$/.exec(name)
+    if (m && byBase[m[1]]) { base = m[1]; w = byBase[m[1]] }
+  }
+  if (!w) return { w: null }
+  // 詞序沒寫是哪一個：同名（含別名）帶編號的詞條不只一個就全部列出來
+  const same = [...(numbered[base ?? name]?.values() ?? [])].sort((a, b) => a.name.localeCompare(b.name))
+  let alts = wordOf[w].variants
+  if (same.length > 1) {
+    alts = same.map((x) => (x.id === w || wordOf[w].dictId === wordOf[x.id].dictId ? w : x.id))
+    if (!alts.includes(w)) alts.unshift(w)
+  }
+  return { w, ...(alts ? { alts } : {}), ...(base ? { base } : {}) }
+}
+for (const x of sents) x.tokens = x.tokens.map((k) => ({ t: k.t, ...match(k._raw ?? k.t, k.w) }))
+
 // ---- 入門與文法文章（來自專案的知識文章，只讀；每段都有出處，全部未審）----
 const kdir = path.join(root, 'src/content/knowledge')
 const zhKey = (z) => z.replace(/[。？！，、\s?!,.]/g, '')
 const sentByZh = Object.fromEntries(sents.map((x) => [zhKey(x.zh), x.id]))
-const article = (id, title) => {
+// 主站自己的提示（還沒做的功能）不搬
+const SKIP = ['本站目前沒有收錄', '單元會補']
+const article = (id, title, only) => {
   const d = rd(path.join(kdir, id + '.json'))
-  const sections = d.sections.filter((x) => !x.paragraphs.some((p) => p.includes('3D'))).map((x) => {
+  const sections = d.sections.filter((x) => (!only || only.includes(x.heading)) && !x.paragraphs.some((p) => p.includes('3D'))).map((x) => {
     const ex = x.paragraphs.filter((p) => p.startsWith('看示範句：')).flatMap((p) => p.slice(5).split(/(?<=[。？！])/)).map((z) => sentByZh[zhKey(z)]).filter(Boolean)
     const src = [x.source].flat().filter((u) => typeof u === 'string' && u.startsWith('http'))
-    return { heading: x.heading, paragraphs: x.paragraphs.filter((p) => !p.startsWith('看示範句：')), examples: [...new Set(ex)], source: src, sourceLabel: x.sourceLabel ?? null }
+    return { heading: x.heading, paragraphs: x.paragraphs.filter((p) => !p.startsWith('看示範句：') && !SKIP.some((k) => p.includes(k))), examples: [...new Set(ex)], source: src, sourceLabel: x.sourceLabel ?? null }
   }).filter((x) => x.paragraphs.length || x.examples.length)
   return { id, title: title ?? d.title, summary: d.summary, sections, reviewed: false }
 }
@@ -290,8 +402,16 @@ const READS = [
   ['natural-vs-signed', 0, '入門', '手語是什麼'], ['grammar-features', 0, '入門', '看手語要看哪五樣'], ['deaf-etiquette', 0, '入門', '怎麼跟聾人互動'],
   ['grammar-basic', 4, '文法', null], ['grammar-question-space', 9, '文法', null], ['grammar-compare', 9, '文法', null],
   ['grammar-degree-negation', 10, '文法', null], ['grammar-modality', 10, '文法', null], ['grammar-tense', 11, '文法', null],
+  ['grammar-cause-condition', 7, '文法', null], ['grammar-suggest-order', 8, '文法', null], ['grammar-cohesion', 9, '文法', null],
+  ['grammar-change', 10, '文法', null], ['grammar-aspect', 11, '文法', null],
 ]
 const articles = READS.map(([id, , , title]) => article(id, title))
+// 延伸閱讀：不排進課程。[文章, 標題, 只收哪幾段]（法規與翻譯員考試的內容不放）
+const MORE = [
+  ['tsl-origin', '台灣手語的由來'], ['tsl-regional', '南北差異'], ['tsl-status', '手語詞彙的由來和新詞', ['詞彙的由來', '新詞研發']],
+  ['deaf-identity', '聾人、聽障、聽人'], ['deaf-life', '聾人的生活與媒體'], ['deaf-arts', '聾人文學、藝術與聾價值'], ['deaf-orgs', '聾人團體'], ['sign-day', '國際手語日與聽障奧運'],
+]
+const more = MORE.map(([id, title, only]) => ({ ...article(id, title, only), extended: true }))
 const lastOfUnit = (u) => out.reduce((at, l, i) => (l.kind === 'lesson' && l.words.some((w) => unitOf[w] === u) ? i : at), -1)
 const lastOfLevel = (lv) => out.reduce((at, l, i) => (l.level === lv ? i : at), -1)
 // 先算好每個要插進去的項目排在哪一個項目後面，再一次插入（小考緊跟在課後面的話，排在小考後面）
@@ -313,10 +433,10 @@ out.forEach((l, i) => { final.push(l); put(i) })
 
 const inLesson = new Set(out.filter((l) => l.kind === 'lesson').flatMap((l) => l.words))
 const lost = usedWords.filter((w) => !inLesson.has(w.id) && w.unit !== EXTRA_UNIT)
-fs.writeFileSync(path.join(data, 'words.json'), JSON.stringify(usedWords, (k, v) => (k === '_ord' ? undefined : v), 1))
+fs.writeFileSync(path.join(data, 'words.json'), JSON.stringify(allWords, (k, v) => (k.startsWith('_') ? undefined : v)))
 fs.writeFileSync(path.join(data, 'lessons.json'), JSON.stringify(final, null, 1))
-fs.writeFileSync(path.join(data, 'sentences.json'), JSON.stringify(sents, null, 1))
-fs.writeFileSync(path.join(data, 'articles.json'), JSON.stringify(articles, null, 1))
+fs.writeFileSync(path.join(data, 'sentences.json'), JSON.stringify(sents))
+fs.writeFileSync(path.join(data, 'articles.json'), JSON.stringify([...articles, ...more], null, 1))
 const sizes = out.filter((l) => l.kind === 'lesson').map((l) => l.words.length)
 console.log('詞', words.length, '課', sizes.length, '階段複習', out.length - sizes.length, '每課詞數', Math.min(...sizes), '~', Math.max(...sizes), '未入課', lost.length)
 console.log('缺資料', words.filter((w) => w.missing.length).length, '缺手形碼', words.filter((w) => w.difficulty.missingCode).length)

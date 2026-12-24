@@ -236,7 +236,7 @@ export function MockPage({ id }: { id: string }) {
   const pick = (ids: string[], n: number) => [...ids].sort(() => Math.random() - 0.5).slice(0, n)
   return (
     <Quiz id={id} title={l.title} pool={[...words, ...sents]}
-      intro={`共 20 題：看影片選意思 15 題（單詞 5、整句 10），自己比整句 5 題。正式的 A 等是看影片選答案 35 題（70 分）加錄影用手語回答 10 題（60 分），65 分拿 A1、91 分拿 A2。這份只是練習，分數不能直接換算。`}
+      intro={`共 20 題：看影片選意思 15 題（單詞 5、整句 10），自己比整句 5 題。正式的 A 等是看影片選答案 35 題（70 分）加錄影用手語回答 10 題（60 分），65 分拿 A1、91 分拿 A2。做完可以接著練表達題。這份只是練習，分數不能直接換算。`}
       make={() => {
         // 選意思和自己比的句子不重複
         const order = pick(sents, 15)
@@ -252,6 +252,7 @@ export function MockPage({ id }: { id: string }) {
           {nxt
             ? <a className={'btn big wide' + (wrong ? '' : ' primary')} href={`#/lesson/${nxt.id}`}>{nxt.kind === 'lesson' ? `繼續第 ${nxt.no} 課` : `下一步：${nxt.title}`}<Icon n="right" /></a>
             : <a className="btn big wide" href="#/lessons">回課程列表</a>}
+          <a className="btn big wide" href={`#/express/${l.level}`}>練表達題：看手語提問自己回答<Icon n="right" /></a>
           <a className="linkbtn" href="#/resources">去做官方的模擬測試</a>
         </>
       )} />
