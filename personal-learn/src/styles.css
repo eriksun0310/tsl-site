@@ -284,3 +284,23 @@ a.chip.btn-like { text-decoration: none; }
   .li:not(.wrongli) .d { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
   .li:not(.wrongli) .st { grid-column: 2; grid-row: 1; }
 }
+
+/* 句子、文章、目標 */
+.opts.one { grid-template-columns: minmax(0, 1fr); }
+.opts.one .btn.opt { text-align: left; justify-content: flex-start; }
+.sent { font-size: var(--fs-large); }
+.chip.btn-like small { margin-left: var(--s1); color: var(--warn-ink); background: var(--warn-soft); border-radius: 999px; padding: 0 6px; font-size: var(--fs-caption); }
+.chip.btn-like.on small { color: var(--warn-ink); }
+.chip.btn-like.plain { background: none; border: 1px dashed var(--line-strong); cursor: default; }
+.tokpanel { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s3); align-items: start; background: var(--bg); border-radius: var(--r); padding: var(--s2); }
+.tokpanel .video { max-height: 22vh; }
+.order { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.order .btn.opt { flex: 0 1 auto; min-width: 3.5em; }
+.goal { display: grid; gap: var(--s2); margin-top: var(--s4); }
+.goalrow { gap: var(--s3); align-items: center; flex-wrap: nowrap; }
+.goalrow .bar { flex: 1; }
+.goalrow b { min-width: 2em; }
+.card > p { margin: 0; }
+.li.linkli { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s3); row-gap: 0; align-items: center; }
+.li.linkli .g, .li.linkli .d { grid-column: 1; min-width: 0; }
+.li.linkli svg.ic { grid-column: 2; grid-row: 1 / span 2; }

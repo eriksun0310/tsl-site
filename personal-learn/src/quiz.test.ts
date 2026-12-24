@@ -102,3 +102,71 @@ test('打字：斜線任一個、數字的國字、前後空白都算對；別�
   assert.ok(!typedOk('再見', dict.xiexie, dict))
   assert.ok(acceptable(dict.xiexie, dict).length >= 2)
 })
+
+// ---- 句子題 ----
+import { sentenceQs, quizLessons } from './quiz.ts'
+const sents = read('sentences.json')
+// 句子包成跟詞一樣的形狀（跟 data.ts 的 asWord 同樣的欄位）
+const sdict = Object.fromEntries(sents.map((s: { id: string; zh: string; videoUrl: string }) => [s.id, { id: s.id, gloss: s.zh, videoUrl: s.videoUrl, similar: { sameEntry: [], sameCodes: [] }, sentence: s }]))
+const all = { ...dict, ...sdict }
+
+test('每一句都有影片網址、中文、出處，而且排在某一課', () => {
+  const lessonIds = new Set(lessons.map((l: { id: string }) => l.id))
+  for (const s of sents) {
+    assert.match(s.videoUrl, /^https:\/\/twtsl\.ccu\.edu\.tw\/sentence\//)
+    assert.ok(s.zh && s.tokens.length >= 2 && s.dictUrl.startsWith('https://twtsl.ccu.edu.tw/TSL/word/'))
+    assert.equal(s.reviewed, false)
+    assert.ok(lessonIds.has(s.lesson))
+  }
+  const inLessons = lessons.flatMap((l: { sentences?: string[] }) => l.sentences ?? [])
+  assert.equal(inLessons.length, sents.length)
+  assert.equal(new Set(inLessons).size, sents.length)
+})
+
+test('句子裡對得上的詞都查得到，而且不會比這一課晚教', () => {
+  const noOf: Record<string, number> = {}
+  for (const l of lessons) if (l.kind === 'lesson') for (const id of [...l.words, ...(l.extra ?? [])]) noOf[id] = l.no
+  const lno = Object.fromEntries(lessons.map((l: { id: string; no: number }) => [l.id, l.no]))
+  for (const s of sents) for (const k of s.tokens) if (k.w) {
+    assert.ok(dict[k.w], `${s.id} 的 ${k.t}`)
+    assert.ok(noOf[k.w] <= lno[s.lesson], `${s.id} 的 ${k.t} 在第 ${noOf[k.w]} 課，句子在第 ${lno[s.lesson]} 課`)
+  }
+})
+
+test('句子題：選意思有 4 個不同的中文選項，排詞序的選項剛好是每個詞一個', () => {
+  const ids = sents.map((s: { id: string }) => s.id)
+  for (const seed of [1, 2, 3]) {
+    const qs = sentenceQs(ids, ids, all, seeded(seed), 30)
+    assert.equal(qs.length, 30)
+    for (const q of qs) {
+      if (q.type === 'meaning') {
+        assert.equal(q.options.length, 4)
+        assert.ok(q.options.includes(q.id))
+        assert.equal(new Set(q.options.map((o) => all[o].gloss)).size, 4)
+      } else if (q.type === 'order') {
+        const n = all[q.id].sentence.tokens.length
+        assert.ok(n >= 3 && n <= 6)
+        assert.deepEqual([...q.options].sort(), [...Array(n).keys()].map(String).sort())
+      } else assert.equal(q.type, 'sign')
+    }
+    assert.ok(new Set(qs.map((q) => q.type)).size === 3)
+  }
+  assert.ok(sentenceQs(ids, ids, all, seeded(5), 10, ['meaning']).every((q) => q.type === 'meaning'))
+})
+
+test('小考往前找 5 課時跳過文章和模擬考', () => {
+  for (const l of lessons) if (l.kind === 'review') {
+    const got = quizLessons(lessons, l.id)
+    assert.ok(got.length >= 1 && got.length <= 5)
+    assert.ok(got.every((x) => x.kind === 'lesson'))
+  }
+  assert.deepEqual(quizLessons(lessons, 'R01').map((x) => x.no), [1, 2, 3, 4, 5])
+})
+
+test('課程裡的文章和模擬考都放得進去，原本的課和小考順序不變', () => {
+  const kinds = lessons.map((l: { kind: string }) => l.kind)
+  assert.deepEqual(kinds.slice(0, 4), ['read', 'read', 'read', 'lesson'])
+  assert.deepEqual(lessons.filter((l: { kind: string }) => l.kind === 'mock').map((l: { id: string }) => l.id), ['M-A1', 'M-A2'])
+  const nos = lessons.filter((l: { kind: string }) => l.kind === 'lesson').map((l: { no: number }) => l.no)
+  assert.deepEqual(nos, nos.map((_: number, i: number) => i + 1))
+})

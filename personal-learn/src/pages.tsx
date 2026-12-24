@@ -1,22 +1,27 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { lessons, lessonById, lessonOfWord, wordById, words, topics, searchWords } from './data'
+import { lessons, lessonById, lessonOfWord, wordById, itemById, sentById, sentences, words, topics, searchWords, resources } from './data'
 import { useProgress, dueIds, postpone, resetAll, exportJson, importJson } from './store'
 import { Quiz, quizTitle } from './quiz-page'
-import { buildQuiz } from './quiz'
+import { buildQuiz, sentenceQs } from './quiz'
+import { SentenceView, SentenceStage, LinkList, readSet } from './learn'
 import { Icon, WordCard } from './ui'
 
 const href = (h: string) => { location.hash = h }
 const regular = lessons.filter((l) => l.kind === 'lesson')
 /** 第一個還有未標記詞的一般課；全部標記過就是 undefined */
-const nextLesson = (st: ReturnType<typeof useProgress>) => regular.find((l) => l.words.some((id) => !st[id]))
+const nextLesson = (st: ReturnType<typeof useProgress>) => regular.find((l) => [...l.words, ...(l.sentences ?? [])].some((id) => !st[id]))
 // 匯入的進度可能含有不存在的詞，略過
 const dueWords = (st: ReturnType<typeof useProgress>) => dueIds(st).filter((id) => wordById[id])
+const dueSents = (st: ReturnType<typeof useProgress>) => dueIds(st).filter((id) => sentById[id])
 
 export function Home() {
   const st = useProgress()
-  const due = dueWords(st)
-  const known = Object.values(st).filter((r) => r.status === 'known').length
-  const practice = Object.values(st).filter((r) => r.status === 'practice').length
+  const due = [...dueWords(st), ...dueSents(st)]
+  const recs = Object.keys(st).filter((id) => wordById[id]).map((id) => st[id])
+  const known = recs.filter((r) => r.status === 'known').length
+  const practice = recs.filter((r) => r.status === 'practice').length
+  const lv = (x: string) => regular.filter((l) => l.level === x)
+  const doneIn = (x: string) => lv(x).filter((l) => [...l.words, ...(l.sentences ?? [])].every((id) => st[id])).length
   const next = nextLesson(st) ?? regular[0]
   const fresh = Object.keys(st).length === 0
   return (
@@ -27,7 +32,7 @@ export function Home() {
         <div className="note">今天要做的事</div>
         {due.length > 0 ? (
           <>
-            <div className="todo">先複習 {due.length} 個到期的詞</div>
+            <div className="todo">先複習 {due.length} 個到期的詞和句子</div>
             <a className="btn primary big" href="#/review"><Icon n="repeat" />開始複習</a>
             <div className="note">複習完再學第 {next.no} 課。</div>
           </>
@@ -36,12 +41,20 @@ export function Home() {
             <div className="todo">{fresh ? '從第 1 課開始' : `學第 ${next.no} 課`}：{next.title}</div>
             <a className="btn primary big" href={`#/lesson/${next.id}`}><Icon n="book" />{fresh ? '開始第 1 課' : `繼續第 ${next.no} 課`}</a>
             <div className="note">{fresh
-              ? `每課約 10 個詞。看影片，會了按「已會」，還不熟按「再練」，之後會自動安排複習。`
+              ? `每課約 10 個詞，學完接著看用到這些詞的句子。會了按「已會」，還不熟按「再練」，之後會自動安排複習。`
               : '今天沒有要複習的詞。'}</div>
           </>
         )}
       </div>
       {!fresh && <p className="note center">已會 {known} 個（共 {words.length} 個詞）・還要再練 {practice} 個</p>}
+      <div className="panel goal">
+        <div className="note">目標：能力認證 A 等</div>
+        {(['A1', 'A2'] as const).map((x) => (
+          <div key={x} className="row goalrow"><b>{x}</b><div className="bar"><i style={{ width: `${(doneIn(x) / lv(x).length) * 100}%` }} /></div><span className="note">{doneIn(x)} / {lv(x).length} 課</span></div>
+        ))}
+        {fresh && <a className="textlink" href={`#/lesson/${lessons[0].id}`}>第一次學手語？先看 3 篇入門<Icon n="right" /></a>}
+        <a className="textlink" href="#/resources">考試怎麼考、其他學習資源<Icon n="right" /></a>
+      </div>
       </div>
     </>
   )
@@ -51,14 +64,19 @@ function LessonItem({ id, current }: { id: string; current?: boolean }) {
   const st = useProgress()
   const l = lessonById[id]
   // 小考每次重新抽題，沒有「做到哪」可言，只寫題數
-  if (l.kind === 'review') return (<a className="item" href={`#/lesson/${l.id}`}><div className="t">{quizTitle(l.title)}</div><div className="note">隨機抽 10 題</div></a>)
+  if (l.kind === 'review') return (<a className="item" href={`#/lesson/${l.id}`}><div className="t">{quizTitle(l.title)}</div><div className="note">隨機抽 10 題，加這幾課的句子</div></a>)
+  if (l.kind === 'mock') return (<a className="item" href={`#/lesson/${l.id}`}><div className="t">{l.title}</div><div className="note">20 題，照能力認證的題型</div></a>)
+  if (l.kind === 'read') return (<a className="item" href={`#/lesson/${l.id}`}><div className="t">{l.title}</div>{readSet().has(l.id) && <span className="chip"><Icon n="check" />看過了</span>}<div className="note">{l.theme}</div></a>)
+  const ns = l.sentences?.length ?? 0
   const known = l.words.filter((w) => st[w]?.status === 'known').length
   const marked = l.words.some((w) => st[w])
+  const allDone = known === l.words.length && (l.sentences ?? []).every((x) => st[x])
   return (
     <a className={'item' + (current ? ' current' : '')} href={`#/lesson/${l.id}`}>
       <div className="t">第 {l.no} 課　{l.title}</div>
-      {known === l.words.length && <span className="chip"><Icon n="check" />完成</span>}
-      <div className="note">{marked ? `已會 ${known}／${l.words.length}` : `${l.words.length} 個詞`}</div>
+      {allDone && <span className="chip"><Icon n="check" />完成</span>}
+      {l.level && <span className="chip">{l.level}</span>}
+      <div className="note">{marked ? `已會 ${known}／${l.words.length}` : `${l.words.length} 個詞`}{ns > 0 && `・${ns} 句`}</div>
       {marked && <div className="bar"><i style={{ width: `${(known / l.words.length) * 100}%` }} /></div>}
       {/* 整張卡就是連結；這顆只是讓「現在該按哪裡」一眼看得出來 */}
       {current && <span className="btn primary go"><Icon n="book" />{marked ? '繼續這一課' : '開始這一課'}</span>}
@@ -75,7 +93,7 @@ function LessonFold({ label, items }: { label: string; items: typeof lessons }) 
   const n = items.filter((l) => l.kind === 'lesson').length
   return (
     <details className="fold">
-      <summary>{label} {n || items.length} 課</summary>
+      <summary>{n ? `${label} ${n} 課` : `${label} ${items.length} 篇入門文章`}</summary>
       <LessonGrid items={items} />
     </details>
   )
@@ -85,9 +103,10 @@ export function LessonList() {
   const st = useProgress()
   const next = nextLesson(st)
   // 從目前這課起直接顯示 9 個項目，前後的收起來
-  const from = next ? lessons.indexOf(next) : 0
+  // 還沒開始學的人從最前面的入門文章看起
+  const from = next && Object.keys(st).length > 0 ? lessons.indexOf(next) : 0
   const before = lessons.slice(0, from)
-  const shown = next ? lessons.slice(from, from + 9) : lessons
+  const shown = next ? lessons.slice(from, from + 12) : lessons
   const after = lessons.slice(from + shown.length)
   return (
     <>
@@ -106,6 +125,11 @@ export function LessonPage({ id }: { id: string }) {
   // 進來時從第一個還沒標記的詞開始（都標過就從頭）
   const [i, setI] = useState(() => Math.max(0, l ? l.words.findIndex((x) => !st[x]) : 0))
   const [done, setDone] = useState(false)
+  const sents = l?.sentences ?? []
+  // 詞都標過、句子還有沒比過的：直接從那一句開始
+  const [stage, setStage] = useState<'words' | 'sents'>(() => (l && sents.some((x) => !st[x]) && l.words.every((x) => st[x]) ? 'sents' : 'words'))
+  const [sentStart, setSentStart] = useState(() => Math.max(0, sents.findIndex((x) => !st[x])))
+  const [pos, setPos] = useState('')
   const [scrollTick, setScrollTick] = useState(0)
   const [listOpen, setListOpen] = useState(false) // 手機：這一課的詞清單
   const cardRef = useRef<HTMLDivElement>(null)
@@ -120,11 +144,15 @@ export function LessonPage({ id }: { id: string }) {
   const idx = lessons.indexOf(l)
   const nxt = lessons[idx + 1]
   const two = l.words.filter((x) => wordById[x].hands === 'two').length
-  const count = (s: 'known' | 'practice') => l.words.filter((x) => st[x]?.status === s).length
+  // 完成畫面的數字把句子也算進去
+  const count = (s: 'known' | 'practice') => [...l.words, ...sents].filter((x) => st[x]?.status === s).length
   const marked = l.words.filter((x) => st[x]).length
-  const go = (k: number) => { setI(k); setDone(false); setListOpen(false) }
+  const go = (k: number) => { setI(k); setDone(false); setStage('words'); setListOpen(false) }
+  const toSents = () => { setSentStart(0); setPos(''); setDone(false); setStage('sents'); setListOpen(false); setScrollTick((n) => n + 1) }
+  const inSents = stage === 'sents' && !done
+  const links = resources.byUnit[String(wordById[l.words[0]].unit)] ?? []
   const afterMark = () => {
-    if (i === l.words.length - 1) setDone(true); else setI(i + 1)
+    if (i < l.words.length - 1) setI(i + 1); else if (sents.length) { setSentStart(0); setPos(''); setStage('sents') } else setDone(true)
     setScrollTick((n) => n + 1)
   }
   return (
@@ -132,17 +160,17 @@ export function LessonPage({ id }: { id: string }) {
       <p className="note crumb"><a href="#/lessons">課程</a> / 第 {l.no} 課</p>
       <h1 className="pagetitle">{l.title}</h1>
       <div className="block prog">
-        <div className="long">{done ? `${l.words.length} 個都看過了` : `第 ${i + 1} 個，共 ${l.words.length} 個・已標記 ${marked} 個`}</div>
-        <div className="short" aria-hidden="true">{done ? l.words.length : i + 1} / {l.words.length}</div>
+        <div className="long">{done ? '這一課都看過了' : inSents ? (pos || `句子 ${sentStart + 1} / ${sents.length}`) : `第 ${i + 1} 個，共 ${l.words.length} 個・已標記 ${marked} 個`}</div>
+        <div className="short" aria-hidden="true">{done ? `${l.words.length} / ${l.words.length}` : inSents ? (pos || `句子 ${sentStart + 1} / ${sents.length}`) : `${i + 1} / ${l.words.length}`}</div>
         <div className="bar" role="progressbar" aria-label="本課已標記的詞" aria-valuemin={0} aria-valuemax={l.words.length} aria-valuenow={marked}>
           <i style={{ width: `${(marked / l.words.length) * 100}%` }} />
         </div>
       </div>
-      <p className="note crumb">{l.words.length} 個詞，其中 {l.words.length - two} 個單手、{two} 個雙手。</p>
+      <p className="note crumb">{l.words.length} 個詞，其中 {l.words.length - two} 個單手、{two} 個雙手。{sents.length > 0 && `學完詞接著看 ${sents.length} 個句子。`}</p>
       <div className="tabs block desk" role="tablist">
         {l.words.map((id2, k) => {
           const s = st[id2]?.status
-          const cur = !done && k === i
+          const cur = !done && !inSents && k === i
           const gloss = wordById[id2].gloss
           return (
             <button key={id2} role="tab" aria-selected={cur} aria-label={s ? `${gloss}，${s === 'known' ? '已會' : '再練'}` : gloss}
@@ -151,18 +179,22 @@ export function LessonPage({ id }: { id: string }) {
             </button>
           )
         })}
+        {sents.length > 0 && <button role="tab" aria-selected={inSents} className={'tab' + (inSents ? ' cur' : '')} onClick={toSents}>句子（{sents.length}）</button>}
       </div>
       <div ref={cardRef}>
-        {done ? (
+        {inSents ? (
+          <div className="quizcol"><SentenceStage key={sentStart} ids={sents} start={sentStart} onPos={setPos} onDone={() => { setDone(true); setScrollTick((n) => n + 1) }} /></div>
+        ) : done ? (
           <div className="panel card">
             <h2>這課完成，已會 {count('known')} 個、再練 {count('practice')} 個</h2>
             <div className="row">
               {count('practice') > 0 && <a className="btn primary" href="#/review"><Icon n="repeat" />複習再練的 {count('practice')} 個</a>}
               {nxt
-                ? <a className={'btn' + (count('practice') > 0 ? '' : ' primary')} href={`#/lesson/${nxt.id}`}>{nxt.kind === 'review' ? '小考' : '下一課'}<Icon n="right" /></a>
+                ? <a className={'btn' + (count('practice') > 0 ? '' : ' primary')} href={`#/lesson/${nxt.id}`}>{nxt.kind === 'review' ? '小考' : nxt.kind === 'lesson' ? '下一課' : `下一步：${nxt.title}`}<Icon n="right" /></a>
                 : <a className={'btn' + (count('practice') > 0 ? '' : ' primary')} href="#/lessons">回課程列表</a>}
               <button className={count('practice') > 0 ? 'linkbtn' : 'btn'} onClick={() => { go(0); setScrollTick((n) => n + 1) }}><Icon n="retry" />再看一次這課</button>
             </div>
+            {links.length > 0 && (<><div className="note block">想多看一點：這個主題的教學影片（開新分頁）</div><LinkList items={links} /></>)}
           </div>
         ) : (
           <>
@@ -182,12 +214,13 @@ export function LessonPage({ id }: { id: string }) {
             {l.words.map((id2, k) => {
               const s2 = st[id2]?.status
               return (
-                <button key={id2} className={'sheet-li' + (!done && k === i ? ' cur' : '')} onClick={() => go(k)}>
+                <button key={id2} className={'sheet-li' + (!done && !inSents && k === i ? ' cur' : '')} onClick={() => go(k)}>
                   <span>{k + 1}　{wordById[id2].gloss}</span>
-                  <span className={s2 === 'known' ? 'status-known' : 'note'}>{!done && k === i ? '現在' : s2 === 'known' ? '已會' : s2 === 'practice' ? '再練' : '還沒看'}</span>
+                  <span className={s2 === 'known' ? 'status-known' : 'note'}>{!done && !inSents && k === i ? '現在' : s2 === 'known' ? '已會' : s2 === 'practice' ? '再練' : '還沒看'}</span>
                 </button>
               )
             })}
+            {sents.length > 0 && <button className={'sheet-li' + (inSents ? ' cur' : '')} onClick={toSents}><span>句子（{sents.length}）</span><span className="note">{inSents ? '現在' : sents.every((x) => st[x]) ? '比過了' : '還沒比'}</span></button>}
           </div>
         </div>
       )}
@@ -215,6 +248,9 @@ export function WordList({ ids }: { ids: string[] }) {
 
 export function WordPage({ id }: { id: string }) {
   const w = wordById[id]
+  const sn = sentById[id]
+  const back0 = () => { if (history.length > 1) history.back(); else href('#/browse') }
+  if (sn) return (<><p className="crumb"><button className="btn small" onClick={back0}><Icon n="left" />返回</button></p><div className="quizcol"><div className="panel card quizcard"><SentenceView s={sn} /></div></div></>)
   if (!w) return <p>找不到這個詞。</p>
   const back = () => { if (history.length > 1) history.back(); else href('#/browse') }
   return (<><p className="crumb"><button className="btn small" onClick={back}><Icon n="left" />返回</button></p><WordCard w={w} showLesson /></>)
@@ -267,17 +303,20 @@ export function Browse({ q, topic }: { q: string; topic: number | null }) {
 
 export function Review() {
   const st = useProgress()
-  const due = dueWords(st)
+  const due = [...dueWords(st), ...dueSents(st)]
   // 只在進來時決定有沒有東西要複習：做完一輪後到期的詞變 0，仍要留在成績畫面
   const [had] = useState(() => due.length > 0 || sessionStorage.getItem('tsl-quiz-return') === 'review')
-  if (!had) return (<><h1 className="pagetitle">今日複習</h1><p>今天沒有要複習的詞。</p><a className="btn primary" href="#/lessons">去上課</a></>)
+  if (!had) return (<><h1 className="pagetitle">今日複習</h1><p>今天沒有要複習的詞和句子。</p><a className="btn primary" href="#/lessons">去上課</a></>)
   // 干擾選項從學過的那幾課裡找
   const pool = [...new Set(Object.keys(st).flatMap((id) => lessonById[lessonOfWord[id]]?.words ?? [id]))].filter((id) => wordById[id]?.videoUrl)
   const next = nextLesson(st)
+  // 句子題的其他選項：學到的那幾課的句子
+  const upto = Math.max(0, ...Object.keys(st).map((id) => lessonById[lessonOfWord[id] ?? sentById[id]?.lesson]?.no ?? 0))
+  const spool = sentences.filter((x) => lessonById[x.lesson].no <= upto).map((x) => x.id)
   return (
-    <Quiz id="review" title="今日複習" pool={pool} wrongNote="答錯的詞明天會再出現。" onFinish={postpone}
+    <Quiz id="review" title="今日複習" pool={[...pool, ...spool]} wrongNote="答錯的明天會再出現。" onFinish={postpone}
       // 一輪最多 10 題（15 個詞），比較不熟的先考
-      make={() => buildQuiz(pool, wordById, new Set(), Math.random, 10, dueWords(st).slice(0, 15))}
+      make={() => [...buildQuiz(pool, wordById, new Set(), Math.random, 10, dueWords(st).slice(0, 15)), ...sentenceQs(dueSents(st), spool, itemById)]}
       actions={(_wrong, _total, restart) => (due.length > 0
         ? <button className="btn primary big wide" onClick={restart}><Icon n="repeat" />繼續複習剩下的 {due.length} 個</button>
         : next

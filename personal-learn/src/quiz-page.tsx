@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import type { Word } from './data'
-import { lessons, lessonById, wordById } from './data'
+import { lessons, lessonById, itemById as wordById } from './data'
 import { mark, useProgress } from './store'
 import { Icon, Video, SpeedButton } from './ui'
-import { quizPool, buildQuiz, retryQuestions, typedOk, type Question } from './quiz'
+import { quizPool, quizLessons, buildQuiz, sentenceQs, meaningQ, retryQuestions, typedOk, type Question } from './quiz'
 
 /** 一個詞的作答結果；note 是成績畫面上「你選成什麼」那一行 */
 type Result = { id: string; ok: boolean; note: string }
@@ -157,23 +157,66 @@ function SeqQ({ q, onDone }: { q: Question; onDone: (ok: boolean, rs: Result[]) 
   )
 }
 
+/** 看整句，把詞排成老師比的順序（答案是辭典寫的詞序；同名的詞可以互換） */
+function OrderQ({ q, rate, onDone }: { q: Question; rate: number; onDone: (ok: boolean, rs: Result[]) => void }) {
+  const w = wordById[q.id]
+  const toks = w.sentence!.tokens.map((k) => k.t)
+  const [slots, setSlots] = useState<(number | null)[]>(() => toks.map(() => null))
+  const [sent, setSent] = useState(false)
+  const full = slots.every((x) => x !== null)
+  const fill = (n: number) => { const at = slots.indexOf(null); if (at >= 0) setSlots(slots.map((x, m) => (m === at ? n : x))) }
+  const okAt = (n: number) => slots[n] !== null && toks[slots[n]!] === toks[n]
+  const send = () => {
+    const ok = toks.every((_, n) => okAt(n))
+    setSent(true); onDone(ok, [{ id: q.id, ok, note: ok ? '' : `詞序排成「${slots.map((x) => toks[x!]).join('／')}」` }])
+  }
+  const right = toks.every((_, n) => okAt(n))
+  return (
+    <>
+      <Video w={w} autoKey="o" rate={rate} />
+      {sent
+        ? <div className={'verdict ' + (right ? 'good' : 'bad')} role="status"><Icon n={right ? 'check' : 'x'} />{right ? '順序對了' : '順序不對'}：{w.gloss}</div>
+        : <b>照老師比的順序排出來</b>}
+      <div className="order">
+        {toks.map((t, n) => (sent
+          ? <span key={n} className={'btn opt ' + (okAt(n) ? 'ok' : 'no')}>{t}</span>
+          : slots[n] !== null
+            ? <button key={n} type="button" className="btn opt sel" aria-label={`第 ${n + 1} 格：${toks[slots[n]!]}，點一下清掉`} onClick={() => setSlots(slots.map((x, m) => (m === n ? null : x)))}>{toks[slots[n]!]}</button>
+            : <span key={n} className="btn opt empty">{n + 1}</span>))}
+      </div>
+      {sent
+        ? <div className="note">辭典寫的順序：{toks.join('／')}</div>
+        : (
+          <>
+            <div className="order">
+              {q.options.map((o) => (<button key={o} type="button" className={'btn opt' + (slots.includes(Number(o)) ? ' dim' : '')} disabled={slots.includes(Number(o)) || full} onClick={() => fill(Number(o))}>{toks[Number(o)]}</button>))}
+            </div>
+            <div className="answerbar"><button className="btn primary big wide" disabled={!full} onClick={send}>{full ? '送出' : '排好才能送出'}</button></div>
+          </>
+        )}
+    </>
+  )
+}
+
 /** 每 5 課後的小考 */
 export function QuizPage({ id }: { id: string }) {
   const l = lessonById[id]
   const st = useProgress()
   if (!l) return <p>找不到這堂小考。<a href="#/lessons">回課程列表</a></p>
   const pool = quizPool(lessons, id, wordById)
+  const sents = quizLessons(lessons, id).flatMap((x) => x.sentences ?? [])
   const nxt = lessons[lessons.indexOf(l) + 1]
   return (
-    <Quiz id={id} title={quizTitle(l.title)} pool={pool}
-      make={() => buildQuiz(pool, wordById, new Set(Object.keys(st).filter((x) => st[x].status === 'practice')))}
+    <Quiz id={id} title={quizTitle(l.title)} pool={[...pool, ...sents]}
+      // 10 題單詞，後面再加最多 3 題這幾課的句子
+      make={() => [...buildQuiz(pool, wordById, new Set(Object.keys(st).filter((x) => st[x].status === 'practice'))), ...sentenceQs(sents, sents, wordById)]}
       actions={(wrong, total, restart) => {
         const cls = 'btn big wide' + (wrong ? '' : ' primary')
         return (
           <>
             {wrong > 0 && <button className="btn primary big wide" onClick={restart}><Icon n="retry" />再考一次（重新抽 {total} 題）</button>}
             {nxt
-              ? <a className={cls} href={`#/lesson/${nxt.id}`}>{nxt.kind === 'lesson' ? `繼續第 ${nxt.no} 課` : '下一課'}<Icon n="right" /></a>
+              ? <a className={cls} href={`#/lesson/${nxt.id}`}>{nxt.kind === 'lesson' ? `繼續第 ${nxt.no} 課` : `下一步：${nxt.title}`}<Icon n="right" /></a>
               : <a className={cls} href="#/lessons">回課程列表</a>}
             {wrong === 0 && <button className="linkbtn" onClick={restart}>再考一次</button>}
           </>
@@ -182,8 +225,43 @@ export function QuizPage({ id }: { id: string }) {
   )
 }
 
+/** 模擬考：照能力認證 A 等的題型比例出題（看影片選答案為主，加自己比比看）。只考這一段的課 */
+export function MockPage({ id }: { id: string }) {
+  const l = lessonById[id]
+  if (!l) return <p>找不到這份模擬考。<a href="#/lessons">回課程列表</a></p>
+  const mine = lessons.filter((x) => x.kind === 'lesson' && x.level === l.level)
+  const words = mine.flatMap((x) => x.words).filter((x) => wordById[x]?.videoUrl)
+  const sents = mine.flatMap((x) => x.sentences ?? [])
+  const nxt = lessons[lessons.indexOf(l) + 1]
+  const pick = (ids: string[], n: number) => [...ids].sort(() => Math.random() - 0.5).slice(0, n)
+  return (
+    <Quiz id={id} title={l.title} pool={[...words, ...sents]}
+      intro={`共 20 題：看影片選意思 15 題（單詞 5、整句 10），自己比整句 5 題。正式的 A 等是看影片選答案 35 題（70 分）加錄影用手語回答 10 題（60 分），65 分拿 A1、91 分拿 A2。這份只是練習，分數不能直接換算。`}
+      make={() => {
+        // 選意思和自己比的句子不重複
+        const order = pick(sents, 15)
+        return [
+          ...pick(words, 5).map((x) => meaningQ(x, words, wordById)),
+          ...sentenceQs(order.slice(0, 10), sents, wordById, Math.random, 10, ['meaning']),
+          ...sentenceQs(order.slice(10), sents, wordById, Math.random, 5, ['sign']),
+        ]
+      }}
+      actions={(wrong, total, restart) => (
+        <>
+          <button className={'btn big wide' + (wrong ? ' primary' : '')} onClick={restart}><Icon n="retry" />再考一次（重新抽 {total} 題）</button>
+          {nxt
+            ? <a className={'btn big wide' + (wrong ? '' : ' primary')} href={`#/lesson/${nxt.id}`}>{nxt.kind === 'lesson' ? `繼續第 ${nxt.no} 課` : `下一步：${nxt.title}`}<Icon n="right" /></a>
+            : <a className="btn big wide" href="#/lessons">回課程列表</a>}
+          <a className="linkbtn" href="#/resources">去做官方的模擬測試</a>
+        </>
+      )} />
+  )
+}
+
 type QuizProps = {
   id: string; title: string; pool: string[]; make: () => Question[]
+  /** 第一題上面的一段說明（模擬考用） */
+  intro?: string
   /** 成績畫面下方的按鈕：答錯幾個詞、這一輪幾題、重新出一輪 */
   actions: (wrong: number, total: number, restart: () => void) => React.ReactNode
   /** 成績畫面上答錯清單下面的一句說明 */
@@ -192,7 +270,7 @@ type QuizProps = {
   onFinish?: (ids: string[]) => void
 }
 /** 一輪考題：作答、答錯再考一次、成績畫面。小考和每日複習共用 */
-export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish }: QuizProps) {
+export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish, intro }: QuizProps) {
   // 從錯題的單詞頁按返回時，直接回到成績畫面，不重考
   const [saved] = useState(() => loadResult(id))
   const [phase, setPhase] = useState<'main' | 'retry' | 'done'>(saved ? 'done' : 'main')
@@ -220,7 +298,7 @@ export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish }: Qu
         <div className="panel score"><div className="note">答對</div><div className="num">{score} / {full}</div></div>
         {wrong.length > 0 ? (
           <>
-            <h2>答錯的 {wrong.length} 個詞（點一下看這個詞）</h2>
+            <h2>答錯的 {wrong.length} 個（點一下再看一次）</h2>
             <div className="list">
               {wrong.map((r) => (
                 <a key={r.id} className="li wrongli" href={`#/word/${r.id}`} onClick={() => sessionStorage.setItem(RETURN_KEY, id)}>
@@ -280,14 +358,15 @@ export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish }: Qu
         <div className="short">{phase === 'retry' ? `再考一次錯的　${k + 1} / ${total}` : `第 ${k + 1} 題，共 ${total} 題`}</div>
         <div className="bar"><i style={{ width: `${phase === 'retry' ? 100 : ((k + (answered ? 1 : 0)) / total) * 100}%` }} /></div>
       </div>
+      {intro && phase === 'main' && k === 0 && !answered && <p className="note">{intro}</p>}
       <div className="panel card quizcard">
         {q.type === 'meaning' && (
           <>
             <Video w={w} autoKey={`${phase}${k}`} rate={rate} />
-            <div className="row between"><b>這是什麼意思？</b><SpeedButton rate={rate} onChange={setRate} /></div>
+            <div className="row between"><b>{w.sentence ? '這一句是什麼意思？' : '這是什麼意思？'}</b><SpeedButton rate={rate} onChange={setRate} /></div>
             {verdict}
             {ans && !ans.ok && w.description && <div className="note">{w.description}</div>}
-            {typing && !ans ? (
+            {typing && !ans && !w.sentence ? (
               <form className="stack" onSubmit={(e) => { e.preventDefault(); if (!text.trim()) return; const ok = typedOk(text, w, wordById); answer(ok, `你打了「${text.trim()}」`) }}>
                 <input className="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="輸入中文" aria-label="輸入這個手語的意思" autoComplete="off" />
                 <div className="opts">
@@ -295,15 +374,15 @@ export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish }: Qu
                   <button className="btn" type="button" onClick={() => answer(false, '不知道，看了答案')}>不知道，看答案</button>
                 </div>
               </form>
-            ) : (!typing || ans?.chosen) ? (
-              <div className="opts">
+            ) : (!typing || w.sentence || ans?.chosen) ? (
+              <div className={'opts' + (w.sentence ? ' one' : '')}>
                 {q.options.map((oid) => (
                   <button key={oid} className={'btn opt' + optClass(oid)} disabled={!!ans}
                     onClick={() => answer(oid === q.id, `你選了「${wordById[oid].gloss}」`, oid)}>{mark2(oid)}{wordById[oid].gloss}</button>
                 ))}
               </div>
             ) : null}
-            {!ans && <button className="linkbtn center" onClick={() => setTyping(!typing)}>{typing ? '改回選項' : '改用打字回答'}</button>}
+            {!ans && !w.sentence && <button className="linkbtn center" onClick={() => setTyping(!typing)}>{typing ? '改回選項' : '改用打字回答'}</button>}
           </>
         )}
         {q.type === 'pick' && (
@@ -324,7 +403,7 @@ export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish }: Qu
         )}
         {q.type === 'sign' && (
           <>
-            <div className="quizq"><span className="note">自己比比看</span><b>{w.gloss}</b></div>
+            <div className="quizq"><span className="note">{w.sentence ? '自己比比看這一句' : '自己比比看'}</span><b>{w.gloss}</b></div>
             {shown ? (
               <>
                 <Video w={w} autoKey={`${phase}${k}`} rate={rate} />
@@ -341,6 +420,7 @@ export function Quiz({ id, title, pool, make, actions, wrongNote, onFinish }: Qu
         )}
         {q.type === 'match' && <MatchQ key={`${phase}${k}`} q={q} onDone={record} />}
         {q.type === 'seq' && <SeqQ key={`${phase}${k}`} q={q} onDone={record} />}
+        {q.type === 'order' && <OrderQ key={`${phase}${k}`} q={q} rate={rate} onDone={record} />}
         {(answered || (q.type === 'sign' && shown)) && <div className="answerbar">
           {answered ? <button className="btn primary big wide" onClick={next}>{k + 1 < total ? '下一題' : phase === 'main' && results.some((r) => !r.ok) ? '再考一次錯的' : '看成績'}<Icon n="right" /></button>
             : q.type === 'sign' ? (

@@ -1,5 +1,6 @@
 /* global console */
-// 把 ids.json（詞與辭典 id）＋ raw-entries.json（辭典詞條文字）整理成 words.json 與 lessons.json
+// 把 ids.json（詞與辭典 id）＋ raw-entries.json（辭典詞條文字）整理成 words.json 與 lessons.json；
+// 再把 raw-sentences.json（辭典例句）、raw-extra.json（例句用到但課程沒教的詞）、專案的知識文章排進課程，輸出 sentences.json、articles.json
 // 用法：node scripts/build-data.mjs
 import fs from 'node:fs'
 import path from 'node:path'
@@ -9,8 +10,26 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const data = path.resolve(here, '../data')
 const root = path.resolve(here, '../..')
 const rd = (p) => JSON.parse(fs.readFileSync(p, 'utf8'))
-const rows = rd(path.join(data, 'ids.json'))
+const opt = (f, d) => (fs.existsSync(path.join(data, f)) ? rd(path.join(data, f)) : d)
+const baseRows = rd(path.join(data, 'ids.json'))
 const raw = rd(path.join(data, 'raw-entries.json'))
+const rawSent = opt('raw-sentences.json', {})
+const rawExtra = opt('raw-extra.json', {})
+const strip = (t) => t.replace(/_[A-Za-z0-9]+$/, '')
+// 例句用到、課程沒教的詞：辭典查得到的才收，歸在「句子裡的詞」這個主題（900），不佔一般課的名額
+const EXTRA_UNIT = 900
+const extraKey = {}
+const extraRows = []
+for (const [name, e] of Object.entries(rawExtra)) {
+  if (!e || !e.id) continue
+  const phase = [1, 2, 3, 4, 5].filter((k) => e[`location${k}`]).map((k) => ({ loc: e[`location${k}`], hs: [e[`lo${k}_hs1`] ?? null, e[`lo${k}_hs2`] ?? null] }))
+  const key = 'x-' + e.id
+  extraKey[name] = key
+  if (extraRows.some((r) => r.key === key)) continue
+  raw[e.id] = e
+  extraRows.push({ key, dictId: e.id, gloss: strip(e.name), unit: String(EXTRA_UNIT), reviewed: false, sources: [`https://twtsl.ccu.edu.tw/TSL/word/${e.id}`], hands: phase.some((p) => p.hs[1]) ? 'two' : 'one', phase, srcLesson: 999, srcIdx: extraRows.length })
+}
+const rows = [...baseRows, ...extraRows]
 const handshapes = rd(path.join(root, 'docs/research/scripts/hand-lib/handshapes.json'))
 const routes = rd(path.join(root, 'src/content/routes.json'))
 
@@ -22,6 +41,7 @@ for (const f of fs.readdirSync(unitDir)) {
   for (const u of rd(path.join(unitDir, f))) unitInfo[u.id] = { title: u.title, theme: u.theme, stage: u.stage }
 }
 Object.assign(unitInfo, rd(path.join(root, 'src/content/units.json')).reduce((a, u) => ((a[u.id] = { title: u.title, theme: u.theme, stage: u.stage }), a), {}))
+unitInfo[EXTRA_UNIT] = { title: '句子裡的詞', theme: '辭典例句用到、課程沒有另外教的詞', stage: null }
 
 const LOC = {
   '101_forehead': '額頭', '102_temple': '太陽穴', '103_eyes': '眼睛', '104_nose': '鼻子', '105_ears': '耳朵', '106_cheeks': '臉頰',
@@ -197,10 +217,111 @@ for (const l of lessons) {
     out.push({ id: 'R' + String(n / 5).padStart(2, '0'), no: n, kind: 'review', title: `階段複習：第 ${n - 4} 到 ${n} 課`, theme: '每課挑最難的 2 個詞再看一次', stage: lesson.stage, words: picks, review: [], why: '每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。', avgDifficulty: null })
   }
 }
+
+// ---- A1／A2 分段（推測：官方沒有公布 A 等的範圍，照能力指標的描述對單元分）----
+const A1 = new Set([1, 2, 53, 3, 4, 5, 6]), A2 = new Set([7, 8, 9, 10, 11])
+const unitOf = Object.fromEntries(words.map((w) => [w.id, w.unit]))
+for (const l of out) {
+  const u = unitOf[l.words[0]]
+  l.level = l.kind === 'lesson' ? (A1.has(u) ? 'A1' : A2.has(u) ? 'A2' : null) : null
+}
+
+// ---- 句子：辭典例句（整句影片網址、辭典寫的詞序、中文）----
+const lessonNoOf = {}
+for (const l of out) if (l.kind === 'lesson') for (const id of l.words) lessonNoOf[id] = l.no
+const nameIds = {}
+for (const w of words) {
+  if (w.unit === EXTRA_UNIT) continue
+  for (const n of [w.dictName ?? '', strip(w.dictName ?? ''), ...w.gloss.split('／')]) if (n) (nameIds[n] ??= new Set()).add(w.id)
+}
+/** 例句裡的一個詞名 → 課程裡的詞（多個同名時取最早教的）；沒有就找補充詞；都沒有回傳 null */
+const resolve = (t) => {
+  const c = nameIds[t] ?? nameIds[strip(t)]
+  if (c) return [...c].sort((x, y) => lessonNoOf[x] - lessonNoOf[y])[0]
+  return extraKey[t] ?? null
+}
+const seen = new Set()
+const sents = []
+for (const [entryId, list] of Object.entries(rawSent)) for (const r of list) {
+  if (seen.has(r.clip) || !r.video_url || !r.translation) continue
+  seen.add(r.clip)
+  const tokens = r.gloss.split(/[/／]/).filter(Boolean).map((t) => ({ t: strip(t), w: resolve(t) }))
+  const nos = tokens.map((k) => lessonNoOf[k.w]).filter(Boolean)
+  sents.push({
+    id: 'sen-' + r.clip.split('/').pop(), zh: r.translation.trim(), tokens,
+    videoUrl: 'https://twtsl.ccu.edu.tw' + r.video_url,
+    dictUrl: `https://twtsl.ccu.edu.tw/TSL/word/${entryId}`, entry: raw[entryId]?.name ?? null,
+    reviewed: false, _min: nos.length ? Math.max(...nos) : n,
+  })
+}
+// 排在「句子裡最晚教的那個詞」那一課；一課最多 5 句，多的往後一課放。短句先排
+const PER = 5
+const regsByNo = out.filter((l) => l.kind === 'lesson')
+for (const l of regsByNo) { l.sentences = []; l.extra = [] }
+// 同一課裡：新詞少的先排，再來短的先排
+const fresh = (x) => x.tokens.filter((k) => !k.w || k.w.startsWith('x-')).length
+// 一句裡有兩個以上沒教過的詞，對初學太難：排到 A1、A2 的課後面
+const afterA = regsByNo.filter((l) => l.level).length + 1
+for (const x of sents) if (fresh(x) >= 2) x._min = Math.max(x._min, afterA)
+sents.sort((a, b) => a._min - b._min || fresh(a) - fresh(b) || a.tokens.length - b.tokens.length || a.id.localeCompare(b.id))
+const placed = new Set()
+for (const sn of sents) {
+  const l = regsByNo.slice(sn._min - 1).find((x) => x.sentences.length < PER) ?? regsByNo[regsByNo.length - 1]
+  l.sentences.push(sn.id); sn.lesson = l.id; delete sn._min
+  for (const k of sn.tokens) if (k.w?.startsWith('x-') && !placed.has(k.w)) { placed.add(k.w); l.extra.push(k.w) }
+}
+const usedWords = words.filter((w) => w.unit !== EXTRA_UNIT || placed.has(w.id))
+
+// ---- 入門與文法文章（來自專案的知識文章，只讀；每段都有出處，全部未審）----
+const kdir = path.join(root, 'src/content/knowledge')
+const zhKey = (z) => z.replace(/[。？！，、\s?!,.]/g, '')
+const sentByZh = Object.fromEntries(sents.map((x) => [zhKey(x.zh), x.id]))
+const article = (id, title) => {
+  const d = rd(path.join(kdir, id + '.json'))
+  const sections = d.sections.filter((x) => !x.paragraphs.some((p) => p.includes('3D'))).map((x) => {
+    const ex = x.paragraphs.filter((p) => p.startsWith('看示範句：')).flatMap((p) => p.slice(5).split(/(?<=[。？！])/)).map((z) => sentByZh[zhKey(z)]).filter(Boolean)
+    const src = [x.source].flat().filter((u) => typeof u === 'string' && u.startsWith('http'))
+    return { heading: x.heading, paragraphs: x.paragraphs.filter((p) => !p.startsWith('看示範句：')), examples: [...new Set(ex)], source: src, sourceLabel: x.sourceLabel ?? null }
+  }).filter((x) => x.paragraphs.length || x.examples.length)
+  return { id, title: title ?? d.title, summary: d.summary, sections, reviewed: false }
+}
+// [文章, 放在哪個單元的最後一課後面（0＝最前面）, 類別, 標題]
+const READS = [
+  ['natural-vs-signed', 0, '入門', '手語是什麼'], ['grammar-features', 0, '入門', '看手語要看哪五樣'], ['deaf-etiquette', 0, '入門', '怎麼跟聾人互動'],
+  ['grammar-basic', 4, '文法', null], ['grammar-question-space', 9, '文法', null], ['grammar-compare', 9, '文法', null],
+  ['grammar-degree-negation', 10, '文法', null], ['grammar-modality', 10, '文法', null], ['grammar-tense', 11, '文法', null],
+]
+const articles = READS.map(([id, , , title]) => article(id, title))
+const lastOfUnit = (u) => out.reduce((at, l, i) => (l.kind === 'lesson' && l.words.some((w) => unitOf[w] === u) ? i : at), -1)
+const lastOfLevel = (lv) => out.reduce((at, l, i) => (l.level === lv ? i : at), -1)
+// 先算好每個要插進去的項目排在哪一個項目後面，再一次插入（小考緊跟在課後面的話，排在小考後面）
+const inserts = []
+const after = (i) => (out[i + 1]?.kind === 'review' ? i + 1 : i)
+READS.forEach(([id, u, tag], k) => {
+  const a = articles[k]
+  const at = u === 0 ? -1 : after(lastOfUnit(u))
+  inserts.push({ at, ord: k, item: { id: 'A-' + id, no: at < 0 ? 0 : out[at].no, kind: 'read', title: `${tag}：${a.title}`, theme: a.summary, stage: null, words: [], review: [], why: '', avgDifficulty: null, level: null, article: id } })
+})
+for (const lv of ['A1', 'A2']) {
+  const at = after(lastOfLevel(lv))
+  inserts.push({ at, ord: 99, item: { id: 'M-' + lv, no: out[at].no, kind: 'mock', title: `${lv} 模擬考`, theme: '照能力認證 A 等的題型：看影片選答案，加自己比比看', stage: null, words: [], review: [], why: '', avgDifficulty: null, level: lv } })
+}
+const final = []
+const put = (at) => inserts.filter((x) => x.at === at).sort((a, b) => a.ord - b.ord).forEach((x) => final.push(x.item))
+put(-1)
+out.forEach((l, i) => { final.push(l); put(i) })
+
 const inLesson = new Set(out.filter((l) => l.kind === 'lesson').flatMap((l) => l.words))
-const lost = words.filter((w) => !inLesson.has(w.id))
-fs.writeFileSync(path.join(data, 'words.json'), JSON.stringify(words, (k, v) => (k === '_ord' ? undefined : v), 1))
-fs.writeFileSync(path.join(data, 'lessons.json'), JSON.stringify(out, null, 1))
+const lost = usedWords.filter((w) => !inLesson.has(w.id) && w.unit !== EXTRA_UNIT)
+fs.writeFileSync(path.join(data, 'words.json'), JSON.stringify(usedWords, (k, v) => (k === '_ord' ? undefined : v), 1))
+fs.writeFileSync(path.join(data, 'lessons.json'), JSON.stringify(final, null, 1))
+fs.writeFileSync(path.join(data, 'sentences.json'), JSON.stringify(sents, null, 1))
+fs.writeFileSync(path.join(data, 'articles.json'), JSON.stringify(articles, null, 1))
 const sizes = out.filter((l) => l.kind === 'lesson').map((l) => l.words.length)
 console.log('詞', words.length, '課', sizes.length, '階段複習', out.length - sizes.length, '每課詞數', Math.min(...sizes), '~', Math.max(...sizes), '未入課', lost.length)
 console.log('缺資料', words.filter((w) => w.missing.length).length, '缺手形碼', words.filter((w) => w.difficulty.missingCode).length)
+const withS = regsByNo.filter((l) => l.sentences.length)
+const lv = (x) => regsByNo.filter((l) => l.level === x)
+console.log('句子', sents.length, '有句子的課', withS.length, '補充詞', placed.size, '詞名對不到詞條的', sents.flatMap((x) => x.tokens).filter((k) => !k.w).length)
+for (const x of ['A1', 'A2']) console.log(x, '第', lv(x)[0].no, '到', lv(x).at(-1).no, '課，句子', lv(x).reduce((a, l) => a + l.sentences.length, 0))
+console.log('文章', articles.map((a) => `${a.title}(${a.sections.length}段,例句${a.sections.reduce((n, x) => n + x.examples.length, 0)})`).join('、'))

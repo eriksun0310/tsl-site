@@ -1,8 +1,8 @@
 // 小考的出題規則（不碰畫面、不碰存檔，方便測試）
 import type { Word, Lesson } from './data'
 
-// 看影片選意思／分辨相近的詞／自己比比看／配對／連考
-export type QType = 'meaning' | 'pick' | 'sign' | 'match' | 'seq'
+// 看影片選意思／分辨相近的詞／自己比比看／配對／連考／看整句排出詞序
+export type QType = 'meaning' | 'pick' | 'sign' | 'match' | 'seq' | 'order'
 /** ids：這一題考到的詞（配對 4 個、連考 3 個照播放順序，其餘 1 個）；id 是第一個；options：選項 */
 export type Question = { id: string; ids: string[]; type: QType; options: string[] }
 type Dict = Record<string, Word>
@@ -16,14 +16,18 @@ const shuffle = <T,>(a: T[], rng: Rng): T[] => {
 
 /** 小考範圍：這堂小考前面最多 5 堂一般課的詞（碰到上一堂小考就停），只留有影片的 */
 export function quizPool(lessons: Lesson[], quizId: string, dict: Dict): string[] {
+  return [...new Set(quizLessons(lessons, quizId).flatMap((l) => l.words))].filter((id) => dict[id]?.videoUrl)
+}
+/** 這堂小考前面最多 5 堂一般課（文章和模擬考跳過不算，碰到上一堂小考就停） */
+export function quizLessons(lessons: Lesson[], quizId: string): Lesson[] {
   const at = lessons.findIndex((l) => l.id === quizId)
-  const ids: string[] = []
-  let n = 0
-  for (let i = at - 1; i >= 0 && n < 5; i--) {
+  const got: Lesson[] = []
+  for (let i = at - 1; i >= 0 && got.length < 5; i--) {
+    if (lessons[i].kind === 'read' || lessons[i].kind === 'mock') continue
     if (lessons[i].kind !== 'lesson') break
-    ids.unshift(...lessons[i].words); n++
+    got.unshift(lessons[i])
   }
-  return [...new Set(ids)].filter((id) => dict[id]?.videoUrl)
+  return got
 }
 
 const DIGITS = '零一二三四五六七八九十'
@@ -63,6 +67,32 @@ function meaningOptions(w: Word, pool: string[], dict: Dict, rng: Rng): string[]
   add(pool)
   add(w.similar.sameCodes)
   return shuffle([w.id, ...take], rng)
+}
+
+/** 一題「看影片選意思」（詞或句子都可以；pool 用來找另外 3 個選項） */
+export const meaningQ = (id: string, pool: string[], dict: Dict, rng: Rng = Math.random): Question =>
+  ({ id, ids: [id], type: 'meaning', options: meaningOptions(dict[id], pool, dict, rng) })
+
+/**
+ * 句子題：從 from 抽 n 句。輪流出「看整句選意思」「看整句排出詞序」「自己比比看」；
+ * 選項湊不滿 4 個就不出選意思，詞序只出 3 到 6 個詞的句子（選項是下標，同名的詞可以互換）。
+ * kinds 可以指定只出哪幾種。
+ */
+export function sentenceQs(from: string[], pool: string[], dict: Dict, rng: Rng = Math.random, n = 3, kinds: QType[] = ['meaning', 'order', 'sign']): Question[] {
+  const qs: Question[] = []
+  shuffle(from.filter((id) => dict[id]?.sentence), rng).slice(0, n).forEach((id, k) => {
+    const len = dict[id].sentence!.tokens.length
+    const m = meaningQ(id, pool.filter((x) => dict[x]?.sentence), dict, rng)
+    const can: Partial<Record<QType, Question>> = {
+      meaning: m.options.length === 4 ? m : undefined,
+      order: len >= 3 && len <= 6 ? { id, ids: [id], type: 'order', options: shuffle(dict[id].sentence!.tokens.map((_, i) => String(i)), rng) } : undefined,
+      sign: { id, ids: [id], type: 'sign', options: [] },
+    }
+    const want = [...kinds.slice(k % kinds.length), ...kinds.slice(0, k % kinds.length)]
+    const q = want.map((t) => can[t]).find(Boolean) ?? can.sign!
+    qs.push(q)
+  })
+  return qs
 }
 
 /** 分辨題的另一支影片：比法相近、但確定是不同的詞；找不到就回傳 undefined */
