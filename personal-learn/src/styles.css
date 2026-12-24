@@ -34,6 +34,11 @@ main { max-width: 960px; margin: 0 auto; padding: var(--s5) var(--s4) 64px; }
 .item { display: block; text-decoration: none; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s3) var(--s4); }
 .item:hover { border-color: var(--accent); }
 .item .t { font-weight: 500; }
+.item.current { border: 2px solid var(--accent); }
+.fold { margin: var(--s3) 0; }
+.fold summary { cursor: pointer; color: var(--muted); font-size: var(--fs-small); padding: var(--s2) 0; }
+.answers { display: grid; grid-template-columns: repeat(2, minmax(0, 11em)); gap: var(--s3); }
+.answers > div { display: grid; gap: var(--s1); align-content: start; justify-items: stretch; text-align: center; }
 .bar { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; margin-top: var(--s2); }
 .bar > i { display: block; height: 100%; background: var(--accent); }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -93,8 +98,8 @@ svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-wid
   .nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s1); width: 100%; }
   .nav a { justify-content: center; gap: var(--s1); padding: var(--s1); white-space: nowrap; }
 }
-/* 桌機詞卡兩欄：左影片，右詞名、按鈕與說明 */
-@media (min-width: 900px) {
+/* 平板以上詞卡兩欄：左影片，右詞名、按鈕與說明 */
+@media (min-width: 720px) {
   .split { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto 1fr; column-gap: var(--s5); align-items: start; }
   .split > .media { grid-column: 1; grid-row: 1 / span 2; }
   .split > .head { grid-column: 2; grid-row: 1; }
@@ -106,4 +111,16 @@ svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-wid
 .today { display: grid; gap: var(--s3); justify-items: start; margin: var(--s4) 0 var(--s5); border-color: var(--accent); }
 .today .todo { font-size: var(--fs-title); font-weight: 700; line-height: 1.35; }
 .btn.big { font-size: var(--fs-large); padding: 14px 32px; }
-@media (max-width: 480px) { .btn.big { width: 100%; } }
+@media (max-width: 480px) {
+  .btn.big { width: 100%; }
+  .answers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .answers .btn.big { padding-left: var(--s2); padding-right: var(--s2); }
+}
+
+/* 單欄（手機）時「已會／再練」固定在畫面下緣，不用捲就按得到 */
+@media (max-width: 719px) {
+  /* 讓按鈕列以整張詞卡為範圍固定，而不是只在自己的小區塊裡 */
+  .split > .side, .marks { display: contents; }
+  .answerbar { position: sticky; bottom: 0; z-index: 2; background: var(--panel); border-top: 1px solid var(--line); margin: 0 calc(-1 * var(--s4)); padding: var(--s2) var(--s4) var(--s3); }
+  .answerbar .block { margin: 0 0 var(--s2); font-size: var(--fs-small); }
+}

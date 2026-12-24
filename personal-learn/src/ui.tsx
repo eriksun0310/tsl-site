@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { wordById, difficultyLabel, lessonOfWord, type Word } from './data'
-import { mark, clearMark, useProgress } from './store'
+import { mark, clearMark, useProgress, dueLabel } from './store'
 
 const P: Record<string, string> = {
   home: 'M4 11l8-7 8 7M6 10v10h12V10',
@@ -82,25 +82,47 @@ export function Details({ w }: { w: Word }) {
   )
 }
 
-export function MarkButtons({ id, onDone }: { id: string; onDone?: (ok: boolean) => void }) {
-  const st = useProgress()[id]
+/** 「已會／再練」兩顆大按鈕，各自下方一行說明按了會怎樣 */
+export function AnswerButtons({ onAnswer, practiceNote }: { onAnswer: (ok: boolean) => void; practiceNote: string }) {
   return (
-    <div className="row">
-      <button className="btn primary" onClick={() => { mark(id, true); onDone?.(true) }}><Icon n="check" />已會</button>
-      <button className="btn" onClick={() => { mark(id, false); onDone?.(false) }}><Icon n="retry" />再練</button>
-      {st && <button className="linkbtn" onClick={() => clearMark(id)}>清除標記</button>}
-      {st && <span className="note">{st.status === 'known' ? '目前：已會' : '目前：再練'}，下次複習 {st.due}</span>}
+    <div className="answerbar">
+      <div className="block">看完影片選一個：</div>
+      <div className="answers">
+        <div>
+          <button className="btn primary big" onClick={() => onAnswer(true)}><Icon n="check" />已會</button>
+          <span className="note">過幾天再考你</span>
+        </div>
+        <div>
+          <button className="btn big" onClick={() => onAnswer(false)}><Icon n="retry" />再練</button>
+          <span className="note">{practiceNote}</span>
+        </div>
+      </div>
     </div>
   )
 }
 
-export function WordCard({ w, onMarked }: { w: Word; onMarked?: () => void }) {
+export function MarkButtons({ id, onDone }: { id: string; onDone?: (ok: boolean) => void }) {
+  const st = useProgress()[id]
+  return (
+    <div className="marks">
+      <AnswerButtons onAnswer={(ok) => { mark(id, ok); onDone?.(ok) }} practiceNote="今天複習時再出現" />
+      {st && (
+        <div className="row">
+          <span className="note">{st.status === 'known' ? '已會' : '再練'}・{dueLabel(st.due)}</span>
+          <button className="linkbtn" onClick={() => clearMark(id)}>清除標記</button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export function WordCard({ w, onMarked, showLesson }: { w: Word; onMarked?: () => void; showLesson?: boolean }) {
   const lid = lessonOfWord[w.id]
   return (
     <div className="card panel split">
       <div className="head">
         <div className="gloss">{w.gloss}</div>
-        {lid && <div className="chips"><a className="chip" href={`#/lesson/${lid}`}>第 {Number(lid.slice(1))} 課</a></div>}
+        {showLesson && lid && <div className="chips"><a className="chip" href={`#/lesson/${lid}`}>第 {Number(lid.slice(1))} 課</a></div>}
       </div>
       <div className="media"><Video w={w} /></div>
       <div className="side">

@@ -9,7 +9,7 @@ globalThis.localStorage = {
   getItem: (k: string) => mem.get(k) ?? null,
   setItem: (k: string, v: string) => { mem.set(k, v) },
 } as Storage
-const { importJson, exportJson, resetAll, answerReview, dueIds } = await import('./store.ts')
+const { importJson, exportJson, resetAll, answerReview, dueIds, dueLabel } = await import('./store.ts')
 
 const day = (offset: number) => {
   const d = new Date(); d.setDate(d.getDate() + offset)
@@ -56,4 +56,11 @@ test('再練的詞同一輪重排一次；一輪結束後排到明天', () => {
   assert.equal(state().a.status, 'practice')
   assert.equal(state().a.due, day(1))
   assert.deepEqual(dueIds(state()), [])
+})
+
+test('下次複習日講成人話', () => {
+  assert.equal(dueLabel(day(0)), '今天會再複習')
+  assert.equal(dueLabel(day(1)), '明天再複習')
+  assert.equal(dueLabel(day(4)), '4 天後再複習')
+  assert.equal(dueLabel(day(-3)), '今天會再複習')
 })

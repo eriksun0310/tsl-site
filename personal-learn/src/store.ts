@@ -10,6 +10,13 @@ const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).p
 export const today = () => day()
 const addDays = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return day(d) }
 
+/** 下次複習日講成人話；過期的也算今天 */
+export function dueLabel(due: string): string {
+  // 兩邊都當 UTC 午夜相減，避免日光節約時間讓天數不是整數
+  const n = (Date.parse(due) - Date.parse(today())) / 86400000
+  return n <= 0 ? '今天會再複習' : n === 1 ? '明天再複習' : `${n} 天後再複習`
+}
+
 /** 解析並驗證進度內容；不是進度格式就丟出錯誤。匯入與啟動讀檔共用。 */
 function parseState(s: string): State {
   const data: unknown = JSON.parse(s)
