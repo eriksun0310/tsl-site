@@ -76,7 +76,7 @@ function LessonItem({ id, current }: { id: string; current?: boolean }) {
       <div className="t">第 {l.no} 課　{l.title}</div>
       {allDone && <span className="chip"><Icon n="check" />完成</span>}
       {l.level && <span className="chip">{l.level}</span>}
-      <div className="note">{marked ? `已會 ${known}／${l.words.length}` : `${l.words.length} 個詞`}{ns > 0 && `・${ns} 句`}</div>
+      <div className="note">{l.chapter && `${l.chapter}・`}{marked ? `已會 ${known}／${l.words.length}` : `${l.words.length} 個詞`}{ns > 0 && `・${ns} 句`}</div>
       {marked && <div className="bar"><i style={{ width: `${(known / l.words.length) * 100}%` }} /></div>}
       {/* 整張卡就是連結；這顆只是讓「現在該按哪裡」一眼看得出來 */}
       {current && <span className="btn primary go"><Icon n="book" />{marked ? '繼續這一課' : '開始這一課'}</span>}
@@ -167,7 +167,7 @@ export function LessonPage({ id }: { id: string }) {
   const nextLabel = !last ? '下一個' : sents.length ? '看句子' : !nxt ? '下一個' : nxt.kind === 'lesson' ? '下一課' : nxt.kind === 'review' ? '小考' : nxt.kind === 'mock' ? '模擬考' : '看文章'
   return (
     <>
-      <p className="note crumb"><a href="#/lessons">課程</a> / 第 {l.no} 課</p>
+      <p className="note crumb"><a href="#/lessons">課程</a> / 第 {l.no} 課{l.chapter && `・${l.chapter}`}</p>
       <h1 className="pagetitle">{l.title}</h1>
       <div className="block prog">
         <div className="long">{done ? '這一課都看過了' : inSents ? (pos || `句子 ${sentStart + 1} / ${sents.length}`) : `第 ${i + 1} 個，共 ${l.words.length} 個・已標記 ${marked} 個`}</div>

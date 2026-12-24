@@ -30,7 +30,7 @@ export type Lesson = {
   id: string; no: number; kind: 'lesson' | 'review' | 'read' | 'mock'; title: string; theme: string; stage: string | null
   words: string[]; review: string[]; why: string; avgDifficulty: number | null
   /** 這一課的辭典例句；extra 是例句帶進來的新詞；level 是對應能力認證的 A1／A2（推測）；article 是文章 id */
-  sentences?: string[]; extra?: string[]; level: 'A1' | 'A2' | null; article?: string
+  sentences?: string[]; extra?: string[]; level: 'A1' | 'A2' | null; article?: string; chapter?: string // chapter：大主題，同一章的課排在一起
 }
 export const words = wordsJson as unknown as Word[]
 export const lessons = lessonsJson as unknown as Lesson[]

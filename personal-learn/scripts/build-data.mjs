@@ -199,9 +199,9 @@ const grouped = new Set([...planGroups.flatMap((g) => g.words), ...Object.keys(s
 const planned = [
   ...planGroups.map((g) => {
     const ws = g.words.map((id) => { if (!planWord[id]) throw new Error('lesson-groups.json 有不存在的詞 ' + id); return planWord[id] })
-    return { title: g.title, level: g.level ?? null, grouped: true, theme: ws[0].theme, stage: ws[0].stage, words: ws }
+    return { title: g.title, level: g.level ?? null, grouped: true, chapter: g.chapter, theme: g.chapter, stage: ws[0].stage, words: ws }
   }),
-  ...lessons.map((l) => ({ ...l, words: l.words.filter((w) => !grouped.has(w.id)) })).filter((l) => l.words.length),
+  ...lessons.map((l) => ({ ...l, chapter: '組合詞和手形', words: l.words.filter((w) => !grouped.has(w.id)) })).filter((l) => l.words.length),
 ]
 
 // 編號與複習
@@ -216,7 +216,7 @@ for (const l of planned) {
   if (regs[n - 2]) review.push(...hardest(regs[n - 2], 3))
   if (regs[n - 4]) review.push(...hardest(regs[n - 4], 2))
   if (regs[n - 8]) review.push(...hardest(regs[n - 8], 1))
-  const lesson = { id, no: n, kind: 'lesson', title: l.title, theme: l.theme, stage: l.stage, words: l.words.map((w) => w.id), review, why: '' }
+  const lesson = { id, no: n, kind: 'lesson', title: l.title, chapter: l.chapter, theme: l.theme, stage: l.stage, words: l.words.map((w) => w.id), review, why: '' }
   const avg = l.words.reduce((a, w) => a + w.difficulty.score, 0) / l.words.length
   lesson.avgDifficulty = Math.round(avg * 100) / 100
   const two = l.words.filter((w) => w.hands === 'two').length
@@ -242,7 +242,6 @@ for (const l of planned) {
 }
 
 // ---- A1／A2 分段（推測：官方沒有公布 A 等的範圍，照能力指標的描述分；分在哪一級寫在 lesson-groups.json）----
-const unitOf = Object.fromEntries(words.map((w) => [w.id, w.unit]))
 for (const l of out) if (l.kind !== 'lesson') l.level = null
 
 // ---- 句子：辭典例句（整句影片網址、辭典寫的詞序、中文）----
@@ -416,10 +415,10 @@ const article = (id, title, only) => {
 // [文章, 放在哪個單元的最後一課後面（0＝最前面）, 類別, 標題]
 const READS = [
   ['natural-vs-signed', 0, '入門', '手語是什麼'], ['grammar-features', 0, '入門', '看手語要看哪五樣'], ['deaf-etiquette', 0, '入門', '怎麼跟聾人互動'],
-  ['grammar-basic', 4, '文法', null], ['grammar-question-space', 9, '文法', null], ['grammar-compare', 9, '文法', null],
-  ['grammar-degree-negation', 10, '文法', null], ['grammar-modality', 10, '文法', null], ['grammar-tense', 11, '文法', null],
-  ['grammar-cause-condition', 7, '文法', null], ['grammar-suggest-order', 8, '文法', null], ['grammar-cohesion', 9, '文法', null],
-  ['grammar-change', 10, '文法', null], ['grammar-aspect', 11, '文法', null],
+  ['grammar-basic', '人和招呼', '文法', null], ['grammar-question-space', '方向和地方', '文法', null], ['grammar-compare', '方向和地方', '文法', null],
+  ['grammar-degree-negation', '心情和能力', '文法', null], ['grammar-modality', '心情和能力', '文法', null], ['grammar-tense', '以前和以後', '文法', null],
+  ['grammar-cause-condition', '問答', '文法', null], ['grammar-suggest-order', '吃喝和購物', '文法', null], ['grammar-cohesion', '方向和地方', '文法', null],
+  ['grammar-change', '心情和能力', '文法', null], ['grammar-aspect', '以前和以後', '文法', null],
 ]
 const articles = READS.map(([id, , , title]) => article(id, title))
 // 延伸閱讀：不排進課程。[文章, 標題, 只收哪幾段]（法規與翻譯員考試的內容不放）
@@ -428,14 +427,14 @@ const MORE = [
   ['deaf-identity', '聾人、聽障、聽人'], ['deaf-life', '聾人的生活與媒體'], ['deaf-arts', '聾人文學、藝術與聾價值'], ['deaf-orgs', '聾人團體'], ['sign-day', '國際手語日與聽障奧運'],
 ]
 const more = MORE.map(([id, title, only]) => ({ ...article(id, title, only), extended: true }))
-const lastOfUnit = (u) => out.reduce((at, l, i) => (l.kind === 'lesson' && l.words.some((w) => unitOf[w] === u) ? i : at), -1)
+const lastOfChapter = (c) => out.reduce((at, l, i) => (l.kind === 'lesson' && l.chapter === c ? i : at), -1)
 const lastOfLevel = (lv) => out.reduce((at, l, i) => (l.level === lv ? i : at), -1)
 // 先算好每個要插進去的項目排在哪一個項目後面，再一次插入（小考緊跟在課後面的話，排在小考後面）
 const inserts = []
 const after = (i) => (out[i + 1]?.kind === 'review' ? i + 1 : i)
 READS.forEach(([id, u, tag], k) => {
   const a = articles[k]
-  const at = u === 0 ? -1 : after(lastOfUnit(u))
+  const at = u === 0 ? -1 : after(lastOfChapter(u))
   inserts.push({ at, ord: k, item: { id: 'A-' + id, no: at < 0 ? 0 : out[at].no, kind: 'read', title: `${tag}：${a.title}`, theme: a.summary, stage: null, words: [], review: [], why: '', avgDifficulty: null, level: null, article: id } })
 })
 for (const lv of ['A1', 'A2']) {

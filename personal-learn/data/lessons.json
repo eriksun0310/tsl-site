@@ -46,7 +46,8 @@
   "no": 1,
   "kind": "lesson",
   "title": "你、我、他和我們",
-  "theme": "人稱",
+  "chapter": "人和招呼",
+  "theme": "人和招呼",
   "stage": "stage-1",
   "words": [
    "wo",
@@ -72,7 +73,8 @@
   "no": 2,
   "kind": "lesson",
   "title": "這個、那個、是不是",
-  "theme": "人稱",
+  "chapter": "人和招呼",
+  "theme": "人和招呼",
   "stage": "stage-1",
   "words": [
    "zhe",
@@ -100,7 +102,8 @@
   "no": 3,
   "kind": "lesson",
   "title": "打招呼",
-  "theme": "問候、感謝、道歉、祝賀、告別",
+  "chapter": "人和招呼",
+  "theme": "人和招呼",
   "stage": "stage-1",
   "words": [
    "hao",
@@ -133,7 +136,8 @@
   "no": 4,
   "kind": "lesson",
   "title": "禮貌和祝福",
-  "theme": "問候、感謝、道歉、祝賀、告別",
+  "chapter": "人和招呼",
+  "theme": "人和招呼",
   "stage": "stage-1",
   "words": [
    "qing",
@@ -164,71 +168,26 @@
   "extra": []
  },
  {
+  "id": "A-grammar-basic",
+  "no": 4,
+  "kind": "read",
+  "title": "文法：人稱、特徵、動作方式、頻率、喜惡",
+  "theme": "第一、二階段的基本語法點",
+  "stage": null,
+  "words": [],
+  "review": [],
+  "why": "",
+  "avgDifficulty": null,
+  "level": null,
+  "article": "grammar-basic"
+ },
+ {
   "id": "L005",
   "no": 5,
   "kind": "lesson",
-  "title": "學校裡的人",
-  "theme": "人稱",
-  "stage": "stage-1",
-  "words": [
-   "ren",
-   "pengyou",
-   "xuesheng",
-   "laoshi",
-   "tongxue",
-   "nan",
-   "nvsheng",
-   "xuexiao"
-  ],
-  "review": [
-   "banjia",
-   "huanying",
-   "dangao",
-   "shi",
-   "mingzi"
-  ],
-  "why": "8 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.57,
-  "level": "A1",
-  "sentences": [
-   "sen-S-i_b_2",
-   "sen-S-classmate",
-   "sen-S-the_two_of_them",
-   "sen-S-who",
-   "sen-S-friend"
-  ],
-  "extra": []
- },
- {
-  "id": "R01",
-  "no": 5,
-  "kind": "review",
-  "title": "階段複習：第 1 到 5 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-1",
-  "words": [
-   "women",
-   "ta-b",
-   "shi",
-   "mingzi",
-   "duibuqi",
-   "meiguanxi",
-   "banjia",
-   "huanying",
-   "tongxue",
-   "xuexiao"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "L006",
-  "no": 6,
-  "kind": "lesson",
   "title": "數字 0 到 9",
-  "theme": "0 到 10，以及百、千、萬",
+  "chapter": "數字",
+  "theme": "數字",
   "stage": "intro",
   "words": [
    "num-0",
@@ -243,27 +202,49 @@
    "num-9"
   ],
   "review": [
-   "tongxue",
-   "xuexiao",
-   "pengyou",
-   "duibuqi",
-   "meiguanxi"
+   "banjia",
+   "huanying",
+   "dangao",
+   "shi",
+   "mingzi"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 1.01,
   "level": "A1",
-  "sentences": [
-   "sen-S-know_s_2",
-   "sen-S-teacher_n"
-  ],
+  "sentences": [],
   "extra": []
  },
  {
-  "id": "L007",
-  "no": 7,
+  "id": "R01",
+  "no": 5,
+  "kind": "review",
+  "title": "階段複習：第 1 到 5 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "intro",
+  "words": [
+   "women",
+   "ta-b",
+   "shi",
+   "mingzi",
+   "duibuqi",
+   "meiguanxi",
+   "banjia",
+   "huanying",
+   "num-8",
+   "num-0"
+  ],
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L006",
+  "no": 6,
   "kind": "lesson",
   "title": "大數字和多少",
-  "theme": "0 到 10，以及百、千、萬",
+  "chapter": "數字",
+  "theme": "數字",
   "stage": "intro",
   "words": [
    "num-10",
@@ -279,8 +260,8 @@
    "num-8",
    "num-0",
    "num-1",
-   "banjia",
-   "huanying"
+   "duibuqi",
+   "meiguanxi"
   ],
   "why": "8 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 1.22,
@@ -289,11 +270,12 @@
   "extra": []
  },
  {
-  "id": "L008",
-  "no": 8,
+  "id": "L007",
+  "no": 7,
   "kind": "lesson",
   "title": "有沒有和身邊的東西",
-  "theme": "數字、年齡、金額、數量",
+  "chapter": "數字",
+  "theme": "數字",
   "stage": "stage-1",
   "words": [
    "you",
@@ -309,9 +291,8 @@
    "num-10",
    "num-qian",
    "num-wan",
-   "tongxue",
-   "xuexiao",
-   "women"
+   "banjia",
+   "huanying"
   ],
   "why": "8 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.22,
@@ -327,11 +308,12 @@
   ]
  },
  {
-  "id": "L009",
-  "no": 9,
+  "id": "L008",
+  "no": 8,
   "kind": "lesson",
   "title": "家人",
-  "theme": "家庭成員、體型、朋友、同學",
+  "chapter": "家人",
+  "theme": "家人",
   "stage": "stage-1",
   "words": [
    "jiaren",
@@ -351,16 +333,13 @@
    "shouji",
    "num-8",
    "num-0",
-   "shi"
+   "women"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.36,
   "level": "A1",
   "sentences": [
-   "sen-S-older_sister",
    "sen-S-younger_sister_2",
-   "sen-S-school",
-   "sen-S-very",
    "sen-S-sorry"
   ],
   "extra": [
@@ -368,11 +347,12 @@
   ]
  },
  {
-  "id": "L010",
-  "no": 10,
+  "id": "L009",
+  "no": 9,
   "kind": "lesson",
   "title": "人的樣子和變化",
-  "theme": "家庭成員、體型、朋友、同學",
+  "chapter": "家人",
+  "theme": "家人",
   "stage": "stage-1",
   "words": [
    "gao",
@@ -391,7 +371,7 @@
    "meimei",
    "num-10",
    "num-qian",
-   "duibuqi"
+   "shi"
   ],
   "why": "9 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 1.92,
@@ -399,56 +379,21 @@
   "sentences": [
    "sen-S-child",
    "sen-S-dog",
-   "sen-S-the_two_of_us",
    "sen-S-obesity_b",
-   "sen-S-child_2"
+   "sen-S-child_2",
+   "sen-S-willing"
   ],
-  "extra": []
+  "extra": [
+   "x-2457"
+  ]
  },
  {
-  "id": "R02",
+  "id": "L010",
   "no": 10,
-  "kind": "review",
-  "title": "階段複習：第 6 到 10 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-1",
-  "words": [
-   "num-8",
-   "num-0",
-   "num-10",
-   "num-qian",
-   "yifu",
-   "qunzi",
-   "nainai",
-   "jiejie",
-   "pang",
-   "shou"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "A-grammar-basic",
-  "no": 10,
-  "kind": "read",
-  "title": "文法：人稱、特徵、動作方式、頻率、喜惡",
-  "theme": "第一、二階段的基本語法點",
-  "stage": null,
-  "words": [],
-  "review": [],
-  "why": "",
-  "avgDifficulty": null,
-  "level": null,
-  "article": "grammar-basic"
- },
- {
-  "id": "L011",
-  "no": 11,
   "kind": "lesson",
   "title": "一天的時間",
-  "theme": "年月日、星期、早中晚",
+  "chapter": "時間和天氣",
+  "theme": "時間和天氣",
   "stage": "stage-1",
   "words": [
    "jintian",
@@ -467,25 +412,47 @@
    "gou",
    "yifu",
    "qunzi",
-   "banjia"
+   "duibuqi"
   ],
   "why": "9 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.56,
   "level": "A1",
   "sentences": [
-   "sen-S-willing",
    "sen-S-now"
   ],
-  "extra": [
-   "x-2457"
-  ]
+  "extra": []
  },
  {
-  "id": "L012",
-  "no": 12,
+  "id": "R02",
+  "no": 10,
+  "kind": "review",
+  "title": "階段複習：第 6 到 10 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-1",
+  "words": [
+   "num-10",
+   "num-qian",
+   "yifu",
+   "qunzi",
+   "nainai",
+   "jiejie",
+   "pang",
+   "shou",
+   "meitian",
+   "wanshang"
+  ],
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L011",
+  "no": 11,
   "kind": "lesson",
   "title": "星期、月和年",
-  "theme": "年月日、星期、早中晚",
+  "chapter": "時間和天氣",
+  "theme": "時間和天氣",
   "stage": "stage-1",
   "words": [
    "shangxingqi",
@@ -503,7 +470,7 @@
    "zhongwu",
    "nainai",
    "jiejie",
-   "tongxue"
+   "banjia"
   ],
   "why": "8 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.34,
@@ -516,11 +483,12 @@
   "extra": []
  },
  {
-  "id": "L013",
-  "no": 13,
+  "id": "L012",
+  "no": 12,
   "kind": "lesson",
   "title": "天氣和外面",
-  "theme": "家中用品、學校生活、天氣",
+  "chapter": "時間和天氣",
+  "theme": "時間和天氣",
   "stage": "stage-1",
   "words": [
    "tianqi",
@@ -555,11 +523,12 @@
   ]
  },
  {
-  "id": "L014",
-  "no": 14,
+  "id": "L013",
+  "no": 13,
   "kind": "lesson",
   "title": "家裡",
-  "theme": "家中用品、學校生活、天氣",
+  "chapter": "家裡和學校",
+  "theme": "家裡和學校",
   "stage": "stage-1",
   "words": [
    "zhuozi",
@@ -589,11 +558,50 @@
   "extra": []
  },
  {
+  "id": "L014",
+  "no": 14,
+  "kind": "lesson",
+  "title": "學校裡的人",
+  "chapter": "家裡和學校",
+  "theme": "家裡和學校",
+  "stage": "stage-1",
+  "words": [
+   "ren",
+   "pengyou",
+   "xuesheng",
+   "laoshi",
+   "tongxue",
+   "nan",
+   "nvsheng",
+   "xuexiao"
+  ],
+  "review": [
+   "diannao",
+   "yizi",
+   "chuang",
+   "mingnian",
+   "qunian",
+   "yifu"
+  ],
+  "why": "8 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.57,
+  "level": "A1",
+  "sentences": [
+   "sen-S-i_b_2",
+   "sen-S-classmate",
+   "sen-S-the_two_of_them",
+   "sen-S-the_two_of_us",
+   "sen-S-older_sister"
+  ],
+  "extra": []
+ },
+ {
   "id": "L015",
   "no": 15,
   "kind": "lesson",
   "title": "上課和考試",
-  "theme": "家中用品、學校生活、天氣",
+  "chapter": "家裡和學校",
+  "theme": "家裡和學校",
   "stage": "stage-1",
   "words": [
    "shangke",
@@ -606,20 +614,22 @@
    "xiwang"
   ],
   "review": [
-   "diannao",
-   "yizi",
-   "chuang",
-   "mingnian",
-   "qunian",
-   "yifu"
+   "tongxue",
+   "xuexiao",
+   "pengyou",
+   "taifeng",
+   "tianqi",
+   "nainai"
   ],
   "why": "8 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.08,
   "level": "A1",
   "sentences": [
-   "sen-S-difficult_2",
-   "sen-S-hope_2",
-   "sen-S-start"
+   "sen-S-who",
+   "sen-S-friend",
+   "sen-S-know_s_2",
+   "sen-S-school",
+   "sen-S-teacher_n"
   ],
   "extra": []
  },
@@ -631,14 +641,14 @@
   "theme": "每課挑最難的 2 個詞再看一次",
   "stage": "stage-1",
   "words": [
-   "meitian",
-   "wanshang",
    "mingnian",
    "qunian",
    "taifeng",
    "tianqi",
    "diannao",
    "yizi",
+   "tongxue",
+   "xuexiao",
    "xie",
    "shangke"
   ],
@@ -665,7 +675,8 @@
   "no": 16,
   "kind": "lesson",
   "title": "問、說、懂不懂",
-  "theme": "什麼、誰、哪裡、為什麼、是非問",
+  "chapter": "問答",
+  "theme": "問答",
   "stage": "stage-2",
   "words": [
    "ma",
@@ -682,16 +693,19 @@
    "xie",
    "shangke",
    "nan-b",
-   "taifeng",
-   "tianqi",
-   "nainai"
+   "diannao",
+   "yizi",
+   "pang"
   ],
   "why": "9 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.3,
   "level": "A2",
   "sentences": [
-   "sen-S-correct",
-   "sen-S-please"
+   "sen-S-very",
+   "sen-S-difficult_2",
+   "sen-S-hope_2",
+   "sen-S-start",
+   "sen-S-correct"
   ],
   "extra": []
  },
@@ -700,7 +714,8 @@
   "no": 17,
   "kind": "lesson",
   "title": "哪裡、為什麼、什麼時候",
-  "theme": "什麼、誰、哪裡、為什麼、是非問",
+  "chapter": "問答",
+  "theme": "問答",
   "stage": "stage-2",
   "words": [
    "nali",
@@ -716,14 +731,15 @@
    "dui",
    "daan",
    "shuo",
-   "diannao",
-   "yizi",
-   "pang"
+   "tongxue",
+   "xuexiao",
+   "meitian"
   ],
   "why": "8 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.39,
   "level": "A2",
   "sentences": [
+   "sen-S-please",
    "sen-S-affairs",
    "sen-S-all",
    "sen-S-know_s",
@@ -734,11 +750,26 @@
   ]
  },
  {
+  "id": "A-grammar-cause-condition",
+  "no": 17,
+  "kind": "read",
+  "title": "文法：因果、條件和假設",
+  "theme": "因為、所以、如果",
+  "stage": null,
+  "words": [],
+  "review": [],
+  "why": "",
+  "avgDifficulty": null,
+  "level": null,
+  "article": "grammar-cause-condition"
+ },
+ {
   "id": "L018",
   "no": 18,
   "kind": "lesson",
   "title": "吃和喝",
-  "theme": "喜歡、厭惡、食物、買賣",
+  "chapter": "吃喝和購物",
+  "theme": "吃喝和購物",
   "stage": "stage-2",
   "words": [
    "chi",
@@ -759,7 +790,7 @@
    "nali",
    "xie",
    "shangke",
-   "meitian"
+   "mingnian"
   ],
   "why": "11 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.41,
@@ -778,7 +809,8 @@
   "no": 19,
   "kind": "lesson",
   "title": "買東西",
-  "theme": "喜歡、厭惡、食物、買賣",
+  "chapter": "吃喝和購物",
+  "theme": "吃喝和購物",
   "stage": "stage-2",
   "words": [
    "mai",
@@ -796,7 +828,7 @@
    "zhu",
    "dui",
    "daan",
-   "mingnian"
+   "taifeng"
   ],
   "why": "8 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.56,
@@ -811,11 +843,26 @@
   "extra": []
  },
  {
+  "id": "A-grammar-suggest-order",
+  "no": 19,
+  "kind": "read",
+  "title": "文法：建議意見和時間順序",
+  "theme": "第四階段：建議、事件順序",
+  "stage": null,
+  "words": [],
+  "review": [],
+  "why": "",
+  "avgDifficulty": null,
+  "level": null,
+  "article": "grammar-suggest-order"
+ },
+ {
   "id": "L020",
   "no": 20,
   "kind": "lesson",
   "title": "喜歡和休閒",
-  "theme": "喜歡、厭惡、食物、買賣",
+  "chapter": "喜歡和休閒",
+  "theme": "喜歡和休閒",
   "stage": "stage-2",
   "words": [
    "xihuan",
@@ -834,7 +881,7 @@
    "mai-b",
    "shenmeshihou",
    "weishenme",
-   "taifeng"
+   "diannao"
   ],
   "why": "9 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.52,
@@ -873,25 +920,12 @@
   "level": null
  },
  {
-  "id": "A-grammar-suggest-order",
-  "no": 20,
-  "kind": "read",
-  "title": "文法：建議意見和時間順序",
-  "theme": "第四階段：建議、事件順序",
-  "stage": null,
-  "words": [],
-  "review": [],
-  "why": "",
-  "avgDifficulty": null,
-  "level": null,
-  "article": "grammar-suggest-order"
- },
- {
   "id": "L021",
   "no": 21,
   "kind": "lesson",
   "title": "方向和位置",
-  "theme": "上下前後左右、到、離開、問路",
+  "chapter": "方向和地方",
+  "theme": "方向和地方",
   "stage": "stage-2",
   "words": [
    "shang",
@@ -909,7 +943,7 @@
    "xiang",
    "kafei",
    "shuijiao",
-   "diannao"
+   "tongxue"
   ],
   "why": "8 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.53,
@@ -928,7 +962,8 @@
   "no": 22,
   "kind": "lesson",
   "title": "走和到",
-  "theme": "上下前後左右、到、離開、問路",
+  "chapter": "方向和地方",
+  "theme": "方向和地方",
   "stage": "stage-2",
   "words": [
    "zou",
@@ -968,7 +1003,8 @@
   "no": 23,
   "kind": "lesson",
   "title": "地方和旅行",
-  "theme": "上下前後左右、到、離開、問路",
+  "chapter": "方向和地方",
+  "theme": "方向和地方",
   "stage": "stage-2",
   "words": [
    "taibei",
@@ -1047,7 +1083,8 @@
   "no": 24,
   "kind": "lesson",
   "title": "心情和身體",
-  "theme": "情緒、程度、否定、能力",
+  "chapter": "心情和能力",
+  "theme": "心情和能力",
   "stage": "stage-3",
   "words": [
    "shengqi",
@@ -1087,7 +1124,8 @@
   "no": 25,
   "kind": "lesson",
   "title": "可以、會、不能",
-  "theme": "情緒、程度、否定、能力",
+  "chapter": "心情和能力",
+  "theme": "心情和能力",
   "stage": "stage-3",
   "words": [
    "keyi",
@@ -1144,11 +1182,54 @@
   "level": null
  },
  {
+  "id": "A-grammar-degree-negation",
+  "no": 25,
+  "kind": "read",
+  "title": "文法：程度和否定",
+  "theme": "狀態程度、否定",
+  "stage": null,
+  "words": [],
+  "review": [],
+  "why": "",
+  "avgDifficulty": null,
+  "level": null,
+  "article": "grammar-degree-negation"
+ },
+ {
+  "id": "A-grammar-modality",
+  "no": 25,
+  "kind": "read",
+  "title": "文法：能力、義務和肯定程度",
+  "theme": "會、可以、必須、確定與不確定",
+  "stage": null,
+  "words": [],
+  "review": [],
+  "why": "",
+  "avgDifficulty": null,
+  "level": null,
+  "article": "grammar-modality"
+ },
+ {
+  "id": "A-grammar-change",
+  "no": 25,
+  "kind": "read",
+  "title": "文法：狀態改變",
+  "theme": "從一個狀態變成另一個",
+  "stage": null,
+  "words": [],
+  "review": [],
+  "why": "",
+  "avgDifficulty": null,
+  "level": null,
+  "article": "grammar-change"
+ },
+ {
   "id": "L026",
   "no": 26,
   "kind": "lesson",
   "title": "以前、以後、過了",
-  "theme": "時間詞、事件順序、短對話",
+  "chapter": "以前和以後",
+  "theme": "以前和以後",
   "stage": "stage-3",
   "words": [
    "yiqian",
@@ -1183,34 +1264,6 @@
   ]
  },
  {
-  "id": "A-grammar-degree-negation",
-  "no": 26,
-  "kind": "read",
-  "title": "文法：程度和否定",
-  "theme": "狀態程度、否定",
-  "stage": null,
-  "words": [],
-  "review": [],
-  "why": "",
-  "avgDifficulty": null,
-  "level": null,
-  "article": "grammar-degree-negation"
- },
- {
-  "id": "A-grammar-modality",
-  "no": 26,
-  "kind": "read",
-  "title": "文法：能力、義務和肯定程度",
-  "theme": "會、可以、必須、確定與不確定",
-  "stage": null,
-  "words": [],
-  "review": [],
-  "why": "",
-  "avgDifficulty": null,
-  "level": null,
-  "article": "grammar-modality"
- },
- {
   "id": "A-grammar-tense",
   "no": 26,
   "kind": "read",
@@ -1223,34 +1276,6 @@
   "avgDifficulty": null,
   "level": null,
   "article": "grammar-tense"
- },
- {
-  "id": "A-grammar-cause-condition",
-  "no": 26,
-  "kind": "read",
-  "title": "文法：因果、條件和假設",
-  "theme": "因為、所以、如果",
-  "stage": null,
-  "words": [],
-  "review": [],
-  "why": "",
-  "avgDifficulty": null,
-  "level": null,
-  "article": "grammar-cause-condition"
- },
- {
-  "id": "A-grammar-change",
-  "no": 26,
-  "kind": "read",
-  "title": "文法：狀態改變",
-  "theme": "從一個狀態變成另一個",
-  "stage": null,
-  "words": [],
-  "review": [],
-  "why": "",
-  "avgDifficulty": null,
-  "level": null,
-  "article": "grammar-change"
  },
  {
   "id": "A-grammar-aspect",
@@ -1283,20 +1308,21 @@
   "id": "L027",
   "no": 27,
   "kind": "lesson",
-  "title": "問題與辦法",
-  "theme": "應該、覺得、討論、決定、選擇",
+  "title": "事情的先後",
+  "chapter": "時間和先後",
+  "theme": "時間和先後",
   "stage": "stage-4",
   "words": [
-   "wenti",
-   "banfa",
-   "ccu-1998",
-   "jueding",
-   "xuanze",
-   "taolun",
-   "v2-2102",
-   "juede",
-   "yisi",
-   "edu-ruhe"
+   "shouxian",
+   "zhiqian",
+   "zuihou",
+   "mashang",
+   "turan",
+   "zhongyu",
+   "edu-yijing",
+   "ting",
+   "chixu",
+   "shihou"
   ],
   "review": [
    "ganggang",
@@ -1307,7 +1333,7 @@
    "xihuan"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.92,
+  "avgDifficulty": 2.46,
   "level": null,
   "sentences": [
    "sen-S-rain_2",
@@ -1322,8 +1348,201 @@
   "id": "L028",
   "no": 28,
   "kind": "lesson",
+  "title": "時間（一）：日子和時段",
+  "chapter": "時間和先後",
+  "theme": "時間和先後",
+  "stage": "stage-2",
+  "words": [
+   "ccu-2434",
+   "ccu-1353",
+   "ccu-2711",
+   "ccu-57",
+   "ccu-2943",
+   "ccu-520",
+   "ccu-2935",
+   "ccu-1586",
+   "ccu-72"
+  ],
+  "review": [
+   "ting",
+   "zuihou",
+   "shihou",
+   "yexu",
+   "hui",
+   "zuo"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.39,
+  "level": null,
+  "sentences": [
+   "sen-S-invite",
+   "sen-S-does_not_matter",
+   "sen-S-originally",
+   "sen-S-tired_2",
+   "sen-S-finish_2"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L029",
+  "no": 29,
+  "kind": "lesson",
+  "title": "時間（二）：快慢和頻率",
+  "chapter": "時間和先後",
+  "theme": "時間和先後",
+  "stage": "stage-2",
+  "words": [
+   "ccu-2095",
+   "ccu-1461",
+   "ccu-1678",
+   "ccu-2185",
+   "ccu-1504",
+   "edu-lunliu",
+   "fanfu",
+   "jiaqi"
+  ],
+  "review": [
+   "ccu-2935",
+   "ccu-2943",
+   "ccu-2711",
+   "ganggang",
+   "yuanlai",
+   "zuo-b"
+  ],
+  "why": "8 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.09,
+  "level": null,
+  "sentences": [
+   "sen-S-which_what",
+   "sen-S-grow_up",
+   "sen-S-hope",
+   "sen-S-do",
+   "sen-S-tired"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L030",
+  "no": 30,
+  "kind": "lesson",
+  "title": "季節和假期",
+  "chapter": "時間和先後",
+  "theme": "時間和先後",
+  "stage": "stage-2",
+  "words": [
+   "ccu-3041",
+   "ccu-2461",
+   "law-dongtian",
+   "ccu-3048",
+   "ccu-3047",
+   "ccu-419",
+   "v2-3056",
+   "v2-623",
+   "v2-428"
+  ],
+  "review": [
+   "ccu-2185",
+   "fanfu",
+   "ccu-1678",
+   "ting",
+   "zuihou",
+   "yingguo"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.82,
+  "level": null,
+  "sentences": [
+   "sen-S-afraid_n_2",
+   "sen-S-past",
+   "sen-S-deliver",
+   "sen-S-always",
+   "sen-S-sing"
+  ],
+  "extra": [
+   "x-144",
+   "x-3321",
+   "x-302",
+   "x-67",
+   "x-982",
+   "x-1940"
+  ]
+ },
+ {
+  "id": "R06",
+  "no": 30,
+  "kind": "review",
+  "title": "階段複習：第 26 到 30 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-2",
+  "words": [
+   "ganggang",
+   "yuanlai",
+   "ting",
+   "zuihou",
+   "ccu-2935",
+   "ccu-2943",
+   "ccu-2185",
+   "fanfu",
+   "ccu-419",
+   "ccu-3041"
+  ],
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L031",
+  "no": 31,
+  "kind": "lesson",
+  "title": "問題與辦法",
+  "chapter": "想法和說理",
+  "theme": "想法和說理",
+  "stage": "stage-4",
+  "words": [
+   "wenti",
+   "banfa",
+   "ccu-1998",
+   "jueding",
+   "xuanze",
+   "taolun",
+   "v2-2102",
+   "juede",
+   "yisi",
+   "edu-ruhe"
+  ],
+  "review": [
+   "ccu-419",
+   "ccu-3041",
+   "ccu-3047",
+   "ccu-2935",
+   "ccu-2943",
+   "ku-b"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.92,
+  "level": null,
+  "sentences": [
+   "sen-S-test_b_s",
+   "sen-S-together",
+   "sen-S-go_b_2",
+   "sen-S-immediately",
+   "sen-S-immediately_2"
+  ],
+  "extra": [
+   "x-684",
+   "x-2248",
+   "x-1136",
+   "x-319"
+  ]
+ },
+ {
+  "id": "L032",
+  "no": 32,
+  "kind": "lesson",
   "title": "提醒、要求與允許",
-  "theme": "應該、覺得、討論、決定、選擇",
+  "chapter": "想法和說理",
+  "theme": "想法和說理",
   "stage": "stage-4",
   "words": [
    "zhuyi",
@@ -1342,67 +1561,81 @@
    "v2-2102",
    "ccu-1998",
    "xuanze",
-   "yexu",
-   "hui",
-   "zuo"
+   "ccu-2185",
+   "fanfu",
+   "yexu"
   ],
   "why": "11 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.24,
   "level": null,
   "sentences": [
-   "sen-S-invite",
-   "sen-S-does_not_matter",
-   "sen-S-originally",
-   "sen-S-tired_2",
-   "sen-S-finish_2"
+   "sen-S-long",
+   "sen-S-not_bad",
+   "sen-S-quiet",
+   "sen-S-sky",
+   "sen-S-suddenly_a"
   ],
-  "extra": []
+  "extra": [
+   "x-1225",
+   "x-369",
+   "x-2017",
+   "x-418",
+   "x-672"
+  ]
  },
  {
-  "id": "L029",
-  "no": 29,
+  "id": "L033",
+  "no": 33,
   "kind": "lesson",
-  "title": "事情的先後",
-  "theme": "之前、最後、首先、日常順序",
-  "stage": "stage-4",
+  "title": "確定與推測",
+  "chapter": "想法和說理",
+  "theme": "想法和說理",
+  "stage": "stage-3",
   "words": [
-   "shouxian",
-   "zhiqian",
-   "zuihou",
-   "mashang",
-   "turan",
-   "zhongyu",
-   "edu-yijing",
-   "ting",
-   "chixu",
-   "shihou"
+   "rc-queding",
+   "rc-buyiding",
+   "rc-sihu",
+   "rc-budui",
+   "rc-yiwei",
+   "rc-ouran",
+   "rc-zongshi",
+   "rc-yongyuan",
+   "rc-qingchu"
   ],
   "review": [
    "yinggai",
    "rc-wusuowei",
    "edu-yaoqiu",
-   "ganggang",
-   "yuanlai",
-   "zuo-b"
+   "ccu-419",
+   "ccu-3041",
+   "ganggang"
   ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.46,
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.46,
   "level": null,
   "sentences": [
-   "sen-S-which_what",
-   "sen-S-grow_up",
-   "sen-S-hope",
-   "sen-S-do",
-   "sen-S-tired"
+   "sen-S-table",
+   "sen-S-grandmother",
+   "sen-S-ask",
+   "sen-S-add",
+   "sen-S-chair"
   ],
-  "extra": []
+  "extra": [
+   "x-819",
+   "x-1240",
+   "x-1298",
+   "x-1002",
+   "x-22",
+   "x-827"
+  ]
  },
  {
-  "id": "L030",
-  "no": 30,
+  "id": "L034",
+  "no": 34,
   "kind": "lesson",
   "title": "語句銜接",
-  "theme": "和、還有、而且、但是、一起",
+  "chapter": "想法和說理",
+  "theme": "想法和說理",
   "stage": "stage-4",
   "words": [
    "haiyou",
@@ -1417,58 +1650,37 @@
    "rc-qita"
   ],
   "review": [
-   "ting",
-   "zuihou",
-   "shihou",
+   "rc-buyiding",
+   "rc-queding",
+   "rc-zongshi",
    "v2-2102",
    "ccu-1998",
-   "yingguo"
+   "ting"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.73,
   "level": null,
   "sentences": [
-   "sen-S-afraid_n_2",
-   "sen-S-past",
-   "sen-S-think_2",
-   "sen-S-definite_2",
-   "sen-S-problem_2"
+   "sen-S-for_2",
+   "sen-S-command",
+   "sen-S-laugh",
+   "sen-S-not_good",
+   "sen-S-arrange_2"
   ],
   "extra": [
-   "x-144",
-   "x-290"
+   "x-828",
+   "x-1363",
+   "x-96",
+   "x-1465"
   ]
  },
  {
-  "id": "R06",
-  "no": 30,
-  "kind": "review",
-  "title": "階段複習：第 26 到 30 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-4",
-  "words": [
-   "ganggang",
-   "yuanlai",
-   "v2-2102",
-   "ccu-1998",
-   "yinggai",
-   "rc-wusuowei",
-   "ting",
-   "zuihou",
-   "rc-qita",
-   "geng"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "L031",
-  "no": 31,
+  "id": "L035",
+  "no": 35,
   "kind": "lesson",
   "title": "指示和範圍",
-  "theme": "自己、每、以上、時候",
+  "chapter": "想法和說理",
+  "theme": "想法和說理",
   "stage": "stage-4",
   "words": [
    "mei",
@@ -1486,198 +1698,17 @@
    "he-b",
    "yinggai",
    "rc-wusuowei",
-   "ku-b"
+   "ccu-2935"
   ],
   "why": "8 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.5,
   "level": null,
   "sentences": [
-   "sen-S-deliver",
-   "sen-S-always",
-   "sen-S-sing",
-   "sen-S-test_b_s",
-   "sen-S-together"
-  ],
-  "extra": [
-   "x-3321",
-   "x-302",
-   "x-67",
-   "x-982",
-   "x-1940",
-   "x-684",
-   "x-2248"
-  ]
- },
- {
-  "id": "L032",
-  "no": 32,
-  "kind": "lesson",
-  "title": "原因和結果",
-  "theme": "因為、影響、打破、被、讓",
-  "stage": "stage-5",
-  "words": [
-   "yinwei",
-   "bei",
-   "rang",
-   "yingxiang",
-   "dapo",
-   "huai",
-   "xiaoguo",
-   "rc-zhendui",
-   "edu-touguo"
-  ],
-  "review": [
-   "rc-qizhong",
-   "edu-limian",
-   "fanwei",
-   "ting",
-   "zuihou",
-   "yexu"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.41,
-  "level": null,
-  "sentences": [
-   "sen-S-go_b_2",
-   "sen-S-long",
-   "sen-S-not_bad",
-   "sen-S-sky",
-   "sen-S-table"
-  ],
-  "extra": [
-   "x-1136",
-   "x-319",
-   "x-1225",
-   "x-369",
-   "x-418",
-   "x-672",
-   "x-819"
-  ]
- },
- {
-  "id": "L033",
-  "no": 33,
-  "kind": "lesson",
-  "title": "條件和假設",
-  "theme": "假如、除非、才、就、不管",
-  "stage": "stage-5",
-  "words": [
-   "buguan",
-   "jiaru",
-   "chufei",
-   "cai",
-   "jiu-b",
-   "dang",
-   "dagai",
-   "huo",
-   "dayue"
-  ],
-  "review": [
-   "xiaoguo",
-   "yinwei",
-   "rc-zhendui",
-   "rc-qita",
-   "geng",
-   "ganggang"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 1.61,
-  "level": null,
-  "sentences": [
-   "sen-S-answer",
-   "sen-S-problem",
-   "sen-S-grandmother",
-   "sen-S-ask",
-   "sen-S-add"
-  ],
-  "extra": [
-   "x-795",
-   "x-1298",
-   "x-2392",
-   "x-1240",
-   "x-1002",
-   "x-22"
-  ]
- },
- {
-  "id": "L034",
-  "no": 34,
-  "kind": "lesson",
-  "title": "確定與推測",
-  "theme": "不可、不行、確定、永遠、總是、但是、似乎、其他",
-  "stage": "stage-3",
-  "words": [
-   "rc-queding",
-   "rc-buyiding",
-   "rc-sihu",
-   "rc-budui",
-   "rc-yiwei",
-   "rc-ouran",
-   "rc-zongshi",
-   "rc-yongyuan",
-   "rc-qingchu"
-  ],
-  "review": [
-   "huo",
-   "dang",
-   "dayue",
-   "rc-qizhong",
-   "edu-limian",
-   "v2-2102"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.46,
-  "level": null,
-  "sentences": [
-   "sen-S-chair",
-   "sen-S-for_2",
-   "sen-S-command",
-   "sen-S-laugh",
-   "sen-S-not_good"
-  ],
-  "extra": [
-   "x-827",
-   "x-828",
-   "x-1363",
-   "x-96",
-   "x-1465"
-  ]
- },
- {
-  "id": "L035",
-  "no": 35,
-  "kind": "lesson",
-  "title": "夢想和計畫",
-  "theme": "夢、目標、努力、計畫、活動",
-  "stage": "stage-4",
-  "words": [
-   "meng",
-   "mubiao",
-   "zhiyuan",
-   "jihua",
-   "ccu-1008",
-   "kewang",
-   "qitu",
-   "weilai",
-   "ccu-855"
-  ],
-  "review": [
-   "rc-buyiding",
-   "rc-queding",
-   "rc-zongshi",
-   "xiaoguo",
-   "yinwei",
-   "yinggai"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.65,
-  "level": null,
-  "sentences": [
-   "sen-S-arrange_2",
    "sen-S-cross",
    "sen-S-land_soil",
    "sen-S-chart",
-   "sen-S-mistake"
+   "sen-S-mistake",
+   "sen-S-what_date"
   ],
   "extra": [
    "x-1169",
@@ -1696,16 +1727,16 @@
   "theme": "每課挑最難的 2 個詞再看一次",
   "stage": "stage-4",
   "words": [
-   "rc-qizhong",
-   "edu-limian",
-   "xiaoguo",
-   "yinwei",
-   "huo",
-   "dang",
+   "v2-2102",
+   "ccu-1998",
+   "yinggai",
+   "rc-wusuowei",
    "rc-buyiding",
    "rc-queding",
-   "qitu",
-   "weilai"
+   "rc-qita",
+   "geng",
+   "rc-qizhong",
+   "edu-limian"
   ],
   "review": [],
   "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
@@ -1716,8 +1747,133 @@
   "id": "L036",
   "no": 36,
   "kind": "lesson",
+  "title": "原因和結果",
+  "chapter": "想法和說理",
+  "theme": "想法和說理",
+  "stage": "stage-5",
+  "words": [
+   "yinwei",
+   "bei",
+   "rang",
+   "yingxiang",
+   "dapo",
+   "huai",
+   "xiaoguo",
+   "rc-zhendui",
+   "edu-touguo"
+  ],
+  "review": [
+   "rc-qizhong",
+   "edu-limian",
+   "fanwei",
+   "rc-buyiding",
+   "rc-queding",
+   "ccu-2185"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.41,
+  "level": null,
+  "sentences": [
+   "sen-S-year",
+   "sen-S-tell_2",
+   "sen-S-often_a",
+   "sen-S-dry_a",
+   "sen-S-color_n"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L037",
+  "no": 37,
+  "kind": "lesson",
+  "title": "條件和假設",
+  "chapter": "想法和說理",
+  "theme": "想法和說理",
+  "stage": "stage-5",
+  "words": [
+   "buguan",
+   "jiaru",
+   "chufei",
+   "cai",
+   "jiu-b",
+   "dang",
+   "dagai",
+   "huo",
+   "dayue"
+  ],
+  "review": [
+   "xiaoguo",
+   "yinwei",
+   "rc-zhendui",
+   "rc-qita",
+   "geng",
+   "ccu-419"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 1.61,
+  "level": null,
+  "sentences": [
+   "sen-S-choose",
+   "sen-S-think_2",
+   "sen-S-definite_2",
+   "sen-S-problem_2",
+   "sen-S-answer"
+  ],
+  "extra": [
+   "x-290",
+   "x-795"
+  ]
+ },
+ {
+  "id": "L038",
+  "no": 38,
+  "kind": "lesson",
+  "title": "夢想和計畫",
+  "chapter": "計畫和成果",
+  "theme": "計畫和成果",
+  "stage": "stage-4",
+  "words": [
+   "meng",
+   "mubiao",
+   "zhiyuan",
+   "jihua",
+   "ccu-1008",
+   "kewang",
+   "qitu",
+   "weilai",
+   "ccu-855"
+  ],
+  "review": [
+   "huo",
+   "dang",
+   "dayue",
+   "rc-qizhong",
+   "edu-limian",
+   "v2-2102"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.65,
+  "level": null,
+  "sentences": [
+   "sen-S-problem",
+   "sen-S-travel",
+   "sen-S-but",
+   "sen-S-may",
+   "sen-S-student_2"
+  ],
+  "extra": [
+   "x-2392",
+   "x-1728",
+   "x-1904"
+  ]
+ },
+ {
+  "id": "L039",
+  "no": 39,
+  "kind": "lesson",
   "title": "努力和成果",
-  "theme": "夢、目標、努力、計畫、活動",
+  "chapter": "計畫和成果",
+  "theme": "計畫和成果",
   "stage": "stage-4",
   "words": [
    "nuli",
@@ -1735,31 +1891,29 @@
    "qitu",
    "weilai",
    "ccu-855",
-   "huo",
-   "dang",
-   "ting"
+   "xiaoguo",
+   "yinwei",
+   "yinggai"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 1.45,
   "level": null,
   "sentences": [
-   "sen-S-travel",
-   "sen-S-immediately",
-   "sen-S-immediately_2",
-   "sen-S-quiet",
-   "sen-S-suddenly_a"
+   "sen-S-physical_2",
+   "sen-S-think",
+   "sen-S-summer_vacation",
+   "sen-S-may_2",
+   "sen-S-every"
   ],
-  "extra": [
-   "x-1728",
-   "x-2017"
-  ]
+  "extra": []
  },
  {
-  "id": "L037",
-  "no": 37,
+  "id": "L040",
+  "no": 40,
   "kind": "lesson",
   "title": "申請與手續",
-  "theme": "夢、目標、努力、計畫、活動",
+  "chapter": "計畫和成果",
+  "theme": "計畫和成果",
   "stage": "stage-4",
   "words": [
    "shenqing",
@@ -1777,136 +1931,23 @@
    "pengbi",
    "wancheng",
    "fangqi",
-   "rc-buyiding",
-   "rc-queding",
-   "rc-qita"
+   "huo",
+   "dang",
+   "rc-buyiding"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 4.08,
   "level": null,
   "sentences": [
-   "sen-S-but",
-   "sen-S-may",
-   "sen-S-student_2",
-   "sen-S-physical_2",
-   "sen-S-think"
-  ],
-  "extra": [
-   "x-1904"
-  ]
- },
- {
-  "id": "L038",
-  "no": 38,
-  "kind": "lesson",
-  "title": "權利與自由",
-  "theme": "禮貌、歧視、權利、責任、投票",
-  "stage": "stage-4",
-  "words": [
-   "quanli",
-   "law-quanli",
-   "ziyou",
-   "toupiao",
-   "kongzhi",
-   "ccu-1210",
-   "rc-shufu",
-   "law-mingling",
-   "law-jinzhi"
-  ],
-  "review": [
-   "rc-yinzhang",
-   "v2-1758",
-   "baoming",
-   "qitu",
-   "weilai",
-   "rc-qizhong"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.01,
-  "level": null,
-  "sentences": [
-   "sen-S-may_2",
-   "sen-S-every",
    "sen-S-yield",
    "sen-S-for",
-   "sen-S-out"
+   "sen-S-out",
+   "sen-S-future_b",
+   "sen-S-tail"
   ],
   "extra": [
    "x-966"
   ]
- },
- {
-  "id": "L039",
-  "no": 39,
-  "kind": "lesson",
-  "title": "尊重與互助",
-  "theme": "禮貌、歧視、權利、責任、投票",
-  "stage": "stage-4",
-  "words": [
-   "limao",
-   "ccu-1780",
-   "xiezhu",
-   "bangzhu",
-   "edu-bangmang",
-   "baohu",
-   "qishi",
-   "jieshou",
-   "rc-zhaogu"
-  ],
-  "review": [
-   "rc-shufu",
-   "law-jinzhi",
-   "kongzhi",
-   "pengbi",
-   "wancheng",
-   "xiaoguo"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.18,
-  "level": null,
-  "sentences": [
-   "sen-S-future_b",
-   "sen-S-tail",
-   "sen-S-write",
-   "sen-S-knowledge",
-   "sen-S-thank_n"
-  ],
-  "extra": []
- },
- {
-  "id": "L040",
-  "no": 40,
-  "kind": "lesson",
-  "title": "責任與服務",
-  "theme": "禮貌、歧視、權利、責任、投票",
-  "stage": "stage-4",
-  "words": [
-   "zeren",
-   "fuze",
-   "rc-fuwu",
-   "edu-fengxian",
-   "rc-gongxian",
-   "rc-jiyu",
-   "rc-huode",
-   "rc-fudan",
-   "shui-b"
-  ],
-  "review": [
-   "bangzhu",
-   "edu-bangmang",
-   "baohu",
-   "rc-yinzhang",
-   "v2-1758",
-   "huo"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.55,
-  "level": null,
-  "sentences": [
-   "sen-S-take_care_of_a",
-   "sen-S-should"
-  ],
-  "extra": []
  },
  {
   "id": "R08",
@@ -1916,16 +1957,16 @@
   "theme": "每課挑最難的 2 個詞再看一次",
   "stage": "stage-4",
   "words": [
+   "xiaoguo",
+   "yinwei",
+   "huo",
+   "dang",
+   "qitu",
+   "weilai",
    "pengbi",
    "wancheng",
    "rc-yinzhang",
-   "v2-1758",
-   "rc-shufu",
-   "law-jinzhi",
-   "bangzhu",
-   "edu-bangmang",
-   "fuze",
-   "rc-fudan"
+   "v2-1758"
   ],
   "review": [],
   "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
@@ -1936,1540 +1977,9 @@
   "id": "L041",
   "no": 41,
   "kind": "lesson",
-  "title": "節慶和習俗",
-  "theme": "春節、湯圓、粽子、水果、種田",
-  "stage": "stage-4",
-  "words": [
-   "chunjie",
-   "ccu-1411",
-   "ccu-605",
-   "tangyuan",
-   "zongzi",
-   "yuebing",
-   "edu-bianpao",
-   "yanhuo",
-   "rc-qingzhu",
-   "rc-jinian",
-   "rc-dianli"
-  ],
-  "review": [
-   "fuze",
-   "rc-fudan",
-   "zeren",
-   "rc-shufu",
-   "law-jinzhi",
-   "rc-buyiding"
-  ],
-  "why": "11 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.61,
-  "level": null,
-  "sentences": [
-   "sen-S-celebrate_a",
-   "sen-S-number_a",
-   "sen-S-commemorate"
-  ],
-  "extra": [
-   "x-1479",
-   "x-1618"
-  ]
- },
- {
-  "id": "L042",
-  "no": 42,
-  "kind": "lesson",
-  "title": "農作和節令食物",
-  "theme": "春節、湯圓、粽子、水果、種田",
-  "stage": "stage-4",
-  "words": [
-   "tian-b",
-   "ccu-50",
-   "zhong-b",
-   "mi",
-   "v2-918",
-   "youzi",
-   "fengli",
-   "shijia",
-   "mian",
-   "rc-zaipei"
-  ],
-  "review": [
-   "yuebing",
-   "chunjie",
-   "tangyuan",
-   "bangzhu",
-   "edu-bangmang",
-   "qitu"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 4.11,
-  "level": null,
-  "sentences": [
-   "sen-S-noodles",
-   "sen-S-rice_a"
-  ],
-  "extra": []
- },
- {
-  "id": "L043",
-  "no": 43,
-  "kind": "lesson",
-  "title": "狀態改變",
-  "theme": "更、增加、進步、冷、熱、大小",
-  "stage": "stage-5",
-  "words": [
-   "jinbu",
-   "tuibu",
-   "zengjia",
-   "edu-jiabei",
-   "kuoda",
-   "edu-chengzhang",
-   "lao",
-   "nianqing",
-   "rc-huifu"
-  ],
-  "review": [
-   "shijia",
-   "youzi",
-   "mian",
-   "fuze",
-   "rc-fudan",
-   "pengbi"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.17,
-  "level": null,
-  "sentences": [
-   "sen-S-progress"
-  ],
-  "extra": []
- },
- {
-  "id": "L044",
-  "no": 44,
-  "kind": "lesson",
-  "title": "冷熱和大小",
-  "theme": "更、增加、進步、冷、熱、大小",
-  "stage": "stage-5",
-  "words": [
-   "leng",
-   "re",
-   "nuanhuo",
-   "da",
-   "xiao-b",
-   "kuai",
-   "man",
-   "rc-kuaisu",
-   "v2-760",
-   "v2-2869"
-  ],
-  "review": [
-   "kuoda",
-   "edu-jiabei",
-   "jinbu",
-   "yuebing",
-   "chunjie",
-   "rc-yinzhang"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.16,
-  "level": null,
-  "sentences": [
-   "sen-S-hot",
-   "sen-S-evening",
-   "sen-S-warm",
-   "sen-S-slow_n"
-  ],
-  "extra": [
-   "x-704",
-   "x-1960"
-  ]
- },
- {
-  "id": "L045",
-  "no": 45,
-  "kind": "lesson",
-  "title": "比較與程度（一）",
-  "theme": "比較、一樣、不一樣、重、輕、贏、輸",
-  "stage": "stage-5",
-  "words": [
-   "bijiao",
-   "xiang-b",
-   "chabuduo",
-   "yiyang",
-   "buyiyang",
-   "edu-xiangsi",
-   "edu-xiangfan",
-   "tai",
-   "chaoguo",
-   "ccu-782"
-  ],
-  "review": [
-   "nuanhuo",
-   "v2-2869",
-   "kuai",
-   "shijia",
-   "youzi",
-   "rc-shufu"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.58,
-  "level": null,
-  "sentences": [
-   "sen-S-female",
-   "sen-S-same"
-  ],
-  "extra": [
-   "x-776",
-   "x-888"
-  ]
- },
- {
-  "id": "R09",
-  "no": 45,
-  "kind": "review",
-  "title": "階段複習：第 41 到 45 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-5",
-  "words": [
-   "yuebing",
-   "chunjie",
-   "shijia",
-   "youzi",
-   "kuoda",
-   "edu-jiabei",
-   "nuanhuo",
-   "v2-2869",
-   "chaoguo",
-   "yiyang"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "L046",
-  "no": 46,
-  "kind": "lesson",
-  "title": "比較與程度（二）",
-  "theme": "比較、一樣、不一樣、重、輕、贏、輸",
-  "stage": "stage-5",
-  "words": [
-   "zhong",
-   "qing-b",
-   "ccu-535",
-   "ccu-581",
-   "rc-yiban",
-   "rc-biaozhun",
-   "rc-tebie",
-   "rc-teshu",
-   "zugou",
-   "shuizhun"
-  ],
-  "review": [
-   "chaoguo",
-   "yiyang",
-   "tai",
-   "kuoda",
-   "edu-jiabei",
-   "bangzhu"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.66,
-  "level": null,
-  "sentences": [
-   "sen-S-perfect",
-   "sen-S-expensive_a",
-   "sen-S-land_soil_2"
-  ],
-  "extra": [
-   "x-438",
-   "x-711"
-  ]
- },
- {
-  "id": "L047",
-  "no": 47,
-  "kind": "lesson",
-  "title": "比賽和勝負",
-  "theme": "比較、一樣、不一樣、重、輕、贏、輸",
-  "stage": "stage-5",
-  "words": [
-   "bisai",
-   "rc-jingsai",
-   "ying",
-   "shu-b",
-   "diyiming",
-   "rc-dabai",
-   "edu-taotai",
-   "ccu-2240",
-   "edu-jiangzhuang"
-  ],
-  "review": [
-   "ccu-535",
-   "shuizhun",
-   "ccu-581",
-   "nuanhuo",
-   "v2-2869",
-   "fuze"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.87,
-  "level": null,
-  "sentences": [
-   "sen-S-compete",
-   "sen-S-fail_b_2",
-   "sen-S-compare",
-   "sen-S-want_s",
-   "sen-S-effort"
-  ],
-  "extra": [
-   "x-1686"
-  ]
- },
- {
-  "id": "L048",
-  "no": 48,
-  "kind": "lesson",
-  "title": "受傷和衝突",
-  "theme": "因為、影響、打破、被、讓",
-  "stage": "stage-5",
-  "words": [
-   "shoushang",
-   "diedao",
-   "ma-b",
-   "zhengchao",
-   "edu-chaojia",
-   "v2-450",
-   "yiyahuanya",
-   "dazhang",
-   "law-gongji",
-   "ccu-1339"
-  ],
-  "review": [
-   "edu-taotai",
-   "diyiming",
-   "ccu-2240",
-   "chaoguo",
-   "yiyang",
-   "yuebing"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.77,
-  "level": null,
-  "sentences": [
-   "sen-S-mother",
-   "sen-S-scold_a"
-  ],
-  "extra": []
- },
- {
-  "id": "L049",
-  "no": 49,
-  "kind": "lesson",
-  "title": "手語和語言",
-  "theme": "文化、民族、語言、手語、聾人",
-  "stage": "stage-5",
-  "words": [
-   "shouyu",
-   "long",
-   "ccu-523",
-   "tingren",
-   "tingzhang",
-   "yuyan",
-   "fanyi",
-   "edu-fayin",
-   "edu-liuli"
-  ],
-  "review": [
-   "ma-b",
-   "ccu-1339",
-   "shoushang",
-   "ccu-535",
-   "shuizhun",
-   "shijia"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.89,
-  "level": null,
-  "sentences": [
-   "sen-S-language",
-   "sen-S-similar_a",
-   "sen-S-definite"
-  ],
-  "extra": []
- },
- {
-  "id": "L050",
-  "no": 50,
-  "kind": "lesson",
-  "title": "文化和認同",
-  "theme": "文化、民族、語言、手語、聾人",
-  "stage": "stage-5",
-  "words": [
-   "wenhua",
-   "minzu",
-   "yuanzhumin",
-   "jiazhi",
-   "ccu-1561",
-   "rc-fojiao",
-   "edu-jidujiao",
-   "edu-lishi",
-   "qidao"
-  ],
-  "review": [
-   "yuyan",
-   "tingzhang",
-   "tingren",
-   "edu-taotai",
-   "diyiming",
-   "kuoda"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.98,
-  "level": null,
-  "sentences": [],
-  "extra": []
- },
- {
-  "id": "R10",
-  "no": 50,
-  "kind": "review",
-  "title": "階段複習：第 46 到 50 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-5",
-  "words": [
-   "ccu-535",
-   "shuizhun",
-   "edu-taotai",
-   "diyiming",
-   "ma-b",
-   "ccu-1339",
-   "yuyan",
-   "tingzhang",
-   "ccu-1561",
-   "jiazhi"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "L051",
-  "no": 51,
-  "kind": "lesson",
-  "title": "無障礙和身心障礙",
-  "theme": "盲、殘障、障礙、電梯、通道、環境",
-  "stage": "stage-5",
-  "words": [
-   "dianti",
-   "tongdao",
-   "mang-b",
-   "edu-shizhang",
-   "zhangai",
-   "canzhang",
-   "huanjing",
-   "rc-fangbian",
-   "zoulang"
-  ],
-  "review": [
-   "ccu-1561",
-   "jiazhi",
-   "rc-fojiao",
-   "ma-b",
-   "ccu-1339",
-   "nuanhuo"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.36,
-  "level": null,
-  "sentences": [
-   "sen-S-environment"
-  ],
-  "extra": []
- },
- {
-  "id": "L052",
-  "no": 52,
-  "kind": "lesson",
-  "title": "工作和公司",
-  "theme": "公司、工廠、薪水、負責",
-  "stage": "stage-5",
-  "words": [
-   "gongchang",
-   "gongsi",
-   "xinshui",
-   "rc-jiancha",
-   "jingyan",
-   "fuli",
-   "zhaomu",
-   "kaichu",
-   "xieren",
-   "daobi"
-  ],
-  "review": [
-   "huanjing",
-   "canzhang",
-   "rc-fangbian",
-   "yuyan",
-   "tingzhang",
-   "chaoguo"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.82,
-  "level": null,
-  "sentences": [],
-  "extra": []
- },
- {
-  "id": "L053",
-  "no": 53,
-  "kind": "lesson",
-  "title": "工作中的人和事",
-  "theme": "老闆、總統、醫生、郵差、藝術…各種身分和工作",
-  "stage": "stage-3",
-  "words": [
-   "ccu-3364",
-   "ccu-3357",
-   "ccu-370",
-   "ccu-3237",
-   "kuaiji",
-   "huiyuan",
-   "rc-qianyue",
-   "edu-qiyue",
-   "rc-daiti"
-  ],
-  "review": [
-   "gongsi",
-   "xinshui",
-   "kaichu",
-   "ccu-1561",
-   "jiazhi",
-   "ccu-535"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.13,
-  "level": null,
-  "sentences": [
-   "sen-S-chief",
-   "sen-S-substitute",
-   "sen-S-covenant_a_2",
-   "sen-S-contract"
-  ],
-  "extra": [
-   "x-1932"
-  ]
- },
- {
-  "id": "L054",
-  "no": 54,
-  "kind": "lesson",
-  "title": "社會和團體",
-  "theme": "會議、團體、組織、聯合、世界",
-  "stage": "stage-5",
-  "words": [
-   "huiyi",
-   "shehui",
-   "lianhe",
-   "tuanti",
-   "zuzhi",
-   "shijie",
-   "julebu",
-   "law-jiesan",
-   "edu-tuanjie",
-   "ccu-1582"
-  ],
-  "review": [
-   "ccu-370",
-   "edu-qiyue",
-   "ccu-3237",
-   "huanjing",
-   "canzhang",
-   "edu-taotai"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.6,
-  "level": null,
-  "sentences": [
-   "sen-S-participate",
-   "sen-S-world",
-   "sen-S-dismiss",
-   "sen-S-arrange",
-   "sen-S-meeting"
-  ],
-  "extra": []
- },
- {
-  "id": "L055",
-  "no": 55,
-  "kind": "lesson",
-  "title": "國家和政治",
-  "theme": "國家、革命、調查、手續、契約",
-  "stage": "stage-4",
-  "words": [
-   "edu-guojia",
-   "edu-guoji",
-   "ccu-3255",
-   "edu-geming",
-   "law-tongyi",
-   "ccu-1687",
-   "ccu-975",
-   "ccu-341",
-   "ccu-1186",
-   "ccu-1185"
-  ],
-  "review": [
-   "shijie",
-   "zuzhi",
-   "julebu",
-   "gongsi",
-   "xinshui",
-   "ma-b"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.92,
-  "level": null,
-  "sentences": [
-   "sen-S-bankrupt",
-   "sen-S-tomorrow"
-  ],
-  "extra": [
-   "x-1396",
-   "x-80"
-  ]
- },
- {
-  "id": "R11",
-  "no": 55,
-  "kind": "review",
-  "title": "階段複習：第 51 到 55 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-4",
-  "words": [
-   "huanjing",
-   "canzhang",
-   "gongsi",
-   "xinshui",
-   "ccu-370",
-   "edu-qiyue",
-   "shijie",
-   "zuzhi",
-   "ccu-3255",
-   "ccu-1687"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "L056",
-  "no": 56,
-  "kind": "lesson",
-  "title": "法律和警察",
-  "theme": "法律、警察、偷、違規",
-  "stage": "stage-5",
-  "words": [
-   "falv",
-   "weigui",
-   "jingcha",
-   "law-daibu",
-   "law-baoshi",
-   "ccu-3205",
-   "zhentan",
-   "law-kangyi",
-   "law-kangju"
-  ],
-  "review": [
-   "ccu-3255",
-   "ccu-1687",
-   "ccu-975",
-   "ccu-370",
-   "edu-qiyue",
-   "yuyan"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.46,
-  "level": null,
-  "sentences": [
-   "sen-S-policeman",
-   "sen-S-attract"
-  ],
-  "extra": [
-   "x-113",
-   "x-1451"
-  ]
- },
- {
-  "id": "L057",
-  "no": 57,
-  "kind": "lesson",
-  "title": "犯罪與糾紛（一）",
-  "theme": "法律、警察、偷、違規",
-  "stage": "stage-5",
-  "words": [
-   "tou",
-   "ccu-2051",
-   "law-qiedao",
-   "ccu-1810",
-   "edu-qipian",
-   "law-tanwu",
-   "law-jiandie",
-   "law-wuqi",
-   "law-xiemi",
-   "law-wuru"
-  ],
-  "review": [
-   "ccu-3205",
-   "jingcha",
-   "falv",
-   "shijie",
-   "zuzhi",
-   "ccu-1561"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 4.06,
-  "level": null,
-  "sentences": [],
-  "extra": []
- },
- {
-  "id": "L058",
-  "no": 58,
-  "kind": "lesson",
-  "title": "犯罪與糾紛（二）",
-  "theme": "竊盜、侮辱、逮捕、貪污、賠償",
-  "stage": "stage-4",
-  "words": [
-   "law-peichang",
-   "rc-suopei",
-   "zhanling",
-   "zhanpianyi",
-   "xiepo",
-   "ccu-1688",
-   "touxiang",
-   "edu-qifu",
-   "xidu",
-   "edu-chufa",
-   "law-paoqi",
-   "law-tanxin"
-  ],
-  "review": [
-   "edu-qipian",
-   "law-wuru",
-   "law-tanwu",
-   "ccu-3255",
-   "ccu-1687",
-   "huanjing"
-  ],
-  "why": "12 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.55,
-  "level": null,
-  "sentences": [
-   "sen-S-covenant_a",
-   "sen-S-corrupt_a"
-  ],
-  "extra": [
-   "x-740",
-   "x-1708",
-   "x-1133"
-  ]
- },
- {
-  "id": "L059",
-  "no": 59,
-  "kind": "lesson",
-  "title": "健康和看病",
-  "theme": "感冒、咳嗽、發燒、藥、護士",
-  "stage": "stage-5",
-  "words": [
-   "jiankang",
-   "ccu-3592",
-   "hushi",
-   "kesou",
-   "ganmao",
-   "fashao",
-   "dazhen",
-   "yao-b",
-   "tong",
-   "gaoxueya"
-  ],
-  "review": [
-   "rc-suopei",
-   "xidu",
-   "law-tanxin",
-   "ccu-3205",
-   "jingcha",
-   "gongsi"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.22,
-  "level": null,
-  "sentences": [
-   "sen-S-health_a",
-   "sen-S-catchcold_b"
-  ],
-  "extra": [
-   "x-1928"
-  ]
- },
- {
-  "id": "L060",
-  "no": 60,
-  "kind": "lesson",
-  "title": "治療和疾病",
-  "theme": "中毒、中風、傳染、嘔吐、手術、近視、遺傳、呼吸",
-  "stage": "stage-3",
-  "words": [
-   "shoushu",
-   "chaoyinbo",
-   "zhongfeng",
-   "chuanran",
-   "zhongdu",
-   "outu",
-   "xijun",
-   "yichuan",
-   "shangyin",
-   "jinshi"
-  ],
-  "review": [
-   "yao-b",
-   "ccu-3592",
-   "fashao",
-   "edu-qipian",
-   "law-wuru",
-   "ccu-370"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.39,
-  "level": null,
-  "sentences": [],
-  "extra": []
- },
- {
-  "id": "R12",
-  "no": 60,
-  "kind": "review",
-  "title": "階段複習：第 56 到 60 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-3",
-  "words": [
-   "ccu-3205",
-   "jingcha",
-   "edu-qipian",
-   "law-wuru",
-   "rc-suopei",
-   "xidu",
-   "yao-b",
-   "ccu-3592",
-   "jinshi",
-   "zhongdu"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "L061",
-  "no": 61,
-  "kind": "lesson",
-  "title": "身體狀況和照護",
-  "theme": "害羞、驕傲、飢餓、寂寞…人的樣子和心情",
-  "stage": "stage-3",
-  "words": [
-   "ccu-2078",
-   "shuairuo",
-   "huxi",
-   "maibo",
-   "pazhe",
-   "edu-huaiyun",
-   "edu-xiaohua",
-   "edu-zhuya"
-  ],
-  "review": [
-   "jinshi",
-   "zhongdu",
-   "outu",
-   "rc-suopei",
-   "xidu",
-   "shijie"
-  ],
-  "why": "8 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.76,
-  "level": null,
-  "sentences": [],
-  "extra": []
- },
- {
-  "id": "L062",
-  "no": 62,
-  "kind": "lesson",
-  "title": "臉和頭部",
-  "theme": "比較、一樣、不一樣、重、輕、贏、輸",
-  "stage": "stage-5",
-  "words": [
-   "lian",
-   "yan-jing",
-   "ccu-629",
-   "edu-bizi",
-   "xiaba",
-   "yachi",
-   "shetou",
-   "houlong",
-   "kouqiang",
-   "edu-toufa"
-  ],
-  "review": [
-   "edu-xiaohua",
-   "maibo",
-   "edu-huaiyun",
-   "yao-b",
-   "ccu-3592",
-   "ccu-3255"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.44,
-  "level": null,
-  "sentences": [
-   "sen-S-same_2",
-   "sen-S-face",
-   "sen-S-eye"
-  ],
-  "extra": []
- },
- {
-  "id": "L063",
-  "no": 63,
-  "kind": "lesson",
-  "title": "身體部位與器官",
-  "theme": "下巴、牙齒、眼睛、舌頭、喉嚨、皮膚、肌肉、肚子、肺、脈搏",
-  "stage": "stage-3",
-  "words": [
-   "rufang",
-   "duzi",
-   "edu-pigu",
-   "pifu",
-   "jirou",
-   "feizang",
-   "ccu-3344",
-   "xibao",
-   "edu-zhifang",
-   "rc-quantou"
-  ],
-  "review": [
-   "ccu-629",
-   "edu-toufa",
-   "lian",
-   "jinshi",
-   "zhongdu",
-   "ccu-3205"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3,
-  "level": null,
-  "sentences": [],
-  "extra": []
- },
- {
-  "id": "L064",
-  "no": 64,
-  "kind": "lesson",
-  "title": "排泄和盥洗",
-  "theme": "中毒、中風、傳染、嘔吐、手術、近視、遺傳、呼吸",
-  "stage": "stage-3",
-  "words": [
-   "dabian",
-   "ccu-2347",
-   "rc-weishengzhi",
-   "rc-matong",
-   "shuaya",
-   "rc-yashua",
-   "xi",
-   "rc-feizao",
-   "rc-xifajing",
-   "rc-ganjing"
-  ],
-  "review": [
-   "ccu-3344",
-   "jirou",
-   "pifu",
-   "edu-xiaohua",
-   "maibo",
-   "edu-qipian"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.17,
-  "level": null,
-  "sentences": [
-   "sen-S-toothbrush",
-   "sen-S-toothbrush_2",
-   "sen-S-clean"
-  ],
-  "extra": [
-   "x-928",
-   "x-715",
-   "x-1216"
-  ]
- },
- {
-  "id": "L065",
-  "no": 65,
-  "kind": "lesson",
-  "title": "美容與打扮",
-  "theme": "牙刷、梳子、肥皂、洗髮精、化妝、衛生紙",
-  "stage": "stage-3",
-  "words": [
-   "rc-huazhuang",
-   "rc-meirong",
-   "rc-meili",
-   "rc-shuzi",
-   "rc-guahuzi",
-   "ccu-139",
-   "rc-chuifengji",
-   "rc-kouzhao",
-   "rc-zhenzhu",
-   "zuanshi"
-  ],
-  "review": [
-   "rc-xifajing",
-   "xi",
-   "rc-ganjing",
-   "ccu-629",
-   "edu-toufa",
-   "rc-suopei"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.27,
-  "level": null,
-  "sentences": [
-   "sen-S-make_up"
-  ],
-  "extra": []
- },
- {
-  "id": "R13",
-  "no": 65,
-  "kind": "review",
-  "title": "階段複習：第 61 到 65 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-3",
-  "words": [
-   "edu-xiaohua",
-   "maibo",
-   "ccu-629",
-   "edu-toufa",
-   "ccu-3344",
-   "jirou",
-   "rc-xifajing",
-   "xi",
-   "rc-kouzhao",
-   "rc-shuzi"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "L066",
-  "no": 66,
-  "kind": "lesson",
-  "title": "家人（一）",
-  "theme": "丈夫、婆婆、祖父、孫子…誰是誰",
-  "stage": "stage-2",
-  "words": [
-   "ccu-920",
-   "ccu-921",
-   "ccu-71",
-   "ccu-2106",
-   "ccu-919",
-   "ccu-2616",
-   "erzi",
-   "edu-nver",
-   "rc-xiongdi",
-   "ccu-2920"
-  ],
-  "review": [
-   "rc-kouzhao",
-   "rc-shuzi",
-   "rc-huazhuang",
-   "ccu-3344",
-   "jirou",
-   "yao-b"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.76,
-  "level": null,
-  "sentences": [
-   "sen-S-similar"
-  ],
-  "extra": []
- },
- {
-  "id": "L067",
-  "no": 67,
-  "kind": "lesson",
-  "title": "家人（二）：親戚",
-  "theme": "丈夫、婆婆、祖父、孫子…誰是誰",
-  "stage": "stage-2",
-  "words": [
-   "ccu-767",
-   "ccu-769",
-   "ccu-2623",
-   "ccu-2926",
-   "ccu-2622",
-   "ccu-2620",
-   "ccu-2621",
-   "ccu-2629",
-   "ccu-1764",
-   "ccu-277"
-  ],
-  "review": [
-   "ccu-2616",
-   "ccu-921",
-   "ccu-71",
-   "rc-xifajing",
-   "xi",
-   "jinshi"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 5.43,
-  "level": null,
-  "sentences": [
-   "sen-S-call"
-  ],
-  "extra": [
-   "x-191"
-  ]
- },
- {
-  "id": "L068",
-  "no": 68,
-  "kind": "lesson",
-  "title": "戀愛和婚姻",
-  "theme": "家庭、女兒、少年、成長、信仰",
-  "stage": "stage-3",
-  "words": [
-   "edu-lianai",
-   "rc-yuehui",
-   "ccu-680",
-   "ccu-2924",
-   "ccu-1046",
-   "taitai",
-   "ccu-583",
-   "fenshou",
-   "law-waiyu",
-   "ccu-126"
-  ],
-  "review": [
-   "ccu-2622",
-   "ccu-2623",
-   "ccu-2620",
-   "rc-kouzhao",
-   "rc-shuzi",
-   "edu-xiaohua"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.6,
-  "level": null,
-  "sentences": [
-   "sen-S-divorce"
-  ],
-  "extra": []
- },
- {
-  "id": "L069",
-  "no": 69,
-  "kind": "lesson",
-  "title": "人生階段和稱謂",
-  "theme": "丈夫、婆婆、祖父、孫子…誰是誰",
-  "stage": "stage-2",
-  "words": [
-   "ccu-125",
-   "ccu-371",
-   "edu-shaonian",
-   "ccu-1033",
-   "rc-xiansheng",
-   "ccu-776",
-   "ccu-1402",
-   "edu-jiating",
-   "jia-b",
-   "ccu-2323"
-  ],
-  "review": [
-   "ccu-126",
-   "ccu-680",
-   "fenshou",
-   "ccu-2616",
-   "ccu-921",
-   "ccu-629"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 1.95,
-  "level": null,
-  "sentences": [
-   "sen-S-affect",
-   "sen-S-affairs_2",
-   "sen-S-how_old",
-   "sen-S-how_old_2",
-   "sen-S-man_2"
-  ],
-  "extra": [
-   "x-1239"
-  ]
- },
- {
-  "id": "L070",
-  "no": 70,
-  "kind": "lesson",
-  "title": "職業和身分（一）",
-  "theme": "老闆、總統、醫生、郵差、藝術…各種身分和工作",
-  "stage": "stage-3",
-  "words": [
-   "ccu-682",
-   "ccu-2142",
-   "ccu-3410",
-   "ccu-1676",
-   "ccu-1882",
-   "ccu-617",
-   "ccu-3173",
-   "ccu-411",
-   "jiaoshou",
-   "ccu-1616"
-  ],
-  "review": [
-   "ccu-1402",
-   "edu-jiating",
-   "jia-b",
-   "ccu-2622",
-   "ccu-2623",
-   "ccu-3344"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 4.16,
-  "level": null,
-  "sentences": [
-   "sen-S-neighbor",
-   "sen-S-light_a",
-   "sen-S-family",
-   "sen-S-man",
-   "sen-S-drive"
-  ],
-  "extra": [
-   "x-1415",
-   "x-208",
-   "x-2989"
-  ]
- },
- {
-  "id": "R14",
-  "no": 70,
-  "kind": "review",
-  "title": "階段複習：第 66 到 70 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-3",
-  "words": [
-   "ccu-2616",
-   "ccu-921",
-   "ccu-2622",
-   "ccu-2623",
-   "ccu-126",
-   "ccu-680",
-   "ccu-1402",
-   "edu-jiating",
-   "ccu-1676",
-   "ccu-3410"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "L071",
-  "no": 71,
-  "kind": "lesson",
-  "title": "職業和身分（二）",
-  "theme": "老闆、總統、醫生、郵差、藝術…各種身分和工作",
-  "stage": "stage-3",
-  "words": [
-   "ccu-670",
-   "edu-daoyan",
-   "ccu-3453",
-   "ccu-420",
-   "rc-kuilei",
-   "qigai",
-   "ccu-724",
-   "ccu-2023",
-   "rc-shanchang"
-  ],
-  "review": [
-   "ccu-1676",
-   "ccu-3410",
-   "ccu-1882",
-   "ccu-126",
-   "ccu-680",
-   "rc-xifajing"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.65,
-  "level": null,
-  "sentences": [
-   "sen-S-finish_3"
-  ],
-  "extra": []
- },
- {
-  "id": "L072",
-  "no": 72,
-  "kind": "lesson",
-  "title": "藝術和表演",
-  "theme": "老闆、總統、醫生、郵差、藝術…各種身分和工作",
-  "stage": "stage-3",
-  "words": [
-   "ccu-2824",
-   "ccu-729",
-   "ccu-1379",
-   "edu-changge",
-   "tiaowu",
-   "gezaixi",
-   "ccu-89",
-   "edu-chufengtou",
-   "edu-guanshang",
-   "rc-zhanlan",
-   "v2-543"
-  ],
-  "review": [
-   "ccu-2023",
-   "ccu-420",
-   "rc-kuilei",
-   "ccu-1402",
-   "edu-jiating",
-   "rc-kouzhao"
-  ],
-  "why": "11 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.14,
-  "level": null,
-  "sentences": [
-   "sen-S-dance_n",
-   "sen-S-we",
-   "sen-S-like_n"
-  ],
-  "extra": []
- },
- {
-  "id": "L073",
-  "no": 73,
-  "kind": "lesson",
-  "title": "好的品格",
-  "theme": "害羞、驕傲、飢餓、寂寞…人的樣子和心情",
-  "stage": "stage-3",
-  "words": [
-   "ccu-2286",
-   "rc-laoshi",
-   "ccu-1038",
-   "rc-shanliang",
-   "ccu-1147",
-   "dafang",
-   "yonggan",
-   "wenrou",
-   "edu-pinde",
-   "daode",
-   "law-zhenshi"
-  ],
-  "review": [
-   "ccu-1379",
-   "rc-zhanlan",
-   "v2-543",
-   "ccu-1676",
-   "ccu-3410",
-   "ccu-2616"
-  ],
-  "why": "11 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.16,
-  "level": null,
-  "sentences": [],
-  "extra": []
- },
- {
-  "id": "L074",
-  "no": 74,
-  "kind": "lesson",
-  "title": "個性與特質（一）",
-  "theme": "害羞、驕傲、飢餓、寂寞…人的樣子和心情",
-  "stage": "stage-3",
-  "words": [
-   "ccu-1333",
-   "ccu-372",
-   "huopo",
-   "ccu-854",
-   "ccu-1927",
-   "rc-congming",
-   "ccu-1057",
-   "daiban",
-   "lengjing",
-   "rc-zixi",
-   "lihai",
-   "maoxian"
-  ],
-  "review": [
-   "ccu-1147",
-   "rc-laoshi",
-   "dafang",
-   "ccu-2023",
-   "ccu-420",
-   "ccu-2622"
-  ],
-  "why": "12 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.23,
-  "level": null,
-  "sentences": [
-   "sen-S-clown_a",
-   "sen-S-childish_a"
-  ],
-  "extra": []
- },
- {
-  "id": "L075",
-  "no": 75,
-  "kind": "lesson",
-  "title": "個性與特質（二）",
-  "theme": "害羞、驕傲、飢餓、寂寞…人的樣子和心情",
-  "stage": "stage-3",
-  "words": [
-   "ccu-1706",
-   "ccu-2079",
-   "guzhi",
-   "ccu-1560",
-   "landuo",
-   "edu-zisi",
-   "edu-xiaoqi",
-   "linse",
-   "canren",
-   "tiaoti"
-  ],
-  "review": [
-   "lihai",
-   "huopo",
-   "rc-zixi",
-   "ccu-1379",
-   "rc-zhanlan",
-   "ccu-126"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.71,
-  "level": null,
-  "sentences": [
-   "sen-S-bad"
-  ],
-  "extra": []
- },
- {
-  "id": "R15",
-  "no": 75,
-  "kind": "review",
-  "title": "階段複習：第 71 到 75 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-3",
-  "words": [
-   "ccu-2023",
-   "ccu-420",
-   "ccu-1379",
-   "rc-zhanlan",
-   "ccu-1147",
-   "rc-laoshi",
-   "lihai",
-   "huopo",
-   "edu-zisi",
-   "ccu-1560"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "L076",
-  "no": 76,
-  "kind": "lesson",
-  "title": "不好的言行",
-  "theme": "冷靜、固執、懶惰、冒險、反省、忍耐、簡單",
-  "stage": "stage-3",
-  "words": [
-   "laodao",
-   "chuiniu",
-   "rc-changshe",
-   "rc-hushuobadao",
-   "ccu-1441",
-   "edu-huaihua",
-   "edu-huanghua",
-   "rc-houlianpi",
-   "buyaolian",
-   "rc-buxie",
-   "rc-piping"
-  ],
-  "review": [
-   "edu-zisi",
-   "ccu-1560",
-   "edu-xiaoqi",
-   "ccu-1147",
-   "rc-laoshi",
-   "ccu-1402"
-  ],
-  "why": "11 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.23,
-  "level": null,
-  "sentences": [
-   "sen-S-criticize",
-   "sen-S-false",
-   "sen-S-contagious"
-  ],
-  "extra": [
-   "x-1405",
-   "x-1756"
-  ]
- },
- {
-  "id": "L077",
-  "no": 77,
-  "kind": "lesson",
-  "title": "外表和評價",
-  "theme": "害羞、驕傲、飢餓、寂寞…人的樣子和心情",
-  "stage": "stage-3",
-  "words": [
-   "ccu-132",
-   "ccu-1658",
-   "ccu-1921",
-   "shenqi",
-   "ccu-2329",
-   "rc-weida",
-   "ccu-884",
-   "edu-wanmei",
-   "edu-chajin",
-   "rc-bucuo"
-  ],
-  "review": [
-   "rc-piping",
-   "ccu-1441",
-   "chuiniu",
-   "lihai",
-   "huopo",
-   "ccu-1676"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.79,
-  "level": null,
-  "sentences": [],
-  "extra": []
- },
- {
-  "id": "L078",
-  "no": 78,
-  "kind": "lesson",
   "title": "開心和正面心情",
-  "theme": "害羞、驕傲、飢餓、寂寞…人的樣子和心情",
+  "chapter": "心情和個性",
+  "theme": "心情和個性",
   "stage": "stage-3",
   "words": [
    "ccu-1975",
@@ -3484,18 +1994,18 @@
    "fangxin"
   ],
   "review": [
-   "ccu-1658",
-   "ccu-132",
-   "ccu-2329",
-   "edu-zisi",
-   "ccu-1560",
-   "ccu-2023"
+   "rc-yinzhang",
+   "v2-1758",
+   "baoming",
+   "qitu",
+   "weilai",
+   "rc-qita"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.5,
   "level": null,
   "sentences": [
-   "sen-S-spirit",
+   "sen-S-write",
    "sen-S-curious"
   ],
   "extra": [
@@ -3504,11 +2014,12 @@
   ]
  },
  {
-  "id": "L079",
-  "no": 79,
+  "id": "L042",
+  "no": 42,
   "kind": "lesson",
   "title": "擔心和緊張",
-  "theme": "害羞、驕傲、飢餓、寂寞…人的樣子和心情",
+  "chapter": "心情和個性",
+  "theme": "心情和個性",
   "stage": "stage-3",
   "words": [
    "ccu-2346",
@@ -3526,27 +2037,27 @@
    "ccu-1208",
    "ccu-503",
    "edu-xingfu",
-   "rc-piping",
-   "ccu-1441",
-   "ccu-1379"
+   "pengbi",
+   "wancheng",
+   "rc-qizhong"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.89,
   "level": null,
   "sentences": [
-   "sen-S-upset",
-   "sen-S-nervous"
+   "sen-S-upset"
   ],
   "extra": [
    "x-1191"
   ]
  },
  {
-  "id": "L080",
-  "no": 80,
+  "id": "L043",
+  "no": 43,
   "kind": "lesson",
   "title": "失望和後悔",
-  "theme": "失望、後悔、懷疑、奇怪、默契",
+  "chapter": "心情和個性",
+  "theme": "心情和個性",
   "stage": "stage-3",
   "words": [
    "edu-shiwang",
@@ -3564,51 +2075,23 @@
    "ccu-63",
    "rc-jinzhang",
    "ccu-39",
-   "ccu-1658",
-   "ccu-132",
-   "ccu-1147"
+   "rc-yinzhang",
+   "v2-1758",
+   "xiaoguo"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.02,
   "level": null,
-  "sentences": [
-   "sen-S-lonely_a"
-  ],
-  "extra": [
-   "x-1537",
-   "x-110"
-  ]
+  "sentences": [],
+  "extra": []
  },
  {
-  "id": "R16",
-  "no": 80,
-  "kind": "review",
-  "title": "階段複習：第 76 到 80 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-3",
-  "words": [
-   "rc-piping",
-   "ccu-1441",
-   "ccu-1658",
-   "ccu-132",
-   "ccu-1208",
-   "ccu-503",
-   "ccu-63",
-   "rc-jinzhang",
-   "kelian",
-   "kexi"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "L081",
-  "no": 81,
+  "id": "L044",
+  "no": 44,
   "kind": "lesson",
   "title": "困擾和不順",
-  "theme": "失望、後悔、懷疑、奇怪、默契",
+  "chapter": "心情和個性",
+  "theme": "心情和個性",
   "stage": "stage-3",
   "words": [
    "edu-mafan",
@@ -3628,13 +2111,12 @@
    "wuliao",
    "ccu-1208",
    "ccu-503",
-   "lihai"
+   "huo"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.61,
   "level": null,
   "sentences": [
-   "sen-S-bothersome",
    "sen-S-difficult"
   ],
   "extra": [
@@ -3642,11 +2124,12 @@
   ]
  },
  {
-  "id": "L082",
-  "no": 82,
+  "id": "L045",
+  "no": 45,
   "kind": "lesson",
   "title": "想法和心態",
-  "theme": "感動、有趣、溫柔、勇敢、厲害、相信、祈禱",
+  "chapter": "心情和個性",
+  "theme": "心情和個性",
   "stage": "stage-3",
   "words": [
    "xiangxin",
@@ -3668,58 +2151,17 @@
    "shangnaojin",
    "ccu-63",
    "rc-jinzhang",
-   "edu-zisi"
+   "qitu"
   ],
   "why": "12 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.52,
   "level": null,
   "sentences": [
-   "sen-S-cough",
    "sen-S-believe",
    "sen-S-wash",
-   "sen-S-company",
-   "sen-S-if"
-  ],
-  "extra": [
-   "x-2543"
-  ]
- },
- {
-  "id": "L083",
-  "no": 83,
-  "kind": "lesson",
-  "title": "人與人互動",
-  "theme": "關心、請求、尋找、走路…人和人之間、人的行動",
-  "stage": "stage-3",
-  "words": [
-   "ccu-1763",
-   "ccu-449",
-   "ccu-15",
-   "ccu-440",
-   "ccu-905",
-   "ccu-1489",
-   "rc-jieru",
-   "ccu-1100",
-   "edu-anwei",
-   "edu-guli"
-  ],
-  "review": [
-   "xiangxin",
-   "rc-sinian",
-   "huiyi-recall",
-   "kelian",
-   "kexi",
-   "rc-piping"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.47,
-  "level": null,
-  "sentences": [
    "sen-S-money",
    "sen-S-forget",
-   "sen-S-clean_2",
-   "sen-S-supply_a",
-   "sen-S-accompany"
+   "sen-S-supply_a"
   ],
   "extra": [
    "x-1199",
@@ -3727,11 +2169,240 @@
   ]
  },
  {
-  "id": "L084",
-  "no": 84,
+  "id": "R09",
+  "no": 45,
+  "kind": "review",
+  "title": "階段複習：第 41 到 45 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-3",
+  "words": [
+   "ccu-1208",
+   "ccu-503",
+   "ccu-63",
+   "rc-jinzhang",
+   "kelian",
+   "kexi",
+   "huabulai",
+   "baifei",
+   "xiangxin",
+   "rc-sinian"
+  ],
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L046",
+  "no": 46,
+  "kind": "lesson",
+  "title": "好的品格",
+  "chapter": "心情和個性",
+  "theme": "心情和個性",
+  "stage": "stage-3",
+  "words": [
+   "ccu-2286",
+   "rc-laoshi",
+   "ccu-1038",
+   "rc-shanliang",
+   "ccu-1147",
+   "dafang",
+   "yonggan",
+   "wenrou",
+   "edu-pinde",
+   "daode",
+   "law-zhenshi"
+  ],
+  "review": [
+   "xiangxin",
+   "rc-sinian",
+   "huiyi-recall",
+   "kelian",
+   "kexi",
+   "pengbi"
+  ],
+  "why": "11 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.16,
+  "level": null,
+  "sentences": [],
+  "extra": []
+ },
+ {
+  "id": "L047",
+  "no": 47,
+  "kind": "lesson",
+  "title": "個性與特質（一）",
+  "chapter": "心情和個性",
+  "theme": "心情和個性",
+  "stage": "stage-3",
+  "words": [
+   "ccu-1333",
+   "ccu-372",
+   "huopo",
+   "ccu-854",
+   "ccu-1927",
+   "rc-congming",
+   "ccu-1057",
+   "daiban",
+   "lengjing",
+   "rc-zixi",
+   "lihai",
+   "maoxian"
+  ],
+  "review": [
+   "ccu-1147",
+   "rc-laoshi",
+   "dafang",
+   "huabulai",
+   "baifei",
+   "rc-yinzhang"
+  ],
+  "why": "12 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.23,
+  "level": null,
+  "sentences": [
+   "sen-S-childish_a"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L048",
+  "no": 48,
+  "kind": "lesson",
+  "title": "個性與特質（二）",
+  "chapter": "心情和個性",
+  "theme": "心情和個性",
+  "stage": "stage-3",
+  "words": [
+   "ccu-1706",
+   "ccu-2079",
+   "guzhi",
+   "ccu-1560",
+   "landuo",
+   "edu-zisi",
+   "edu-xiaoqi",
+   "linse",
+   "canren",
+   "tiaoti"
+  ],
+  "review": [
+   "lihai",
+   "huopo",
+   "rc-zixi",
+   "xiangxin",
+   "rc-sinian",
+   "ccu-1208"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.71,
+  "level": null,
+  "sentences": [
+   "sen-S-bad"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L049",
+  "no": 49,
+  "kind": "lesson",
+  "title": "不好的言行",
+  "chapter": "心情和個性",
+  "theme": "心情和個性",
+  "stage": "stage-3",
+  "words": [
+   "laodao",
+   "chuiniu",
+   "rc-changshe",
+   "rc-hushuobadao",
+   "ccu-1441",
+   "edu-huaihua",
+   "edu-huanghua",
+   "rc-houlianpi",
+   "buyaolian",
+   "rc-buxie",
+   "rc-piping"
+  ],
+  "review": [
+   "edu-zisi",
+   "ccu-1560",
+   "edu-xiaoqi",
+   "ccu-1147",
+   "rc-laoshi",
+   "ccu-63"
+  ],
+  "why": "11 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.23,
+  "level": null,
+  "sentences": [
+   "sen-S-criticize"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L050",
+  "no": 50,
+  "kind": "lesson",
+  "title": "外表和評價",
+  "chapter": "心情和個性",
+  "theme": "心情和個性",
+  "stage": "stage-3",
+  "words": [
+   "ccu-132",
+   "ccu-1658",
+   "ccu-1921",
+   "shenqi",
+   "ccu-2329",
+   "rc-weida",
+   "ccu-884",
+   "edu-wanmei",
+   "edu-chajin",
+   "rc-bucuo"
+  ],
+  "review": [
+   "rc-piping",
+   "ccu-1441",
+   "chuiniu",
+   "lihai",
+   "huopo",
+   "kelian"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.79,
+  "level": null,
+  "sentences": [],
+  "extra": []
+ },
+ {
+  "id": "R10",
+  "no": 50,
+  "kind": "review",
+  "title": "階段複習：第 46 到 50 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-3",
+  "words": [
+   "ccu-1147",
+   "rc-laoshi",
+   "lihai",
+   "huopo",
+   "edu-zisi",
+   "ccu-1560",
+   "rc-piping",
+   "ccu-1441",
+   "ccu-1658",
+   "ccu-132"
+  ],
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L051",
+  "no": 51,
   "kind": "lesson",
   "title": "說話和溝通",
-  "theme": "關心、請求、尋找、走路…人和人之間、人的行動",
+  "chapter": "人際和溝通",
+  "theme": "人際和溝通",
   "stage": "stage-3",
   "words": [
    "ccu-2017",
@@ -3746,33 +2417,74 @@
    "edu-bizui"
   ],
   "review": [
-   "edu-anwei",
-   "rc-jieru",
-   "ccu-1100",
-   "huabulai",
-   "baifei",
-   "ccu-1658"
+   "ccu-1658",
+   "ccu-132",
+   "ccu-2329",
+   "edu-zisi",
+   "ccu-1560",
+   "huabulai"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.36,
   "level": null,
   "sentences": [
-   "sen-S-discouraged_2",
-   "sen-S-communication",
-   "sen-S-discouraged",
-   "sen-S-country",
-   "sen-S-mutual"
+   "sen-S-egoistic",
+   "sen-S-chat_a",
+   "sen-S-chat_a_2"
   ],
   "extra": [
-   "x-2303"
+   "x-1451"
   ]
  },
  {
-  "id": "L085",
-  "no": 85,
+  "id": "L052",
+  "no": 52,
+  "kind": "lesson",
+  "title": "人與人互動",
+  "chapter": "人際和溝通",
+  "theme": "人際和溝通",
+  "stage": "stage-3",
+  "words": [
+   "ccu-1763",
+   "ccu-449",
+   "ccu-15",
+   "ccu-440",
+   "ccu-905",
+   "ccu-1489",
+   "rc-jieru",
+   "ccu-1100",
+   "edu-anwei",
+   "edu-guli"
+  ],
+  "review": [
+   "edu-baogao",
+   "edu-goutong",
+   "ccu-2017",
+   "rc-piping",
+   "ccu-1441",
+   "xiangxin"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.47,
+  "level": null,
+  "sentences": [
+   "sen-S-accompany",
+   "sen-S-discouraged_2",
+   "sen-S-discouraged",
+   "sen-S-sleep_a_2"
+  ],
+  "extra": [
+   "x-1",
+   "x-56"
+  ]
+ },
+ {
+  "id": "L053",
+  "no": 53,
   "kind": "lesson",
   "title": "拜訪和往來",
-  "theme": "關心、請求、尋找、走路…人和人之間、人的行動",
+  "chapter": "人際和溝通",
+  "theme": "人際和溝通",
   "stage": "stage-3",
   "words": [
    "ccu-106",
@@ -3786,58 +2498,31 @@
    "tongyi"
   ],
   "review": [
-   "edu-baogao",
-   "edu-goutong",
-   "ccu-2017",
-   "xiangxin",
-   "rc-sinian",
-   "ccu-1208"
+   "edu-anwei",
+   "rc-jieru",
+   "ccu-1100",
+   "ccu-1658",
+   "ccu-132",
+   "ccu-1147"
   ],
   "why": "9 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.77,
   "level": null,
   "sentences": [
-   "sen-S-sleep_a_2",
-   "sen-S-egoistic",
-   "sen-S-chat_a",
-   "sen-S-chat_a_2",
-   "sen-S-meet_b"
+   "sen-S-meet_b",
+   "sen-S-few",
+   "sen-S-introduce",
+   "sen-S-appointment"
   ],
-  "extra": [
-   "x-1",
-   "x-56"
-  ]
+  "extra": []
  },
  {
-  "id": "R17",
-  "no": 85,
-  "kind": "review",
-  "title": "階段複習：第 81 到 85 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-3",
-  "words": [
-   "huabulai",
-   "baifei",
-   "xiangxin",
-   "rc-sinian",
-   "edu-anwei",
-   "rc-jieru",
-   "edu-baogao",
-   "edu-goutong",
-   "tongyi",
-   "kanbuqi"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "L086",
-  "no": 86,
+  "id": "L054",
+  "no": 54,
   "kind": "lesson",
   "title": "應對和依靠",
-  "theme": "互相、介紹、代替、依靠、針對、遺失、破壞、恢復",
+  "chapter": "人際和溝通",
+  "theme": "人際和溝通",
   "stage": "stage-3",
   "words": [
    "rc-yikao",
@@ -3855,89 +2540,180 @@
    "tongyi",
    "kanbuqi",
    "baifang",
-   "edu-anwei",
-   "rc-jieru",
-   "ccu-63"
+   "edu-baogao",
+   "edu-goutong",
+   "lihai"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.42,
   "level": null,
   "sentences": [
-   "sen-S-shake_hands",
-   "sen-S-few",
-   "sen-S-agree_h",
-   "sen-S-introduce",
-   "sen-S-appointment"
+   "sen-S-patient"
   ],
   "extra": []
  },
  {
-  "id": "L087",
-  "no": 87,
+  "id": "L055",
+  "no": 55,
   "kind": "lesson",
-  "title": "時間（一）：日子和時段",
-  "theme": "上午、今年、暑假、秋天、過去、將來",
-  "stage": "stage-2",
+  "title": "尊重與互助",
+  "chapter": "人際和溝通",
+  "theme": "人際和溝通",
+  "stage": "stage-4",
   "words": [
-   "ccu-2434",
-   "ccu-1353",
-   "ccu-2711",
-   "ccu-57",
-   "ccu-2943",
-   "ccu-520",
-   "ccu-2935",
-   "ccu-1586",
-   "ccu-72"
+   "limao",
+   "ccu-1780",
+   "xiezhu",
+   "bangzhu",
+   "edu-bangmang",
+   "baohu",
+   "qishi",
+   "jieshou",
+   "rc-zhaogu"
   ],
   "review": [
    "fansheng",
    "fucong",
    "tuoyan",
-   "edu-baogao",
-   "edu-goutong",
-   "kelian"
+   "edu-anwei",
+   "rc-jieru",
+   "edu-zisi"
   ],
   "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.39,
+  "avgDifficulty": 3.18,
   "level": null,
   "sentences": [
-   "sen-S-patient",
-   "sen-S-what_date",
-   "sen-S-year",
-   "sen-S-tell_2"
+   "sen-S-thank_n",
+   "sen-S-bothersome",
+   "sen-S-take_care_of_a",
+   "sen-S-should"
   ],
   "extra": []
  },
  {
-  "id": "L088",
-  "no": 88,
-  "kind": "lesson",
-  "title": "時間（二）：快慢和頻率",
-  "theme": "上午、今年、暑假、秋天、過去、將來",
-  "stage": "stage-2",
+  "id": "R11",
+  "no": 55,
+  "kind": "review",
+  "title": "階段複習：第 51 到 55 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-4",
   "words": [
-   "ccu-2095",
-   "ccu-1461",
-   "ccu-1678",
-   "ccu-2185",
-   "ccu-1504",
-   "edu-lunliu",
-   "fanfu",
-   "jiaqi"
-  ],
-  "review": [
-   "ccu-2935",
-   "ccu-2943",
-   "ccu-2711",
+   "edu-baogao",
+   "edu-goutong",
+   "edu-anwei",
+   "rc-jieru",
    "tongyi",
    "kanbuqi",
-   "huabulai"
+   "fansheng",
+   "fucong",
+   "bangzhu",
+   "edu-bangmang"
   ],
-  "why": "8 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.09,
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L056",
+  "no": 56,
+  "kind": "lesson",
+  "title": "責任與服務",
+  "chapter": "人際和溝通",
+  "theme": "人際和溝通",
+  "stage": "stage-4",
+  "words": [
+   "zeren",
+   "fuze",
+   "rc-fuwu",
+   "edu-fengxian",
+   "rc-gongxian",
+   "rc-jiyu",
+   "rc-huode",
+   "rc-fudan",
+   "shui-b"
+  ],
+  "review": [
+   "bangzhu",
+   "edu-bangmang",
+   "baohu",
+   "tongyi",
+   "kanbuqi",
+   "rc-piping"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.55,
+  "level": null,
+  "sentences": [],
+  "extra": []
+ },
+ {
+  "id": "L057",
+  "no": 57,
+  "kind": "lesson",
+  "title": "權利與自由",
+  "chapter": "人際和溝通",
+  "theme": "人際和溝通",
+  "stage": "stage-4",
+  "words": [
+   "quanli",
+   "law-quanli",
+   "ziyou",
+   "toupiao",
+   "kongzhi",
+   "ccu-1210",
+   "rc-shufu",
+   "law-mingling",
+   "law-jinzhi"
+  ],
+  "review": [
+   "fuze",
+   "rc-fudan",
+   "zeren",
+   "fansheng",
+   "fucong",
+   "ccu-1658"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.01,
   "level": null,
   "sentences": [
-   "sen-S-often_a",
+   "sen-S-knowledge"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L058",
+  "no": 58,
+  "kind": "lesson",
+  "title": "家人（一）",
+  "chapter": "家人和人生",
+  "theme": "家人和人生",
+  "stage": "stage-2",
+  "words": [
+   "ccu-920",
+   "ccu-921",
+   "ccu-71",
+   "ccu-2106",
+   "ccu-919",
+   "ccu-2616",
+   "erzi",
+   "edu-nver",
+   "rc-xiongdi",
+   "ccu-2920"
+  ],
+  "review": [
+   "rc-shufu",
+   "law-jinzhi",
+   "kongzhi",
+   "bangzhu",
+   "edu-bangmang",
+   "edu-baogao"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.76,
+  "level": null,
+  "sentences": [
    "sen-S-concerned"
   ],
   "extra": [
@@ -3945,39 +2721,182 @@
   ]
  },
  {
-  "id": "L089",
-  "no": 89,
+  "id": "L059",
+  "no": 59,
   "kind": "lesson",
-  "title": "季節和假期",
-  "theme": "上午、今年、暑假、秋天、過去、將來",
+  "title": "家人（二）：親戚",
+  "chapter": "家人和人生",
+  "theme": "家人和人生",
   "stage": "stage-2",
   "words": [
-   "ccu-3041",
-   "ccu-2461",
-   "law-dongtian",
-   "ccu-3048",
-   "ccu-3047",
-   "ccu-419",
-   "v2-3056",
-   "v2-623",
-   "v2-428"
+   "ccu-767",
+   "ccu-769",
+   "ccu-2623",
+   "ccu-2926",
+   "ccu-2622",
+   "ccu-2620",
+   "ccu-2621",
+   "ccu-2629",
+   "ccu-1764",
+   "ccu-277"
   ],
   "review": [
-   "ccu-2185",
-   "fanfu",
-   "ccu-1678",
-   "fansheng",
-   "fucong",
-   "xiangxin"
+   "ccu-2616",
+   "ccu-921",
+   "ccu-71",
+   "fuze",
+   "rc-fudan",
+   "edu-anwei"
   ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.82,
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 5.43,
   "level": null,
   "sentences": [
-   "sen-S-dry_a",
-   "sen-S-choose",
-   "sen-S-color_n",
-   "sen-S-summer_vacation",
+   "sen-S-call"
+  ],
+  "extra": [
+   "x-191"
+  ]
+ },
+ {
+  "id": "L060",
+  "no": 60,
+  "kind": "lesson",
+  "title": "戀愛和婚姻",
+  "chapter": "家人和人生",
+  "theme": "家人和人生",
+  "stage": "stage-3",
+  "words": [
+   "edu-lianai",
+   "rc-yuehui",
+   "ccu-680",
+   "ccu-2924",
+   "ccu-1046",
+   "taitai",
+   "ccu-583",
+   "fenshou",
+   "law-waiyu",
+   "ccu-126"
+  ],
+  "review": [
+   "ccu-2622",
+   "ccu-2623",
+   "ccu-2620",
+   "rc-shufu",
+   "law-jinzhi",
+   "tongyi"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.6,
+  "level": null,
+  "sentences": [
+   "sen-S-divorce",
+   "sen-S-mutual"
+  ],
+  "extra": []
+ },
+ {
+  "id": "R12",
+  "no": 60,
+  "kind": "review",
+  "title": "階段複習：第 56 到 60 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-3",
+  "words": [
+   "fuze",
+   "rc-fudan",
+   "rc-shufu",
+   "law-jinzhi",
+   "ccu-2616",
+   "ccu-921",
+   "ccu-2622",
+   "ccu-2623",
+   "ccu-126",
+   "ccu-680"
+  ],
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L061",
+  "no": 61,
+  "kind": "lesson",
+  "title": "人生階段和稱謂",
+  "chapter": "家人和人生",
+  "theme": "家人和人生",
+  "stage": "stage-2",
+  "words": [
+   "ccu-125",
+   "ccu-371",
+   "edu-shaonian",
+   "ccu-1033",
+   "rc-xiansheng",
+   "ccu-776",
+   "ccu-1402",
+   "edu-jiating",
+   "jia-b",
+   "ccu-2323"
+  ],
+  "review": [
+   "ccu-126",
+   "ccu-680",
+   "fenshou",
+   "ccu-2616",
+   "ccu-921",
+   "fansheng"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 1.95,
+  "level": null,
+  "sentences": [
+   "sen-S-affairs_2",
+   "sen-S-man_2",
+   "sen-S-lonely_a",
+   "sen-S-man"
+  ],
+  "extra": [
+   "x-1537",
+   "x-110",
+   "x-776"
+  ]
+ },
+ {
+  "id": "L062",
+  "no": 62,
+  "kind": "lesson",
+  "title": "臉和頭部",
+  "chapter": "身體和健康",
+  "theme": "身體和健康",
+  "stage": "stage-5",
+  "words": [
+   "lian",
+   "yan-jing",
+   "ccu-629",
+   "edu-bizi",
+   "xiaba",
+   "yachi",
+   "shetou",
+   "houlong",
+   "kouqiang",
+   "edu-toufa"
+  ],
+  "review": [
+   "ccu-1402",
+   "edu-jiating",
+   "jia-b",
+   "ccu-2622",
+   "ccu-2623",
+   "bangzhu"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.44,
+  "level": null,
+  "sentences": [
+   "sen-S-similar",
+   "sen-S-face",
+   "sen-S-eye",
    "sen-S-hair_a"
   ],
   "extra": [
@@ -3986,61 +2905,136 @@
   ]
  },
  {
-  "id": "L090",
-  "no": 90,
+  "id": "L063",
+  "no": 63,
   "kind": "lesson",
-  "title": "數量和計算",
-  "theme": "平均、計算、號碼、所有、程度",
-  "stage": "stage-2",
+  "title": "身體部位與器官",
+  "chapter": "身體和健康",
+  "theme": "身體和健康",
+  "stage": "stage-3",
   "words": [
-   "ccu-1479",
-   "ccu-788",
-   "rc-suanpan",
-   "edu-chengfa",
-   "edu-xuduo",
-   "ccu-108",
-   "edu-leibie",
-   "ccu-2135",
-   "fenpei",
-   "jiben",
-   "rc-dengyu"
+   "rufang",
+   "duzi",
+   "edu-pigu",
+   "pifu",
+   "jirou",
+   "feizang",
+   "ccu-3344",
+   "xibao",
+   "edu-zhifang",
+   "rc-quantou"
   ],
   "review": [
-   "ccu-419",
-   "ccu-3041",
-   "ccu-3047",
-   "ccu-2935",
-   "ccu-2943",
-   "edu-anwei"
+   "ccu-629",
+   "edu-toufa",
+   "lian",
+   "ccu-126",
+   "ccu-680",
+   "fuze"
   ],
-  "why": "11 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.88,
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3,
+  "level": null,
+  "sentences": [],
+  "extra": []
+ },
+ {
+  "id": "L064",
+  "no": 64,
+  "kind": "lesson",
+  "title": "排泄和盥洗",
+  "chapter": "身體和健康",
+  "theme": "身體和健康",
+  "stage": "stage-3",
+  "words": [
+   "dabian",
+   "ccu-2347",
+   "rc-weishengzhi",
+   "rc-matong",
+   "shuaya",
+   "rc-yashua",
+   "xi",
+   "rc-feizao",
+   "rc-xifajing",
+   "rc-ganjing"
+  ],
+  "review": [
+   "ccu-3344",
+   "jirou",
+   "pifu",
+   "ccu-1402",
+   "edu-jiating",
+   "rc-shufu"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.17,
   "level": null,
   "sentences": [
-   "sen-S-assign"
+   "sen-S-toothbrush",
+   "sen-S-toothbrush_2",
+   "sen-S-clean_2",
+   "sen-S-clean"
   ],
   "extra": [
-   "x-2287"
+   "x-928",
+   "x-715",
+   "x-1216"
   ]
  },
  {
-  "id": "R18",
-  "no": 90,
-  "kind": "review",
-  "title": "階段複習：第 86 到 90 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-2",
+  "id": "L065",
+  "no": 65,
+  "kind": "lesson",
+  "title": "美容與打扮",
+  "chapter": "身體和健康",
+  "theme": "身體和健康",
+  "stage": "stage-3",
   "words": [
-   "fansheng",
-   "fucong",
-   "ccu-2935",
-   "ccu-2943",
-   "ccu-2185",
-   "fanfu",
-   "ccu-419",
-   "ccu-3041",
-   "rc-suanpan",
-   "ccu-108"
+   "rc-huazhuang",
+   "rc-meirong",
+   "rc-meili",
+   "rc-shuzi",
+   "rc-guahuzi",
+   "ccu-139",
+   "rc-chuifengji",
+   "rc-kouzhao",
+   "rc-zhenzhu",
+   "zuanshi"
+  ],
+  "review": [
+   "rc-xifajing",
+   "xi",
+   "rc-ganjing",
+   "ccu-629",
+   "edu-toufa",
+   "ccu-2616"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.27,
+  "level": null,
+  "sentences": [
+   "sen-S-make_up"
+  ],
+  "extra": []
+ },
+ {
+  "id": "R13",
+  "no": 65,
+  "kind": "review",
+  "title": "階段複習：第 61 到 65 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-3",
+  "words": [
+   "ccu-1402",
+   "edu-jiating",
+   "ccu-629",
+   "edu-toufa",
+   "ccu-3344",
+   "jirou",
+   "rc-xifajing",
+   "xi",
+   "rc-kouzhao",
+   "rc-shuzi"
   ],
   "review": [],
   "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
@@ -4048,11 +3042,115 @@
   "level": null
  },
  {
-  "id": "L091",
-  "no": 91,
+  "id": "L066",
+  "no": 66,
+  "kind": "lesson",
+  "title": "健康和看病",
+  "chapter": "身體和健康",
+  "theme": "身體和健康",
+  "stage": "stage-5",
+  "words": [
+   "jiankang",
+   "ccu-3592",
+   "hushi",
+   "kesou",
+   "ganmao",
+   "fashao",
+   "dazhen",
+   "yao-b",
+   "tong",
+   "gaoxueya"
+  ],
+  "review": [
+   "rc-kouzhao",
+   "rc-shuzi",
+   "rc-huazhuang",
+   "ccu-3344",
+   "jirou",
+   "ccu-2622"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.22,
+  "level": null,
+  "sentences": [
+   "sen-S-cough",
+   "sen-S-health_a"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L067",
+  "no": 67,
+  "kind": "lesson",
+  "title": "治療和疾病",
+  "chapter": "身體和健康",
+  "theme": "身體和健康",
+  "stage": "stage-3",
+  "words": [
+   "shoushu",
+   "chaoyinbo",
+   "zhongfeng",
+   "chuanran",
+   "zhongdu",
+   "outu",
+   "xijun",
+   "yichuan",
+   "shangyin",
+   "jinshi"
+  ],
+  "review": [
+   "yao-b",
+   "ccu-3592",
+   "fashao",
+   "rc-xifajing",
+   "xi",
+   "ccu-126"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.39,
+  "level": null,
+  "sentences": [],
+  "extra": []
+ },
+ {
+  "id": "L068",
+  "no": 68,
+  "kind": "lesson",
+  "title": "身體狀況和照護",
+  "chapter": "身體和健康",
+  "theme": "身體和健康",
+  "stage": "stage-3",
+  "words": [
+   "ccu-2078",
+   "shuairuo",
+   "huxi",
+   "maibo",
+   "pazhe",
+   "edu-huaiyun",
+   "edu-xiaohua",
+   "edu-zhuya"
+  ],
+  "review": [
+   "jinshi",
+   "zhongdu",
+   "outu",
+   "rc-kouzhao",
+   "rc-shuzi",
+   "ccu-1402"
+  ],
+  "why": "8 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.76,
+  "level": null,
+  "sentences": [],
+  "extra": []
+ },
+ {
+  "id": "L069",
+  "no": 69,
   "kind": "lesson",
   "title": "主食",
-  "theme": "三明治、便當、拉麵、豆腐",
+  "chapter": "飲食",
+  "theme": "飲食",
   "stage": "stage-3",
   "words": [
    "v2-245",
@@ -4067,12 +3165,12 @@
    "v2-3004"
   ],
   "review": [
-   "rc-suanpan",
-   "ccu-108",
-   "fenpei",
-   "ccu-2185",
-   "fanfu",
-   "edu-baogao"
+   "edu-xiaohua",
+   "maibo",
+   "edu-huaiyun",
+   "yao-b",
+   "ccu-3592",
+   "ccu-629"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.49,
@@ -4086,11 +3184,12 @@
   ]
  },
  {
-  "id": "L092",
-  "no": 92,
+  "id": "L070",
+  "no": 70,
   "kind": "lesson",
   "title": "小吃和料理",
-  "theme": "三明治、便當、拉麵、豆腐",
+  "chapter": "飲食",
+  "theme": "飲食",
   "stage": "stage-3",
   "words": [
    "v2-2668",
@@ -4108,9 +3207,9 @@
    "v2-3004",
    "v2-2774",
    "v2-375",
-   "ccu-419",
-   "ccu-3041",
-   "tongyi"
+   "jinshi",
+   "zhongdu",
+   "ccu-3344"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 4.53,
@@ -4119,11 +3218,36 @@
   "extra": []
  },
  {
-  "id": "L093",
-  "no": 93,
+  "id": "R14",
+  "no": 70,
+  "kind": "review",
+  "title": "階段複習：第 66 到 70 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-3",
+  "words": [
+   "yao-b",
+   "ccu-3592",
+   "jinshi",
+   "zhongdu",
+   "edu-xiaohua",
+   "maibo",
+   "v2-3004",
+   "v2-2774",
+   "v2-2776",
+   "v2-2682"
+  ],
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L071",
+  "no": 71,
   "kind": "lesson",
   "title": "餐廳和用餐",
-  "theme": "牛排、火鍋、自助餐、菜單",
+  "chapter": "飲食",
+  "theme": "飲食",
   "stage": "stage-3",
   "words": [
    "v2-2769",
@@ -4143,9 +3267,9 @@
    "v2-2776",
    "v2-2682",
    "v2-1015",
-   "rc-suanpan",
-   "ccu-108",
-   "fansheng"
+   "edu-xiaohua",
+   "maibo",
+   "rc-xifajing"
   ],
   "why": "12 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.96,
@@ -4154,11 +3278,12 @@
   "extra": []
  },
  {
-  "id": "L094",
-  "no": 94,
+  "id": "L072",
+  "no": 72,
   "kind": "lesson",
   "title": "點心和零食",
-  "theme": "床單、微波爐、計程車、零食、首都…生活裡的幾個詞",
+  "chapter": "飲食",
+  "theme": "飲食",
   "stage": "stage-3",
   "words": [
    "ccu-1977",
@@ -4177,7 +3302,7 @@
    "v2-2294",
    "v2-3004",
    "v2-2774",
-   "ccu-2935"
+   "rc-kouzhao"
   ],
   "why": "9 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 4,
@@ -4188,11 +3313,12 @@
   "extra": []
  },
  {
-  "id": "L095",
-  "no": 95,
+  "id": "L073",
+  "no": 73,
   "kind": "lesson",
   "title": "飲料",
-  "theme": "牛奶、汽水、啤酒、果汁",
+  "chapter": "飲食",
+  "theme": "飲食",
   "stage": "stage-3",
   "words": [
    "v2-2642",
@@ -4213,7 +3339,7 @@
    "v2-293",
    "v2-2776",
    "v2-2682",
-   "ccu-2185"
+   "yao-b"
   ],
   "why": "11 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 4.24,
@@ -4227,35 +3353,12 @@
   ]
  },
  {
-  "id": "R19",
-  "no": 95,
-  "kind": "review",
-  "title": "階段複習：第 91 到 95 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-3",
-  "words": [
-   "v2-3004",
-   "v2-2774",
-   "v2-2776",
-   "v2-2682",
-   "v2-3197",
-   "v2-2365",
-   "v2-2675",
-   "v2-2672",
-   "v2-2643",
-   "v2-2650"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "L096",
-  "no": 96,
+  "id": "L074",
+  "no": 74,
   "kind": "lesson",
   "title": "菸、檳榔與調味",
-  "theme": "味道、醬油、冰箱、湯匙",
+  "chapter": "飲食",
+  "theme": "飲食",
   "stage": "stage-3",
   "words": [
    "v2-2164",
@@ -4275,7 +3378,7 @@
    "v2-2642",
    "v2-3197",
    "v2-2365",
-   "ccu-419"
+   "jinshi"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.32,
@@ -4284,17 +3387,17 @@
    "sen-S-cigarette_2",
    "sen-S-soy_sauce",
    "sen-S-waste",
-   "sen-S-cigarette",
-   "sen-S-covet"
+   "sen-S-cigarette"
   ],
   "extra": []
  },
  {
-  "id": "L097",
-  "no": 97,
+  "id": "L075",
+  "no": 75,
   "kind": "lesson",
   "title": "蔬菜",
-  "theme": "蘿蔔、番茄、蘋果、葡萄",
+  "chapter": "飲食",
+  "theme": "飲食",
   "stage": "stage-3",
   "words": [
    "v2-470",
@@ -4315,7 +3418,7 @@
    "v2-2011",
    "v2-2675",
    "v2-2672",
-   "rc-suanpan"
+   "edu-xiaohua"
   ],
   "why": "11 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 4.33,
@@ -4324,11 +3427,36 @@
   "extra": []
  },
  {
-  "id": "L098",
-  "no": 98,
+  "id": "R15",
+  "no": 75,
+  "kind": "review",
+  "title": "階段複習：第 71 到 75 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-3",
+  "words": [
+   "v2-3197",
+   "v2-2365",
+   "v2-2675",
+   "v2-2672",
+   "v2-2643",
+   "v2-2650",
+   "v2-512",
+   "bopi",
+   "v2-3110",
+   "v2-3479"
+  ],
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L076",
+  "no": 76,
   "kind": "lesson",
   "title": "水果",
-  "theme": "蘿蔔、番茄、蘋果、葡萄",
+  "chapter": "飲食",
+  "theme": "飲食",
   "stage": "stage-3",
   "words": [
    "v2-3118",
@@ -4356,7 +3484,6 @@
   "avgDifficulty": 4.23,
   "level": null,
   "sentences": [
-   "sen-S-watermelon",
    "sen-S-grape",
    "sen-S-health_a_2"
   ],
@@ -4366,11 +3493,12 @@
   ]
  },
  {
-  "id": "L099",
-  "no": 99,
+  "id": "L077",
+  "no": 77,
   "kind": "lesson",
   "title": "植物和農產",
-  "theme": "玫瑰、香蕉、西瓜、太陽",
+  "chapter": "飲食",
+  "theme": "飲食",
   "stage": "stage-3",
   "words": [
    "v2-2765",
@@ -4404,23 +3532,24 @@
   "extra": []
  },
  {
-  "id": "L100",
-  "no": 100,
+  "id": "L078",
+  "no": 78,
   "kind": "lesson",
-  "title": "哺乳動物（一）",
-  "theme": "獅子、猴子、長頸鹿、貓熊",
-  "stage": "stage-3",
+  "title": "農作和節令食物",
+  "chapter": "飲食",
+  "theme": "飲食",
+  "stage": "stage-4",
   "words": [
-   "v2-78",
-   "v2-3203",
-   "v2-1212",
-   "v2-874",
-   "v2-1348",
-   "v2-1548",
-   "v2-3370",
-   "v2-1792",
-   "v2-281",
-   "v2-3503"
+   "tian-b",
+   "ccu-50",
+   "zhong-b",
+   "mi",
+   "v2-918",
+   "youzi",
+   "fengli",
+   "shijia",
+   "mian",
+   "rc-zaipei"
   ],
   "review": [
    "v2-1818",
@@ -4431,360 +3560,21 @@
    "v2-3197"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 4.08,
+  "avgDifficulty": 4.11,
   "level": null,
   "sentences": [
-   "sen-S-skin",
-   "sen-S-beg"
-  ],
-  "extra": [
-   "x-1950",
-   "x-182"
-  ]
- },
- {
-  "id": "R20",
-  "no": 100,
-  "kind": "review",
-  "title": "階段複習：第 96 到 100 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-3",
-  "words": [
-   "v2-512",
-   "bopi",
-   "v2-3110",
-   "v2-3479",
-   "v2-2654",
-   "v2-3118",
-   "v2-1818",
-   "v2-3575",
-   "v2-1348",
-   "v2-1212"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "L101",
-  "no": 101,
-  "kind": "lesson",
-  "title": "哺乳動物與禽鳥",
-  "theme": "獅子、猴子、長頸鹿、貓熊",
-  "stage": "stage-3",
-  "words": [
-   "v2-1135",
-   "v2-2039",
-   "v2-840",
-   "v2-2833",
-   "v2-3212",
-   "v2-2123",
-   "v2-625",
-   "v2-2464",
-   "dalie",
-   "v2-807"
-  ],
-  "review": [
-   "v2-1348",
-   "v2-1212",
-   "v2-874",
-   "v2-2654",
-   "v2-3118",
-   "v2-2675"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.39,
-  "level": null,
-  "sentences": [],
-  "extra": []
- },
- {
-  "id": "L102",
-  "no": 102,
-  "kind": "lesson",
-  "title": "水邊生物和昆蟲",
-  "theme": "鴨子、海豚、蝴蝶、蜜蜂",
-  "stage": "stage-3",
-  "words": [
-   "v2-589",
-   "v2-850",
-   "v2-486",
-   "v2-1979",
-   "v2-269",
-   "v2-608",
-   "v2-178",
-   "v2-82",
-   "v2-822",
-   "v2-1356",
-   "v2-422",
-   "v2-799"
-  ],
-  "review": [
-   "v2-2833",
-   "v2-840",
-   "v2-625",
-   "v2-1818",
-   "v2-3575",
-   "v2-2643"
-  ],
-  "why": "12 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.4,
-  "level": null,
-  "sentences": [
-   "sen-S-hot_2",
-   "sen-S-bee",
-   "sen-S-afraid_n"
+   "sen-S-noodles",
+   "sen-S-rice_a"
   ],
   "extra": []
  },
  {
-  "id": "L103",
-  "no": 103,
-  "kind": "lesson",
-  "title": "天空和地球",
-  "theme": "玫瑰、香蕉、西瓜、太陽",
-  "stage": "stage-3",
-  "words": [
-   "v2-2105",
-   "v2-2044",
-   "v2-2113",
-   "v2-637",
-   "v2-1393",
-   "v2-1223",
-   "v2-1448",
-   "v2-1754",
-   "ccu-1894",
-   "ccu-2002"
-  ],
-  "review": [
-   "v2-1356",
-   "v2-178",
-   "v2-799",
-   "v2-1348",
-   "v2-1212",
-   "v2-512"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.2,
-  "level": null,
-  "sentences": [
-   "sen-S-cloudy_day"
-  ],
-  "extra": []
- },
- {
-  "id": "L104",
-  "no": 104,
-  "kind": "lesson",
-  "title": "天災和環境",
-  "theme": "寒流、洪水、星星、地球",
-  "stage": "stage-3",
-  "words": [
-   "v2-1725",
-   "v2-3331",
-   "v2-3060",
-   "v2-2865",
-   "v2-3484",
-   "v2-1666",
-   "rc-guancai",
-   "edu-shangdiao",
-   "edu-zisha",
-   "edu-mogui"
-  ],
-  "review": [
-   "v2-2113",
-   "v2-1223",
-   "v2-637",
-   "v2-2833",
-   "v2-840",
-   "v2-3110"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.76,
-  "level": null,
-  "sentences": [
-   "sen-S-speech_n"
-  ],
-  "extra": [
-   "x-2070"
-  ]
- },
- {
-  "id": "L105",
-  "no": 105,
-  "kind": "lesson",
-  "title": "山水風景",
-  "theme": "山峰、河流、污染、廣場",
-  "stage": "stage-3",
-  "words": [
-   "v2-1368",
-   "v2-1366",
-   "v2-334",
-   "v2-1805",
-   "v2-2411",
-   "v2-2401",
-   "v2-2414",
-   "v2-3387",
-   "v2-3509",
-   "taishan"
-  ],
-  "review": [
-   "v2-1666",
-   "v2-2865",
-   "rc-guancai",
-   "v2-1356",
-   "v2-178",
-   "v2-2654"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.73,
-  "level": null,
-  "sentences": [],
-  "extra": []
- },
- {
-  "id": "R21",
-  "no": 105,
-  "kind": "review",
-  "title": "階段複習：第 101 到 105 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-3",
-  "words": [
-   "v2-2833",
-   "v2-840",
-   "v2-1356",
-   "v2-178",
-   "v2-2113",
-   "v2-1223",
-   "v2-1666",
-   "v2-2865",
-   "v2-3387",
-   "v2-1368"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "L106",
-  "no": 106,
-  "kind": "lesson",
-  "title": "地理和國名",
-  "theme": "都市、北極、澳洲、越南",
-  "stage": "stage-3",
-  "words": [
-   "v2-1169",
-   "v2-396",
-   "chengshi",
-   "rc-cunzhuang",
-   "v2-1617",
-   "v2-2372",
-   "v2-115",
-   "v2-539",
-   "v2-2763"
-  ],
-  "review": [
-   "v2-3387",
-   "v2-1368",
-   "v2-3509",
-   "v2-2113",
-   "v2-1223",
-   "v2-1818"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.1,
-  "level": null,
-  "sentences": [],
-  "extra": []
- },
- {
-  "id": "L107",
-  "no": 107,
-  "kind": "lesson",
-  "title": "學校和建築",
-  "theme": "廁所、大學、廚房、機場",
-  "stage": "stage-3",
-  "words": [
-   "v2-85",
-   "v2-457",
-   "v2-427",
-   "v2-114",
-   "v2-1705",
-   "edu-shengqi",
-   "v2-335",
-   "v2-2493",
-   "v2-2118",
-   "jiangu",
-   "biye",
-   "ccu-3277"
-  ],
-  "review": [
-   "v2-2763",
-   "v2-539",
-   "v2-2372",
-   "v2-1666",
-   "v2-2865",
-   "v2-1348"
-  ],
-  "why": "12 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.8,
-  "level": null,
-  "sentences": [
-   "sen-S-tooth",
-   "sen-S-discuss",
-   "sen-S-school_2",
-   "sen-S-graduate",
-   "sen-S-protect"
-  ],
-  "extra": [
-   "x-2963",
-   "x-72"
-  ]
- },
- {
-  "id": "L108",
-  "no": 108,
-  "kind": "lesson",
-  "title": "公共場所和設施",
-  "theme": "廁所、大學、廚房、機場",
-  "stage": "stage-3",
-  "words": [
-   "v2-54",
-   "v2-2723",
-   "yeshi",
-   "rc-baihuogongsi",
-   "lvguan",
-   "v2-3464",
-   "diaoqiao",
-   "v2-2853",
-   "v2-1152",
-   "rc-zhuzhi"
-  ],
-  "review": [
-   "jiangu",
-   "v2-114",
-   "v2-1705",
-   "v2-3387",
-   "v2-1368",
-   "v2-2833"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 4.38,
-  "level": null,
-  "sentences": [
-   "sen-S-sell",
-   "sen-S-airport"
-  ],
-  "extra": []
- },
- {
-  "id": "L109",
-  "no": 109,
+  "id": "L079",
+  "no": 79,
   "kind": "lesson",
   "title": "衣服和配件",
-  "theme": "帽子、襪子、褲子、襯衫、西裝、棉被、枕頭",
+  "chapter": "衣服和居家",
+  "theme": "衣服和居家",
   "stage": "stage-3",
   "words": [
    "rc-kuzi",
@@ -4800,12 +3590,12 @@
    "rc-yijia"
   ],
   "review": [
-   "v2-1152",
-   "yeshi",
-   "rc-baihuogongsi",
-   "v2-2763",
-   "v2-539",
-   "v2-1356"
+   "shijia",
+   "youzi",
+   "mian",
+   "v2-2654",
+   "v2-3118",
+   "v2-2675"
   ],
   "why": "11 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.02,
@@ -4817,11 +3607,12 @@
   "extra": []
  },
  {
-  "id": "L110",
-  "no": 110,
+  "id": "L080",
+  "no": 80,
   "kind": "lesson",
   "title": "寢具和家具",
-  "theme": "帽子、襪子、褲子、襯衫、西裝、棉被、枕頭",
+  "chapter": "衣服和居家",
+  "theme": "衣服和居家",
   "stage": "stage-3",
   "words": [
    "rc-mianbei",
@@ -4840,9 +3631,9 @@
    "rc-yijia",
    "rc-wazi",
    "rc-maozi",
-   "jiangu",
-   "v2-114",
-   "v2-2113"
+   "v2-1818",
+   "v2-3575",
+   "v2-2643"
   ],
   "why": "11 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.47,
@@ -4851,22 +3642,24 @@
    "sen-S-box",
    "sen-S-recall"
   ],
-  "extra": []
+  "extra": [
+   "x-1618"
+  ]
  },
  {
-  "id": "R22",
-  "no": 110,
+  "id": "R16",
+  "no": 80,
   "kind": "review",
-  "title": "階段複習：第 106 到 110 課",
+  "title": "階段複習：第 76 到 80 課",
   "theme": "每課挑最難的 2 個詞再看一次",
   "stage": "stage-3",
   "words": [
-   "v2-2763",
-   "v2-539",
-   "jiangu",
-   "v2-114",
-   "v2-1152",
-   "yeshi",
+   "v2-2654",
+   "v2-3118",
+   "v2-1818",
+   "v2-3575",
+   "shijia",
+   "youzi",
    "rc-yijia",
    "rc-wazi",
    "ccu-3290",
@@ -4878,11 +3671,12 @@
   "level": null
  },
  {
-  "id": "L111",
-  "no": 111,
+  "id": "L081",
+  "no": 81,
   "kind": "lesson",
   "title": "家電和廚具",
-  "theme": "電視、電燈、冷氣、洗衣機、馬桶、盒子、盤子",
+  "chapter": "衣服和居家",
+  "theme": "衣服和居家",
   "stage": "stage-3",
   "words": [
    "rc-dianshi",
@@ -4900,15 +3694,14 @@
    "ccu-3290",
    "ccu-3162",
    "rc-hezi",
-   "v2-1152",
-   "yeshi",
-   "v2-1666"
+   "shijia",
+   "youzi",
+   "v2-512"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.12,
   "level": null,
   "sentences": [
-   "sen-S-bail_b",
    "sen-S-dish",
    "sen-S-refrigerator",
    "sen-S-stop"
@@ -4920,11 +3713,12 @@
   ]
  },
  {
-  "id": "L112",
-  "no": 112,
+  "id": "L082",
+  "no": 82,
   "kind": "lesson",
   "title": "工具和器物",
-  "theme": "筆、印章、剪刀、簽名、繪畫、考試",
+  "chapter": "衣服和居家",
+  "theme": "衣服和居家",
   "stage": "stage-3",
   "words": [
    "rc-jiandao",
@@ -4945,7 +3739,7 @@
    "rc-dianshi",
    "rc-yijia",
    "rc-wazi",
-   "v2-3387"
+   "v2-3110"
   ],
   "why": "11 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.16,
@@ -4958,11 +3752,159 @@
   ]
  },
  {
-  "id": "L113",
-  "no": 113,
+  "id": "L083",
+  "no": 83,
+  "kind": "lesson",
+  "title": "公共場所和設施",
+  "chapter": "衣服和居家",
+  "theme": "衣服和居家",
+  "stage": "stage-3",
+  "words": [
+   "v2-54",
+   "v2-2723",
+   "yeshi",
+   "rc-baihuogongsi",
+   "lvguan",
+   "v2-3464",
+   "diaoqiao",
+   "v2-2853",
+   "v2-1152",
+   "rc-zhuzhi"
+  ],
+  "review": [
+   "rc-youqi",
+   "v2-325",
+   "rc-bianzi",
+   "ccu-3290",
+   "ccu-3162",
+   "v2-2654"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 4.38,
+  "level": null,
+  "sentences": [
+   "sen-S-airport"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L084",
+  "no": 84,
+  "kind": "lesson",
+  "title": "學校和建築",
+  "chapter": "學校和學習",
+  "theme": "學校和學習",
+  "stage": "stage-3",
+  "words": [
+   "v2-85",
+   "v2-457",
+   "v2-427",
+   "v2-114",
+   "v2-1705",
+   "edu-shengqi",
+   "v2-335",
+   "v2-2493",
+   "v2-2118",
+   "jiangu",
+   "biye",
+   "ccu-3277"
+  ],
+  "review": [
+   "v2-1152",
+   "yeshi",
+   "rc-baihuogongsi",
+   "rc-xiyiji",
+   "rc-lengqi",
+   "v2-1818"
+  ],
+  "why": "12 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.8,
+  "level": null,
+  "sentences": [
+   "sen-S-tooth",
+   "sen-S-discuss",
+   "sen-S-school_2",
+   "sen-S-graduate",
+   "sen-S-sell"
+  ],
+  "extra": [
+   "x-2963"
+  ]
+ },
+ {
+  "id": "L085",
+  "no": 85,
+  "kind": "lesson",
+  "title": "學習和讀書",
+  "chapter": "學校和學習",
+  "theme": "學校和學習",
+  "stage": "stage-3",
+  "words": [
+   "edu-xuexi",
+   "edu-dushu",
+   "rc-lianxi",
+   "rc-beisong",
+   "edu-yonggong",
+   "rc-kemu",
+   "edu-guowen",
+   "edu-huaxue",
+   "edu-cidian",
+   "jiaoyu"
+  ],
+  "review": [
+   "jiangu",
+   "v2-114",
+   "v2-1705",
+   "rc-youqi",
+   "v2-325",
+   "shijia"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.12,
+  "level": null,
+  "sentences": [
+   "sen-S-goal",
+   "sen-S-young",
+   "sen-S-always_2",
+   "sen-S-bicycle_a",
+   "sen-S-definite_3"
+  ],
+  "extra": [
+   "x-200",
+   "x-2331"
+  ]
+ },
+ {
+  "id": "R17",
+  "no": 85,
+  "kind": "review",
+  "title": "階段複習：第 81 到 85 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-3",
+  "words": [
+   "rc-xiyiji",
+   "rc-lengqi",
+   "rc-youqi",
+   "v2-325",
+   "v2-1152",
+   "yeshi",
+   "jiangu",
+   "v2-114",
+   "rc-kemu",
+   "edu-guowen"
+  ],
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L086",
+  "no": 86,
   "kind": "lesson",
   "title": "文具和美術",
-  "theme": "筆、印章、剪刀、簽名、繪畫、考試",
+  "chapter": "學校和學習",
+  "theme": "學校和學習",
   "stage": "stage-3",
   "words": [
    "rc-qianbi",
@@ -4978,114 +3920,195 @@
    "tiaowen"
   ],
   "review": [
-   "rc-youqi",
-   "v2-325",
-   "rc-bianzi",
-   "ccu-3290",
-   "ccu-3162",
-   "v2-2763"
+   "rc-kemu",
+   "edu-guowen",
+   "edu-xuexi",
+   "v2-1152",
+   "yeshi",
+   "rc-yijia"
   ],
   "why": "11 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.4,
   "level": null,
-  "sentences": [],
-  "extra": []
+  "sentences": [
+   "sen-S-even_more",
+   "sen-S-imitate",
+   "sen-S-industrious_a",
+   "sen-S-teach",
+   "sen-S-imitate_2"
+  ],
+  "extra": [
+   "x-1133"
+  ]
  },
  {
-  "id": "L114",
-  "no": 114,
+  "id": "L087",
+  "no": 87,
   "kind": "lesson",
-  "title": "通訊和郵件",
-  "theme": "引擎、電池、電話、設計",
+  "title": "考試和規矩",
+  "chapter": "學校和學習",
+  "theme": "學校和學習",
   "stage": "stage-3",
   "words": [
-   "v2-2177",
-   "rc-dianbao",
-   "rc-jixin",
-   "rc-youpiao",
-   "rc-dianziyoujian",
-   "rc-mingpian",
-   "rc-lianluo",
-   "rc-lianshu",
-   "it-dazi",
-   "it-yingmu",
-   "v2-14"
+   "edu-jige",
+   "edu-bujige",
+   "edu-zuobi",
+   "edu-kuangke",
+   "edu-chidao",
+   "rc-quexi",
+   "edu-shengji",
+   "edu-yange",
+   "edu-guize",
+   "edu-cuowu",
+   "ccu-278"
   ],
   "review": [
    "edu-fenbi",
    "edu-youhua",
    "rc-maobi",
-   "rc-xiyiji",
-   "rc-lengqi",
-   "jiangu"
+   "jiangu",
+   "v2-114",
+   "ccu-3290"
   ],
   "why": "11 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.55,
+  "avgDifficulty": 3.23,
   "level": null,
   "sentences": [
-   "sen-S-contact",
-   "sen-S-stamp"
-  ],
-  "extra": [
-   "x-3608",
-   "x-2055"
-  ]
- },
- {
-  "id": "L115",
-  "no": 115,
-  "kind": "lesson",
-  "title": "影音和器材",
-  "theme": "寄信、電子郵件、聯絡、聲音、照相機、電影、展覽",
-  "stage": "stage-3",
-  "words": [
-   "rc-jiemu",
-   "edu-guangbo",
-   "edu-maikefeng",
-   "rc-shengyin",
-   "rc-tingshuo",
-   "rc-paishe",
-   "rc-zhaoxiangji",
-   "rc-wangyuanjing",
-   "rc-xianweijing",
-   "v2-3182",
-   "v2-1256"
-  ],
-  "review": [
-   "rc-youpiao",
-   "rc-dianbao",
-   "rc-jixin",
-   "rc-youqi",
-   "v2-325",
-   "v2-1152"
-  ],
-  "why": "11 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.1,
-  "level": null,
-  "sentences": [
-   "sen-S-camera_a",
-   "sen-S-speak_2"
+   "sen-S-cheat",
+   "sen-S-arrive_late"
   ],
   "extra": []
  },
  {
-  "id": "R23",
-  "no": 115,
+  "id": "L088",
+  "no": 88,
+  "kind": "lesson",
+  "title": "做事方法",
+  "chapter": "學校和學習",
+  "theme": "學校和學習",
+  "stage": "stage-3",
+  "words": [
+   "rc-buzhou",
+   "rc-jiqiao",
+   "rc-xijie",
+   "edu-xiangxi",
+   "edu-jichu",
+   "zhengshi",
+   "rc-xiguan",
+   "rc-shenghuo",
+   "rc-jingli",
+   "edu-peiyang",
+   "rc-yiqiaobutong"
+  ],
+  "review": [
+   "edu-yange",
+   "edu-guize",
+   "edu-shengji",
+   "rc-kemu",
+   "edu-guowen",
+   "rc-xiyiji"
+  ],
+  "why": "11 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.58,
+  "level": null,
+  "sentences": [
+   "sen-S-habit_n",
+   "sen-S-all_2",
+   "sen-S-cultivate",
+   "sen-S-dictionary"
+  ],
+  "extra": [
+   "x-373"
+  ]
+ },
+ {
+  "id": "L089",
+  "no": 89,
+  "kind": "lesson",
+  "title": "職業和身分（一）",
+  "chapter": "工作和金錢",
+  "theme": "工作和金錢",
+  "stage": "stage-3",
+  "words": [
+   "ccu-682",
+   "ccu-2142",
+   "ccu-3410",
+   "ccu-1676",
+   "ccu-1882",
+   "ccu-617",
+   "ccu-3173",
+   "ccu-411",
+   "jiaoshou",
+   "ccu-1616"
+  ],
+  "review": [
+   "rc-jingli",
+   "rc-xijie",
+   "edu-xiangxi",
+   "edu-fenbi",
+   "edu-youhua",
+   "rc-youqi"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 4.16,
+  "level": null,
+  "sentences": [
+   "sen-S-drive",
+   "sen-S-finish_3"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L090",
+  "no": 90,
+  "kind": "lesson",
+  "title": "職業和身分（二）",
+  "chapter": "工作和金錢",
+  "theme": "工作和金錢",
+  "stage": "stage-3",
+  "words": [
+   "ccu-670",
+   "edu-daoyan",
+   "ccu-3453",
+   "ccu-420",
+   "rc-kuilei",
+   "qigai",
+   "ccu-724",
+   "ccu-2023",
+   "rc-shanchang"
+  ],
+  "review": [
+   "ccu-1676",
+   "ccu-3410",
+   "ccu-1882",
+   "edu-yange",
+   "edu-guize",
+   "v2-1152"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.65,
+  "level": null,
+  "sentences": [],
+  "extra": []
+ },
+ {
+  "id": "R18",
+  "no": 90,
   "kind": "review",
-  "title": "階段複習：第 111 到 115 課",
+  "title": "階段複習：第 86 到 90 課",
   "theme": "每課挑最難的 2 個詞再看一次",
   "stage": "stage-3",
   "words": [
-   "rc-xiyiji",
-   "rc-lengqi",
-   "rc-youqi",
-   "v2-325",
    "edu-fenbi",
    "edu-youhua",
-   "rc-youpiao",
-   "rc-dianbao",
-   "rc-wangyuanjing",
-   "rc-zhaoxiangji"
+   "edu-yange",
+   "edu-guize",
+   "rc-jingli",
+   "rc-xijie",
+   "ccu-1676",
+   "ccu-3410",
+   "ccu-2023",
+   "ccu-420"
   ],
   "review": [],
   "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
@@ -5093,49 +4116,90 @@
   "level": null
  },
  {
-  "id": "L116",
-  "no": 116,
+  "id": "L091",
+  "no": 91,
   "kind": "lesson",
-  "title": "科技和機器",
-  "theme": "打字、科技、螢幕、捷運",
-  "stage": "stage-4",
+  "title": "工作和公司",
+  "chapter": "工作和金錢",
+  "theme": "工作和金錢",
+  "stage": "stage-5",
   "words": [
-   "it-keji",
-   "jishu",
-   "edu-jiqi",
-   "v2-3187",
-   "v2-681",
-   "v2-3327",
-   "edu-moca",
-   "tansuo",
-   "rc-yanjiu"
+   "gongchang",
+   "gongsi",
+   "xinshui",
+   "rc-jiancha",
+   "jingyan",
+   "fuli",
+   "zhaomu",
+   "kaichu",
+   "xieren",
+   "daobi"
   ],
   "review": [
-   "rc-wangyuanjing",
-   "rc-zhaoxiangji",
-   "edu-guangbo",
-   "edu-fenbi",
-   "edu-youhua",
-   "rc-yijia"
+   "ccu-2023",
+   "ccu-420",
+   "rc-kuilei",
+   "rc-jingli",
+   "rc-xijie",
+   "jiangu"
   ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.41,
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.82,
   "level": null,
   "sentences": [
-   "sen-S-nurse",
-   "sen-S-taiwan"
+   "sen-S-company"
   ],
   "extra": [
-   "x-2071",
-   "x-690"
+   "x-2543"
   ]
  },
  {
-  "id": "L117",
-  "no": 117,
+  "id": "L092",
+  "no": 92,
+  "kind": "lesson",
+  "title": "工作中的人和事",
+  "chapter": "工作和金錢",
+  "theme": "工作和金錢",
+  "stage": "stage-3",
+  "words": [
+   "ccu-3364",
+   "ccu-3357",
+   "ccu-370",
+   "ccu-3237",
+   "kuaiji",
+   "huiyuan",
+   "rc-qianyue",
+   "edu-qiyue",
+   "rc-daiti"
+  ],
+  "review": [
+   "gongsi",
+   "xinshui",
+   "kaichu",
+   "ccu-1676",
+   "ccu-3410",
+   "rc-kemu"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.13,
+  "level": null,
+  "sentences": [
+   "sen-S-chief",
+   "sen-S-substitute",
+   "sen-S-covenant_a_2",
+   "sen-S-contract"
+  ],
+  "extra": [
+   "x-1932"
+  ]
+ },
+ {
+  "id": "L093",
+  "no": 93,
   "kind": "lesson",
   "title": "買賣和付款",
-  "theme": "味道、醬油、冰箱、湯匙",
+  "chapter": "工作和金錢",
+  "theme": "工作和金錢",
   "stage": "stage-3",
   "words": [
    "v2-264",
@@ -5150,12 +4214,12 @@
    "jiaoyi"
   ],
   "review": [
-   "v2-3327",
-   "edu-jiqi",
-   "tansuo",
-   "rc-youpiao",
-   "rc-dianbao",
-   "ccu-3290"
+   "ccu-370",
+   "edu-qiyue",
+   "ccu-3237",
+   "ccu-2023",
+   "ccu-420",
+   "edu-fenbi"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.21,
@@ -5166,11 +4230,12 @@
   "extra": []
  },
  {
-  "id": "L118",
-  "no": 118,
+  "id": "L094",
+  "no": 94,
   "kind": "lesson",
   "title": "經濟和理財",
-  "theme": "交易、投資、經濟、銀行、會員、招募、技術、經驗",
+  "chapter": "工作和金錢",
+  "theme": "工作和金錢",
   "stage": "stage-4",
   "words": [
    "jingji",
@@ -5188,9 +4253,9 @@
    "rc-fenqifukuan",
    "youdai",
    "v2-946",
-   "rc-wangyuanjing",
-   "rc-zhaoxiangji",
-   "rc-xiyiji"
+   "gongsi",
+   "xinshui",
+   "edu-yange"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 4.01,
@@ -5203,11 +4268,12 @@
   ]
  },
  {
-  "id": "L119",
-  "no": 119,
+  "id": "L095",
+  "no": 95,
   "kind": "lesson",
   "title": "貧富和得失",
-  "theme": "害羞、驕傲、飢餓、寂寞…人的樣子和心情",
+  "chapter": "工作和金錢",
+  "theme": "工作和金錢",
   "stage": "stage-3",
   "words": [
    "ccu-1801",
@@ -5224,9 +4290,9 @@
    "rc-chuxu",
    "rc-zhuanqian",
    "touzi",
-   "v2-3327",
-   "edu-jiqi",
-   "rc-youqi"
+   "ccu-370",
+   "edu-qiyue",
+   "rc-jingli"
   ],
   "why": "9 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.47,
@@ -5235,61 +4301,23 @@
   "extra": []
  },
  {
-  "id": "L120",
-  "no": 120,
-  "kind": "lesson",
-  "title": "戶外休閒",
-  "theme": "假期、旅行團、煙火、豪華、運氣、兒子、傷心",
-  "stage": "stage-3",
-  "words": [
-   "xiuxian",
-   "xiaoqian",
-   "rc-fengzheng",
-   "rc-qiuqian",
-   "rc-koushao",
-   "rc-jita",
-   "rc-gangqin",
-   "lvxingtuan",
-   "pashan",
-   "rc-jiaotache"
-  ],
-  "review": [
-   "rc-quefa",
-   "ccu-1801",
-   "yunqi",
-   "rc-fenqifukuan",
-   "youdai",
-   "edu-fenbi"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.92,
-  "level": null,
-  "sentences": [
-   "sen-S-grandfather",
-   "sen-S-self_n",
-   "sen-S-mountain_climbing_a",
-   "sen-S-move"
-  ],
-  "extra": []
- },
- {
-  "id": "R24",
-  "no": 120,
+  "id": "R19",
+  "no": 95,
   "kind": "review",
-  "title": "階段複習：第 116 到 120 課",
+  "title": "階段複習：第 91 到 95 課",
   "theme": "每課挑最難的 2 個詞再看一次",
   "stage": "stage-3",
   "words": [
-   "v2-3327",
-   "edu-jiqi",
+   "gongsi",
+   "xinshui",
+   "ccu-370",
+   "edu-qiyue",
    "rc-fenqifukuan",
    "youdai",
    "rc-chuxu",
    "rc-zhuanqian",
    "rc-quefa",
-   "ccu-1801",
-   "xiuxian",
-   "lvxingtuan"
+   "ccu-1801"
   ],
   "review": [],
   "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
@@ -5297,92 +4325,47 @@
   "level": null
  },
  {
-  "id": "L121",
-  "no": 121,
+  "id": "L096",
+  "no": 96,
   "kind": "lesson",
-  "title": "球類運動",
-  "theme": "各種球、滑冰滑雪、爬山、跑跳",
-  "stage": "stage-3",
+  "title": "數量和計算",
+  "chapter": "工作和金錢",
+  "theme": "工作和金錢",
+  "stage": "stage-2",
   "words": [
-   "bangqiu",
-   "rc-lanqiu",
-   "zuqiu",
-   "pingpangqiu",
-   "yumaoqiu",
-   "ganlanqiu",
-   "baolingqiu",
-   "edu-tiyu",
-   "edu-xunlian"
+   "ccu-1479",
+   "ccu-788",
+   "rc-suanpan",
+   "edu-chengfa",
+   "edu-xuduo",
+   "ccu-108",
+   "edu-leibie",
+   "ccu-2135",
+   "fenpei",
+   "jiben",
+   "rc-dengyu"
   ],
   "review": [
-   "xiuxian",
-   "lvxingtuan",
-   "pashan",
-   "rc-chuxu",
-   "rc-zhuanqian",
-   "rc-youpiao"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.02,
-  "level": null,
-  "sentences": [
-   "sen-S-afternoon_b",
-   "sen-S-basketball",
-   "sen-S-fail_b"
-  ],
-  "extra": [
-   "x-43"
-  ]
- },
- {
-  "id": "L122",
-  "no": 122,
-  "kind": "lesson",
-  "title": "跑跳和戶外運動",
-  "theme": "各種球、滑冰滑雪、爬山、跑跳",
-  "stage": "stage-3",
-  "words": [
-   "paobu",
-   "saipao",
-   "tiaogao",
-   "tiaoyuan",
-   "tiaosheng",
-   "tiaoshui",
-   "tiaosan",
-   "huaxue",
-   "liubing",
-   "edu-sheji",
-   "xiuxi"
-  ],
-  "review": [
-   "yumaoqiu",
-   "rc-lanqiu",
-   "ganlanqiu",
    "rc-quefa",
    "ccu-1801",
-   "rc-wangyuanjing"
+   "yunqi",
+   "rc-fenqifukuan",
+   "youdai",
+   "ccu-1676"
   ],
   "why": "11 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 2.46,
+  "avgDifficulty": 2.88,
   "level": null,
-  "sentences": [
-   "sen-S-often_a_2",
-   "sen-S-body_b",
-   "sen-S-fast_s",
-   "sen-S-interfere",
-   "sen-S-skiing"
-  ],
-  "extra": [
-   "x-1985",
-   "x-1070"
-  ]
+  "sentences": [],
+  "extra": []
  },
  {
-  "id": "L123",
-  "no": 123,
+  "id": "L097",
+  "no": 97,
   "kind": "lesson",
   "title": "交通工具（一）",
-  "theme": "床單、微波爐、計程車、零食、首都…生活裡的幾個詞",
+  "chapter": "交通",
+  "theme": "交通",
   "stage": "stage-3",
   "words": [
    "ccu-2169",
@@ -5397,30 +4380,30 @@
    "ccu-2243"
   ],
   "review": [
-   "edu-sheji",
-   "tiaoshui",
-   "tiaosan",
-   "xiuxian",
-   "lvxingtuan",
-   "v2-3327"
+   "rc-suanpan",
+   "ccu-108",
+   "fenpei",
+   "rc-chuxu",
+   "rc-zhuanqian",
+   "ccu-2023"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.96,
   "level": null,
   "sentences": [
-   "sen-S-steal",
    "sen-S-truck",
-   "sen-S-motorcycle",
-   "sen-S-machine"
+   "sen-S-taxi",
+   "sen-S-motorcycle"
   ],
   "extra": []
  },
  {
-  "id": "L124",
-  "no": 124,
+  "id": "L098",
+  "no": 98,
   "kind": "lesson",
   "title": "交通工具（二）和軌道",
-  "theme": "巴士、火車、飛機、火箭",
+  "chapter": "交通",
+  "theme": "交通",
   "stage": "stage-3",
   "words": [
    "v2-53",
@@ -5439,9 +4422,9 @@
    "v2-2285",
    "v2-2273",
    "v2-306",
-   "yumaoqiu",
-   "rc-lanqiu",
-   "rc-fenqifukuan"
+   "rc-quefa",
+   "ccu-1801",
+   "gongsi"
   ],
   "why": "11 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.99,
@@ -5457,11 +4440,12 @@
   ]
  },
  {
-  "id": "L125",
-  "no": 125,
+  "id": "L099",
+  "no": 99,
   "kind": "lesson",
   "title": "交通規則和事故",
-  "theme": "交通、煞車、超車、車禍",
+  "chapter": "交通",
+  "theme": "交通",
   "stage": "stage-3",
   "words": [
    "v2-307",
@@ -5479,51 +4463,23 @@
    "v2-1712",
    "v2-3199",
    "v2-2266",
-   "edu-sheji",
-   "tiaoshui",
-   "rc-chuxu"
+   "rc-suanpan",
+   "ccu-108",
+   "ccu-370"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.69,
   "level": null,
-  "sentences": [
-   "sen-S-claim_for_compensation"
-  ],
-  "extra": [
-   "x-957",
-   "x-1098"
-  ]
+  "sentences": [],
+  "extra": []
  },
  {
-  "id": "R25",
-  "no": 125,
-  "kind": "review",
-  "title": "階段複習：第 121 到 125 課",
-  "theme": "每課挑最難的 2 個詞再看一次",
-  "stage": "stage-3",
-  "words": [
-   "yumaoqiu",
-   "rc-lanqiu",
-   "edu-sheji",
-   "tiaoshui",
-   "v2-2285",
-   "v2-2273",
-   "v2-1712",
-   "v2-3199",
-   "v2-2720",
-   "v2-1485"
-  ],
-  "review": [],
-  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
-  "avgDifficulty": null,
-  "level": null
- },
- {
-  "id": "L126",
-  "no": 126,
+  "id": "L100",
+  "no": 100,
   "kind": "lesson",
   "title": "走動和行蹤",
-  "theme": "關心、請求、尋找、走路…人和人之間、人的行動",
+  "chapter": "交通",
+  "theme": "交通",
   "stage": "stage-3",
   "words": [
    "ccu-2391",
@@ -5543,201 +4499,35 @@
    "edu-zunzhao",
    "v2-2285",
    "v2-2273",
-   "rc-quefa"
+   "rc-fenqifukuan"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.43,
   "level": null,
   "sentences": [
    "sen-S-apartment_building_a",
-   "sen-S-look_for",
-   "sen-S-finish"
+   "sen-S-look_for"
   ],
   "extra": []
  },
  {
-  "id": "L127",
-  "no": 127,
-  "kind": "lesson",
-  "title": "動作和處理",
-  "theme": "之前、最後、首先、日常順序",
-  "stage": "stage-4",
-  "words": [
-   "naqi",
-   "bian-b",
-   "jiancha",
-   "quxiao",
-   "tichu",
-   "mofang",
-   "rc-shifan",
-   "rc-xiche",
-   "zhushi"
-  ],
-  "review": [
-   "rc-chuanyue",
-   "law-yueguo",
-   "ccu-1231",
-   "v2-1712",
-   "v2-3199",
-   "xiuxian"
-  ],
-  "why": "9 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.05,
-  "level": null,
-  "sentences": [
-   "sen-S-disappointed",
-   "sen-S-help_n",
-   "sen-S-take",
-   "sen-S-careful",
-   "sen-S-medicine"
-  ],
-  "extra": [
-   "x-3216"
-  ]
- },
- {
-  "id": "L128",
-  "no": 128,
-  "kind": "lesson",
-  "title": "學習和讀書",
-  "theme": "讀書、辭典、國文、歷史、化學",
-  "stage": "stage-3",
-  "words": [
-   "edu-xuexi",
-   "edu-dushu",
-   "rc-lianxi",
-   "rc-beisong",
-   "edu-yonggong",
-   "rc-kemu",
-   "edu-guowen",
-   "edu-huaxue",
-   "edu-cidian",
-   "jiaoyu"
-  ],
-  "review": [
-   "tichu",
-   "quxiao",
-   "rc-xiche",
-   "v2-2720",
-   "v2-1485",
-   "yumaoqiu"
-  ],
-  "why": "10 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.12,
-  "level": null,
-  "sentences": [
-   "sen-S-break",
-   "sen-S-even_more",
-   "sen-S-imitate",
-   "sen-S-imitate_2",
-   "sen-S-meeting_2"
-  ],
-  "extra": [
-   "x-501",
-   "x-2440"
-  ]
- },
- {
-  "id": "L129",
-  "no": 129,
-  "kind": "lesson",
-  "title": "考試和規矩",
-  "theme": "及格、作弊、遲到、處罰、規則",
-  "stage": "stage-3",
-  "words": [
-   "edu-jige",
-   "edu-bujige",
-   "edu-zuobi",
-   "edu-kuangke",
-   "edu-chidao",
-   "rc-quexi",
-   "edu-shengji",
-   "edu-yange",
-   "edu-guize",
-   "edu-cuowu",
-   "ccu-278"
-  ],
-  "review": [
-   "rc-kemu",
-   "edu-guowen",
-   "edu-xuexi",
-   "rc-chuanyue",
-   "law-yueguo",
-   "edu-sheji"
-  ],
-  "why": "11 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.23,
-  "level": null,
-  "sentences": [
-   "sen-S-river_a",
-   "sen-S-practice",
-   "sen-S-goal",
-   "sen-S-young",
-   "sen-S-always_2"
-  ],
-  "extra": []
- },
- {
-  "id": "L130",
-  "no": 130,
-  "kind": "lesson",
-  "title": "做事方法",
-  "theme": "練習、習慣、研究、技巧、服務、照顧、知道、會議、簽約",
-  "stage": "stage-3",
-  "words": [
-   "rc-buzhou",
-   "rc-jiqiao",
-   "rc-xijie",
-   "edu-xiangxi",
-   "edu-jichu",
-   "zhengshi",
-   "rc-xiguan",
-   "rc-shenghuo",
-   "rc-jingli",
-   "edu-peiyang",
-   "rc-yiqiaobutong"
-  ],
-  "review": [
-   "edu-yange",
-   "edu-guize",
-   "edu-shengji",
-   "tichu",
-   "quxiao",
-   "v2-2285"
-  ],
-  "why": "11 個詞，照意思分在一起，常用的排前面。",
-  "avgDifficulty": 3.58,
-  "level": null,
-  "sentences": [
-   "sen-S-bicycle_a",
-   "sen-S-student",
-   "sen-S-definite_3",
-   "sen-S-industrious_a",
-   "sen-S-teach"
-  ],
-  "extra": [
-   "x-200",
-   "x-2331"
-  ]
- },
- {
-  "id": "R26",
-  "no": 130,
+  "id": "R20",
+  "no": 100,
   "kind": "review",
-  "title": "階段複習：第 126 到 130 課",
+  "title": "階段複習：第 96 到 100 課",
   "theme": "每課挑最難的 2 個詞再看一次",
   "stage": "stage-3",
   "words": [
+   "rc-suanpan",
+   "ccu-108",
+   "v2-2285",
+   "v2-2273",
+   "v2-1712",
+   "v2-3199",
+   "v2-2720",
+   "v2-1485",
    "rc-chuanyue",
-   "law-yueguo",
-   "tichu",
-   "quxiao",
-   "rc-kemu",
-   "edu-guowen",
-   "edu-yange",
-   "edu-guize",
-   "rc-jingli",
-   "rc-xijie"
+   "law-yueguo"
   ],
   "review": [],
   "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
@@ -5745,11 +4535,1268 @@
   "level": null
  },
  {
-  "id": "L131",
-  "no": 131,
+  "id": "L101",
+  "no": 101,
+  "kind": "lesson",
+  "title": "藝術和表演",
+  "chapter": "休閒和藝術",
+  "theme": "休閒和藝術",
+  "stage": "stage-3",
+  "words": [
+   "ccu-2824",
+   "ccu-729",
+   "ccu-1379",
+   "edu-changge",
+   "tiaowu",
+   "gezaixi",
+   "ccu-89",
+   "edu-chufengtou",
+   "edu-guanshang",
+   "rc-zhanlan",
+   "v2-543"
+  ],
+  "review": [
+   "rc-chuanyue",
+   "law-yueguo",
+   "ccu-1231",
+   "v2-1712",
+   "v2-3199",
+   "rc-chuxu"
+  ],
+  "why": "11 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.14,
+  "level": null,
+  "sentences": [
+   "sen-S-dance_n",
+   "sen-S-we",
+   "sen-S-finish",
+   "sen-S-like_n",
+   "sen-S-nervous"
+  ],
+  "extra": [
+   "x-1415"
+  ]
+ },
+ {
+  "id": "L102",
+  "no": 102,
+  "kind": "lesson",
+  "title": "戶外休閒",
+  "chapter": "休閒和藝術",
+  "theme": "休閒和藝術",
+  "stage": "stage-3",
+  "words": [
+   "xiuxian",
+   "xiaoqian",
+   "rc-fengzheng",
+   "rc-qiuqian",
+   "rc-koushao",
+   "rc-jita",
+   "rc-gangqin",
+   "lvxingtuan",
+   "pashan",
+   "rc-jiaotache"
+  ],
+  "review": [
+   "ccu-1379",
+   "rc-zhanlan",
+   "v2-543",
+   "v2-2720",
+   "v2-1485",
+   "rc-quefa"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.92,
+  "level": null,
+  "sentences": [
+   "sen-S-grandfather",
+   "sen-S-self_n",
+   "sen-S-mountain_climbing_a",
+   "sen-S-move"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L103",
+  "no": 103,
+  "kind": "lesson",
+  "title": "球類運動",
+  "chapter": "休閒和藝術",
+  "theme": "休閒和藝術",
+  "stage": "stage-3",
+  "words": [
+   "bangqiu",
+   "rc-lanqiu",
+   "zuqiu",
+   "pingpangqiu",
+   "yumaoqiu",
+   "ganlanqiu",
+   "baolingqiu",
+   "edu-tiyu",
+   "edu-xunlian"
+  ],
+  "review": [
+   "xiuxian",
+   "lvxingtuan",
+   "pashan",
+   "rc-chuanyue",
+   "law-yueguo",
+   "rc-suanpan"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.02,
+  "level": null,
+  "sentences": [
+   "sen-S-afternoon_b",
+   "sen-S-basketball"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L104",
+  "no": 104,
+  "kind": "lesson",
+  "title": "跑跳和戶外運動",
+  "chapter": "休閒和藝術",
+  "theme": "休閒和藝術",
+  "stage": "stage-3",
+  "words": [
+   "paobu",
+   "saipao",
+   "tiaogao",
+   "tiaoyuan",
+   "tiaosheng",
+   "tiaoshui",
+   "tiaosan",
+   "huaxue",
+   "liubing",
+   "edu-sheji",
+   "xiuxi"
+  ],
+  "review": [
+   "yumaoqiu",
+   "rc-lanqiu",
+   "ganlanqiu",
+   "ccu-1379",
+   "rc-zhanlan",
+   "v2-2285"
+  ],
+  "why": "11 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.46,
+  "level": null,
+  "sentences": [
+   "sen-S-often_a_2",
+   "sen-S-body_b",
+   "sen-S-interfere",
+   "sen-S-skiing"
+  ],
+  "extra": [
+   "x-1985",
+   "x-1070"
+  ]
+ },
+ {
+  "id": "L105",
+  "no": 105,
+  "kind": "lesson",
+  "title": "節慶和習俗",
+  "chapter": "休閒和藝術",
+  "theme": "休閒和藝術",
+  "stage": "stage-4",
+  "words": [
+   "chunjie",
+   "ccu-1411",
+   "ccu-605",
+   "tangyuan",
+   "zongzi",
+   "yuebing",
+   "edu-bianpao",
+   "yanhuo",
+   "rc-qingzhu",
+   "rc-jinian",
+   "rc-dianli"
+  ],
+  "review": [
+   "edu-sheji",
+   "tiaoshui",
+   "tiaosan",
+   "xiuxian",
+   "lvxingtuan",
+   "v2-1712"
+  ],
+  "why": "11 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.61,
+  "level": null,
+  "sentences": [
+   "sen-S-celebrate_a",
+   "sen-S-number_a",
+   "sen-S-commemorate"
+  ],
+  "extra": [
+   "x-1479"
+  ]
+ },
+ {
+  "id": "R21",
+  "no": 105,
+  "kind": "review",
+  "title": "階段複習：第 101 到 105 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-4",
+  "words": [
+   "ccu-1379",
+   "rc-zhanlan",
+   "xiuxian",
+   "lvxingtuan",
+   "yumaoqiu",
+   "rc-lanqiu",
+   "edu-sheji",
+   "tiaoshui",
+   "yuebing",
+   "chunjie"
+  ],
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L106",
+  "no": 106,
+  "kind": "lesson",
+  "title": "通訊和郵件",
+  "chapter": "通訊和科技",
+  "theme": "通訊和科技",
+  "stage": "stage-3",
+  "words": [
+   "v2-2177",
+   "rc-dianbao",
+   "rc-jixin",
+   "rc-youpiao",
+   "rc-dianziyoujian",
+   "rc-mingpian",
+   "rc-lianluo",
+   "rc-lianshu",
+   "it-dazi",
+   "it-yingmu",
+   "v2-14"
+  ],
+  "review": [
+   "yuebing",
+   "chunjie",
+   "tangyuan",
+   "yumaoqiu",
+   "rc-lanqiu",
+   "v2-2720"
+  ],
+  "why": "11 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.55,
+  "level": null,
+  "sentences": [
+   "sen-S-contact",
+   "sen-S-stamp"
+  ],
+  "extra": [
+   "x-3608",
+   "x-2055"
+  ]
+ },
+ {
+  "id": "L107",
+  "no": 107,
+  "kind": "lesson",
+  "title": "影音和器材",
+  "chapter": "通訊和科技",
+  "theme": "通訊和科技",
+  "stage": "stage-3",
+  "words": [
+   "rc-jiemu",
+   "edu-guangbo",
+   "edu-maikefeng",
+   "rc-shengyin",
+   "rc-tingshuo",
+   "rc-paishe",
+   "rc-zhaoxiangji",
+   "rc-wangyuanjing",
+   "rc-xianweijing",
+   "v2-3182",
+   "v2-1256"
+  ],
+  "review": [
+   "rc-youpiao",
+   "rc-dianbao",
+   "rc-jixin",
+   "edu-sheji",
+   "tiaoshui",
+   "rc-chuanyue"
+  ],
+  "why": "11 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.1,
+  "level": null,
+  "sentences": [
+   "sen-S-camera_a"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L108",
+  "no": 108,
+  "kind": "lesson",
+  "title": "科技和機器",
+  "chapter": "通訊和科技",
+  "theme": "通訊和科技",
+  "stage": "stage-4",
+  "words": [
+   "it-keji",
+   "jishu",
+   "edu-jiqi",
+   "v2-3187",
+   "v2-681",
+   "v2-3327",
+   "edu-moca",
+   "tansuo",
+   "rc-yanjiu"
+  ],
+  "review": [
+   "rc-wangyuanjing",
+   "rc-zhaoxiangji",
+   "edu-guangbo",
+   "yuebing",
+   "chunjie",
+   "ccu-1379"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.41,
+  "level": null,
+  "sentences": [
+   "sen-S-machine",
+   "sen-S-nurse",
+   "sen-S-taiwan"
+  ],
+  "extra": [
+   "x-2071",
+   "x-690",
+   "x-711"
+  ]
+ },
+ {
+  "id": "L109",
+  "no": 109,
+  "kind": "lesson",
+  "title": "社會和團體",
+  "chapter": "社會和法律",
+  "theme": "社會和法律",
+  "stage": "stage-5",
+  "words": [
+   "huiyi",
+   "shehui",
+   "lianhe",
+   "tuanti",
+   "zuzhi",
+   "shijie",
+   "julebu",
+   "law-jiesan",
+   "edu-tuanjie",
+   "ccu-1582"
+  ],
+  "review": [
+   "v2-3327",
+   "edu-jiqi",
+   "tansuo",
+   "rc-youpiao",
+   "rc-dianbao",
+   "xiuxian"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.6,
+  "level": null,
+  "sentences": [
+   "sen-S-participate",
+   "sen-S-communication",
+   "sen-S-world",
+   "sen-S-dismiss",
+   "sen-S-arrange"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L110",
+  "no": 110,
+  "kind": "lesson",
+  "title": "國家和政治",
+  "chapter": "社會和法律",
+  "theme": "社會和法律",
+  "stage": "stage-4",
+  "words": [
+   "edu-guojia",
+   "edu-guoji",
+   "ccu-3255",
+   "edu-geming",
+   "law-tongyi",
+   "ccu-1687",
+   "ccu-975",
+   "ccu-341",
+   "ccu-1186",
+   "ccu-1185"
+  ],
+  "review": [
+   "shijie",
+   "zuzhi",
+   "julebu",
+   "rc-wangyuanjing",
+   "rc-zhaoxiangji",
+   "yumaoqiu"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.92,
+  "level": null,
+  "sentences": [
+   "sen-S-student",
+   "sen-S-if",
+   "sen-S-bankrupt",
+   "sen-S-shake_hands",
+   "sen-S-tomorrow"
+  ],
+  "extra": [
+   "x-1396",
+   "x-80"
+  ]
+ },
+ {
+  "id": "R22",
+  "no": 110,
+  "kind": "review",
+  "title": "階段複習：第 106 到 110 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-4",
+  "words": [
+   "rc-youpiao",
+   "rc-dianbao",
+   "rc-wangyuanjing",
+   "rc-zhaoxiangji",
+   "v2-3327",
+   "edu-jiqi",
+   "shijie",
+   "zuzhi",
+   "ccu-3255",
+   "ccu-1687"
+  ],
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L111",
+  "no": 111,
+  "kind": "lesson",
+  "title": "法律和警察",
+  "chapter": "社會和法律",
+  "theme": "社會和法律",
+  "stage": "stage-5",
+  "words": [
+   "falv",
+   "weigui",
+   "jingcha",
+   "law-daibu",
+   "law-baoshi",
+   "ccu-3205",
+   "zhentan",
+   "law-kangyi",
+   "law-kangju"
+  ],
+  "review": [
+   "ccu-3255",
+   "ccu-1687",
+   "ccu-975",
+   "v2-3327",
+   "edu-jiqi",
+   "edu-sheji"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.46,
+  "level": null,
+  "sentences": [
+   "sen-S-country",
+   "sen-S-habit_n_2",
+   "sen-S-bail_b",
+   "sen-S-policeman",
+   "sen-S-attract"
+  ],
+  "extra": [
+   "x-2303",
+   "x-113"
+  ]
+ },
+ {
+  "id": "L112",
+  "no": 112,
+  "kind": "lesson",
+  "title": "犯罪與糾紛（一）",
+  "chapter": "社會和法律",
+  "theme": "社會和法律",
+  "stage": "stage-5",
+  "words": [
+   "tou",
+   "ccu-2051",
+   "law-qiedao",
+   "ccu-1810",
+   "edu-qipian",
+   "law-tanwu",
+   "law-jiandie",
+   "law-wuqi",
+   "law-xiemi",
+   "law-wuru"
+  ],
+  "review": [
+   "ccu-3205",
+   "jingcha",
+   "falv",
+   "shijie",
+   "zuzhi",
+   "yuebing"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 4.06,
+  "level": null,
+  "sentences": [
+   "sen-S-steal",
+   "sen-S-false"
+  ],
+  "extra": [
+   "x-1405"
+  ]
+ },
+ {
+  "id": "L113",
+  "no": 113,
+  "kind": "lesson",
+  "title": "犯罪與糾紛（二）",
+  "chapter": "社會和法律",
+  "theme": "社會和法律",
+  "stage": "stage-4",
+  "words": [
+   "law-peichang",
+   "rc-suopei",
+   "zhanling",
+   "zhanpianyi",
+   "xiepo",
+   "ccu-1688",
+   "touxiang",
+   "edu-qifu",
+   "xidu",
+   "edu-chufa",
+   "law-paoqi",
+   "law-tanxin"
+  ],
+  "review": [
+   "edu-qipian",
+   "law-wuru",
+   "law-tanwu",
+   "ccu-3255",
+   "ccu-1687",
+   "rc-youpiao"
+  ],
+  "why": "12 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.55,
+  "level": null,
+  "sentences": [
+   "sen-S-covenant_a",
+   "sen-S-claim_for_compensation",
+   "sen-S-covet",
+   "sen-S-corrupt_a",
+   "sen-S-contagious"
+  ],
+  "extra": [
+   "x-740",
+   "x-957",
+   "x-1098",
+   "x-1708",
+   "x-1928",
+   "x-1756"
+  ]
+ },
+ {
+  "id": "L114",
+  "no": 114,
+  "kind": "lesson",
+  "title": "受傷和衝突",
+  "chapter": "社會和法律",
+  "theme": "社會和法律",
+  "stage": "stage-5",
+  "words": [
+   "shoushang",
+   "diedao",
+   "ma-b",
+   "zhengchao",
+   "edu-chaojia",
+   "v2-450",
+   "yiyahuanya",
+   "dazhang",
+   "law-gongji",
+   "ccu-1339"
+  ],
+  "review": [
+   "rc-suopei",
+   "xidu",
+   "law-tanxin",
+   "ccu-3205",
+   "jingcha",
+   "rc-wangyuanjing"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.77,
+  "level": null,
+  "sentences": [
+   "sen-S-scold_a"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L115",
+  "no": 115,
+  "kind": "lesson",
+  "title": "手語和語言",
+  "chapter": "聾人和文化",
+  "theme": "聾人和文化",
+  "stage": "stage-5",
+  "words": [
+   "shouyu",
+   "long",
+   "ccu-523",
+   "tingren",
+   "tingzhang",
+   "yuyan",
+   "fanyi",
+   "edu-fayin",
+   "edu-liuli"
+  ],
+  "review": [
+   "ma-b",
+   "ccu-1339",
+   "shoushang",
+   "edu-qipian",
+   "law-wuru",
+   "v2-3327"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.89,
+  "level": null,
+  "sentences": [
+   "sen-S-language",
+   "sen-S-similar_a",
+   "sen-S-definite"
+  ],
+  "extra": []
+ },
+ {
+  "id": "R23",
+  "no": 115,
+  "kind": "review",
+  "title": "階段複習：第 111 到 115 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-5",
+  "words": [
+   "ccu-3205",
+   "jingcha",
+   "edu-qipian",
+   "law-wuru",
+   "rc-suopei",
+   "xidu",
+   "ma-b",
+   "ccu-1339",
+   "yuyan",
+   "tingzhang"
+  ],
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L116",
+  "no": 116,
+  "kind": "lesson",
+  "title": "文化和認同",
+  "chapter": "聾人和文化",
+  "theme": "聾人和文化",
+  "stage": "stage-5",
+  "words": [
+   "wenhua",
+   "minzu",
+   "yuanzhumin",
+   "jiazhi",
+   "ccu-1561",
+   "rc-fojiao",
+   "edu-jidujiao",
+   "edu-lishi",
+   "qidao"
+  ],
+  "review": [
+   "yuyan",
+   "tingzhang",
+   "tingren",
+   "rc-suopei",
+   "xidu",
+   "shijie"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.98,
+  "level": null,
+  "sentences": [],
+  "extra": []
+ },
+ {
+  "id": "L117",
+  "no": 117,
+  "kind": "lesson",
+  "title": "無障礙和身心障礙",
+  "chapter": "聾人和文化",
+  "theme": "聾人和文化",
+  "stage": "stage-5",
+  "words": [
+   "dianti",
+   "tongdao",
+   "mang-b",
+   "edu-shizhang",
+   "zhangai",
+   "canzhang",
+   "huanjing",
+   "rc-fangbian",
+   "zoulang"
+  ],
+  "review": [
+   "ccu-1561",
+   "jiazhi",
+   "rc-fojiao",
+   "ma-b",
+   "ccu-1339",
+   "ccu-3255"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.36,
+  "level": null,
+  "sentences": [
+   "sen-S-environment"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L118",
+  "no": 118,
+  "kind": "lesson",
+  "title": "哺乳動物（一）",
+  "chapter": "自然和世界",
+  "theme": "自然和世界",
+  "stage": "stage-3",
+  "words": [
+   "v2-78",
+   "v2-3203",
+   "v2-1212",
+   "v2-874",
+   "v2-1348",
+   "v2-1548",
+   "v2-3370",
+   "v2-1792",
+   "v2-281",
+   "v2-3503"
+  ],
+  "review": [
+   "huanjing",
+   "canzhang",
+   "rc-fangbian",
+   "yuyan",
+   "tingzhang",
+   "ccu-3205"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 4.08,
+  "level": null,
+  "sentences": [
+   "sen-S-skin",
+   "sen-S-beg"
+  ],
+  "extra": [
+   "x-1950",
+   "x-182"
+  ]
+ },
+ {
+  "id": "L119",
+  "no": 119,
+  "kind": "lesson",
+  "title": "哺乳動物與禽鳥",
+  "chapter": "自然和世界",
+  "theme": "自然和世界",
+  "stage": "stage-3",
+  "words": [
+   "v2-1135",
+   "v2-2039",
+   "v2-840",
+   "v2-2833",
+   "v2-3212",
+   "v2-2123",
+   "v2-625",
+   "v2-2464",
+   "dalie",
+   "v2-807"
+  ],
+  "review": [
+   "v2-1348",
+   "v2-1212",
+   "v2-874",
+   "ccu-1561",
+   "jiazhi",
+   "edu-qipian"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.39,
+  "level": null,
+  "sentences": [],
+  "extra": []
+ },
+ {
+  "id": "L120",
+  "no": 120,
+  "kind": "lesson",
+  "title": "水邊生物和昆蟲",
+  "chapter": "自然和世界",
+  "theme": "自然和世界",
+  "stage": "stage-3",
+  "words": [
+   "v2-589",
+   "v2-850",
+   "v2-486",
+   "v2-1979",
+   "v2-269",
+   "v2-608",
+   "v2-178",
+   "v2-82",
+   "v2-822",
+   "v2-1356",
+   "v2-422",
+   "v2-799"
+  ],
+  "review": [
+   "v2-2833",
+   "v2-840",
+   "v2-625",
+   "huanjing",
+   "canzhang",
+   "rc-suopei"
+  ],
+  "why": "12 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.4,
+  "level": null,
+  "sentences": [
+   "sen-S-bee",
+   "sen-S-afraid_n"
+  ],
+  "extra": []
+ },
+ {
+  "id": "R24",
+  "no": 120,
+  "kind": "review",
+  "title": "階段複習：第 116 到 120 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-3",
+  "words": [
+   "ccu-1561",
+   "jiazhi",
+   "huanjing",
+   "canzhang",
+   "v2-1348",
+   "v2-1212",
+   "v2-2833",
+   "v2-840",
+   "v2-1356",
+   "v2-178"
+  ],
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L121",
+  "no": 121,
+  "kind": "lesson",
+  "title": "天空和地球",
+  "chapter": "自然和世界",
+  "theme": "自然和世界",
+  "stage": "stage-3",
+  "words": [
+   "v2-2105",
+   "v2-2044",
+   "v2-2113",
+   "v2-637",
+   "v2-1393",
+   "v2-1223",
+   "v2-1448",
+   "v2-1754",
+   "ccu-1894",
+   "ccu-2002"
+  ],
+  "review": [
+   "v2-1356",
+   "v2-178",
+   "v2-799",
+   "v2-1348",
+   "v2-1212",
+   "ma-b"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.2,
+  "level": null,
+  "sentences": [
+   "sen-S-cloudy_day"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L122",
+  "no": 122,
+  "kind": "lesson",
+  "title": "天災和環境",
+  "chapter": "自然和世界",
+  "theme": "自然和世界",
+  "stage": "stage-3",
+  "words": [
+   "v2-1725",
+   "v2-3331",
+   "v2-3060",
+   "v2-2865",
+   "v2-3484",
+   "v2-1666",
+   "rc-guancai",
+   "edu-shangdiao",
+   "edu-zisha",
+   "edu-mogui"
+  ],
+  "review": [
+   "v2-2113",
+   "v2-1223",
+   "v2-637",
+   "v2-2833",
+   "v2-840",
+   "yuyan"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.76,
+  "level": null,
+  "sentences": [
+   "sen-S-speech_n"
+  ],
+  "extra": [
+   "x-2070"
+  ]
+ },
+ {
+  "id": "L123",
+  "no": 123,
+  "kind": "lesson",
+  "title": "山水風景",
+  "chapter": "自然和世界",
+  "theme": "自然和世界",
+  "stage": "stage-3",
+  "words": [
+   "v2-1368",
+   "v2-1366",
+   "v2-334",
+   "v2-1805",
+   "v2-2411",
+   "v2-2401",
+   "v2-2414",
+   "v2-3387",
+   "v2-3509",
+   "taishan"
+  ],
+  "review": [
+   "v2-1666",
+   "v2-2865",
+   "rc-guancai",
+   "v2-1356",
+   "v2-178",
+   "ccu-1561"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.73,
+  "level": null,
+  "sentences": [],
+  "extra": []
+ },
+ {
+  "id": "L124",
+  "no": 124,
+  "kind": "lesson",
+  "title": "地理和國名",
+  "chapter": "自然和世界",
+  "theme": "自然和世界",
+  "stage": "stage-3",
+  "words": [
+   "v2-1169",
+   "v2-396",
+   "chengshi",
+   "rc-cunzhuang",
+   "v2-1617",
+   "v2-2372",
+   "v2-115",
+   "v2-539",
+   "v2-2763"
+  ],
+  "review": [
+   "v2-3387",
+   "v2-1368",
+   "v2-3509",
+   "v2-2113",
+   "v2-1223",
+   "huanjing"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.1,
+  "level": null,
+  "sentences": [],
+  "extra": []
+ },
+ {
+  "id": "L125",
+  "no": 125,
+  "kind": "lesson",
+  "title": "狀態改變",
+  "chapter": "描述和動作",
+  "theme": "描述和動作",
+  "stage": "stage-5",
+  "words": [
+   "jinbu",
+   "tuibu",
+   "zengjia",
+   "edu-jiabei",
+   "kuoda",
+   "edu-chengzhang",
+   "lao",
+   "nianqing",
+   "rc-huifu"
+  ],
+  "review": [
+   "v2-2763",
+   "v2-539",
+   "v2-2372",
+   "v2-1666",
+   "v2-2865",
+   "v2-1348"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.17,
+  "level": null,
+  "sentences": [
+   "sen-S-practice",
+   "sen-S-progress",
+   "sen-S-how_old_2",
+   "sen-S-neighbor"
+  ],
+  "extra": [
+   "x-1239"
+  ]
+ },
+ {
+  "id": "R25",
+  "no": 125,
+  "kind": "review",
+  "title": "階段複習：第 121 到 125 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-5",
+  "words": [
+   "v2-2113",
+   "v2-1223",
+   "v2-1666",
+   "v2-2865",
+   "v2-3387",
+   "v2-1368",
+   "v2-2763",
+   "v2-539",
+   "kuoda",
+   "edu-jiabei"
+  ],
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L126",
+  "no": 126,
+  "kind": "lesson",
+  "title": "冷熱和大小",
+  "chapter": "描述和動作",
+  "theme": "描述和動作",
+  "stage": "stage-5",
+  "words": [
+   "leng",
+   "re",
+   "nuanhuo",
+   "da",
+   "xiao-b",
+   "kuai",
+   "man",
+   "rc-kuaisu",
+   "v2-760",
+   "v2-2869"
+  ],
+  "review": [
+   "kuoda",
+   "edu-jiabei",
+   "jinbu",
+   "v2-3387",
+   "v2-1368",
+   "v2-2833"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.16,
+  "level": null,
+  "sentences": [
+   "sen-S-hot",
+   "sen-S-hot_2",
+   "sen-S-watermelon",
+   "sen-S-affect",
+   "sen-S-speak_2"
+  ],
+  "extra": []
+ },
+ {
+  "id": "L127",
+  "no": 127,
+  "kind": "lesson",
+  "title": "比較與程度（一）",
+  "chapter": "描述和動作",
+  "theme": "描述和動作",
+  "stage": "stage-5",
+  "words": [
+   "bijiao",
+   "xiang-b",
+   "chabuduo",
+   "yiyang",
+   "buyiyang",
+   "edu-xiangsi",
+   "edu-xiangfan",
+   "tai",
+   "chaoguo",
+   "ccu-782"
+  ],
+  "review": [
+   "nuanhuo",
+   "v2-2869",
+   "kuai",
+   "v2-2763",
+   "v2-539",
+   "v2-1356"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.58,
+  "level": null,
+  "sentences": [
+   "sen-S-evening",
+   "sen-S-fast_s",
+   "sen-S-warm",
+   "sen-S-clown_a",
+   "sen-S-slow_n"
+  ],
+  "extra": [
+   "x-704",
+   "x-1960"
+  ]
+ },
+ {
+  "id": "L128",
+  "no": 128,
+  "kind": "lesson",
+  "title": "比較與程度（二）",
+  "chapter": "描述和動作",
+  "theme": "描述和動作",
+  "stage": "stage-5",
+  "words": [
+   "zhong",
+   "qing-b",
+   "ccu-535",
+   "ccu-581",
+   "rc-yiban",
+   "rc-biaozhun",
+   "rc-tebie",
+   "rc-teshu",
+   "zugou",
+   "shuizhun"
+  ],
+  "review": [
+   "chaoguo",
+   "yiyang",
+   "tai",
+   "kuoda",
+   "edu-jiabei",
+   "v2-2113"
+  ],
+  "why": "10 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.66,
+  "level": null,
+  "sentences": [
+   "sen-S-family",
+   "sen-S-catchcold_b",
+   "sen-S-assign",
+   "sen-S-same_2",
+   "sen-S-agree_h"
+  ],
+  "extra": [
+   "x-2287"
+  ]
+ },
+ {
+  "id": "L129",
+  "no": 129,
+  "kind": "lesson",
+  "title": "比賽和勝負",
+  "chapter": "描述和動作",
+  "theme": "描述和動作",
+  "stage": "stage-5",
+  "words": [
+   "bisai",
+   "rc-jingsai",
+   "ying",
+   "shu-b",
+   "diyiming",
+   "rc-dabai",
+   "edu-taotai",
+   "ccu-2240",
+   "edu-jiangzhuang"
+  ],
+  "review": [
+   "ccu-535",
+   "shuizhun",
+   "ccu-581",
+   "nuanhuo",
+   "v2-2869",
+   "v2-1666"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 2.87,
+  "level": null,
+  "sentences": [
+   "sen-S-how_old",
+   "sen-S-meeting",
+   "sen-S-female",
+   "sen-S-same",
+   "sen-S-protect"
+  ],
+  "extra": [
+   "x-888",
+   "x-72"
+  ]
+ },
+ {
+  "id": "L130",
+  "no": 130,
   "kind": "lesson",
   "title": "樣子和狀態",
-  "theme": "城市、走廊、堅固、暖和、枯燥、擔心、放心、故意",
+  "chapter": "描述和動作",
+  "theme": "描述和動作",
   "stage": "stage-4",
   "words": [
    "yangzi",
@@ -5764,31 +5811,60 @@
    "edu-touming"
   ],
   "review": [
-   "rc-jingli",
-   "rc-xijie",
-   "edu-xiangxi",
-   "rc-kemu",
-   "edu-guowen",
-   "v2-1712"
+   "edu-taotai",
+   "diyiming",
+   "ccu-2240",
+   "chaoguo",
+   "yiyang",
+   "v2-3387"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 2.37,
   "level": null,
   "sentences": [
-   "sen-S-cheat",
-   "sen-S-taxi",
-   "sen-S-arrive_late",
-   "sen-S-habit_n",
-   "sen-S-all_2"
+   "sen-S-different",
+   "sen-S-perfect",
+   "sen-S-spirit",
+   "sen-S-expensive_a",
+   "sen-S-light_a"
   ],
-  "extra": []
+  "extra": [
+   "x-438",
+   "x-208",
+   "x-2989"
+  ]
  },
  {
-  "id": "L132",
-  "no": 132,
+  "id": "R26",
+  "no": 130,
+  "kind": "review",
+  "title": "階段複習：第 126 到 130 課",
+  "theme": "每課挑最難的 2 個詞再看一次",
+  "stage": "stage-4",
+  "words": [
+   "nuanhuo",
+   "v2-2869",
+   "chaoguo",
+   "yiyang",
+   "ccu-535",
+   "shuizhun",
+   "edu-taotai",
+   "diyiming",
+   "ccu-646",
+   "jiandan"
+  ],
+  "review": [],
+  "why": "每 5 課一次，從這 5 課各挑最難的 2 個詞，間隔一段時間再看，幫助記憶。",
+  "avgDifficulty": null,
+  "level": null
+ },
+ {
+  "id": "L131",
+  "no": 131,
   "kind": "lesson",
   "title": "形狀和整齊",
-  "theme": "引擎、電池、電話、設計",
+  "chapter": "描述和動作",
+  "theme": "描述和動作",
   "stage": "stage-3",
   "words": [
    "v2-1342",
@@ -5806,22 +5882,64 @@
    "ccu-646",
    "jiandan",
    "edu-touming",
-   "edu-yange",
-   "edu-guize",
-   "v2-2720"
+   "ccu-535",
+   "shuizhun",
+   "v2-2763"
   ],
   "why": "10 個詞，照意思分在一起，常用的排前面。",
   "avgDifficulty": 3.04,
   "level": null,
   "sentences": [
-   "sen-S-habit_n_2",
-   "sen-S-cultivate",
-   "sen-S-dictionary",
-   "sen-S-different",
-   "sen-S-rich"
+   "sen-S-land_soil_2",
+   "sen-S-compete",
+   "sen-S-fail_b_2",
+   "sen-S-compare",
+   "sen-S-want_s"
   ],
   "extra": [
-   "x-373"
+   "x-1686"
+  ]
+ },
+ {
+  "id": "L132",
+  "no": 132,
+  "kind": "lesson",
+  "title": "動作和處理",
+  "chapter": "描述和動作",
+  "theme": "描述和動作",
+  "stage": "stage-4",
+  "words": [
+   "naqi",
+   "bian-b",
+   "jiancha",
+   "quxiao",
+   "tichu",
+   "mofang",
+   "rc-shifan",
+   "rc-xiche",
+   "zhushi"
+  ],
+  "review": [
+   "edu-qimiao",
+   "edu-tuoyuan",
+   "v2-1342",
+   "edu-taotai",
+   "diyiming",
+   "kuoda"
+  ],
+  "why": "9 個詞，照意思分在一起，常用的排前面。",
+  "avgDifficulty": 3.05,
+  "level": null,
+  "sentences": [
+   "sen-S-effort",
+   "sen-S-mother",
+   "sen-S-fail_b",
+   "sen-S-rich",
+   "sen-S-plant_verb"
+  ],
+  "extra": [
+   "x-43",
+   "x-756"
   ]
  },
  {
@@ -5829,6 +5947,7 @@
   "no": 133,
   "kind": "lesson",
   "title": "組合詞：兩個學過的詞接起來（一）",
+  "chapter": "組合詞和手形",
   "theme": "內衣、玩具、雨具、護照、身分證、課本、請假、守時、名譽、贊成、家長、風俗、走私、收據、清明節",
   "stage": "stage-3",
   "words": [
@@ -5846,25 +5965,24 @@
    "cp-shenfenzheng"
   ],
   "review": [
-   "edu-qimiao",
-   "edu-tuoyuan",
-   "v2-1342",
-   "rc-jingli",
-   "rc-xijie",
-   "rc-chuanyue"
+   "tichu",
+   "quxiao",
+   "rc-xiche",
+   "ccu-646",
+   "jiandan",
+   "nuanhuo"
   ],
   "why": "12 個詞，由容易到難（難度先分級，同級照常用順序）。最前面的「雨具」雙手、動作不只一段；最後的「身分證」手形較複雜、雙手、位置在臉部或要碰另一手、動作不只一段、由兩個詞組成。平均難度 4.13（12 個雙手、5 個在臉部）。主題是「組合詞：兩個學過的詞接起來（一）」，主題順序依推測的常用程度。",
   "avgDifficulty": 4.13,
   "level": null,
   "sentences": [
-   "sen-S-plant_verb",
    "sen-S-degree",
    "sen-S-easy_a_2",
    "sen-S-penetrate",
-   "sen-S-design"
+   "sen-S-design",
+   "sen-S-digest"
   ],
   "extra": [
-   "x-756",
    "x-250"
   ]
  },
@@ -5873,6 +5991,7 @@
   "no": 134,
   "kind": "lesson",
   "title": "組合詞：兩個學過的詞接起來（二）＋六十基本手勢（一）",
+  "chapter": "組合詞和手形",
   "theme": "兩個主題合併",
   "stage": "stage-3",
   "words": [
@@ -5892,19 +6011,19 @@
    "cp-neiyi",
    "cp-shenfenzheng",
    "cp-huzhao",
-   "ccu-646",
-   "jiandan",
-   "tichu"
+   "edu-qimiao",
+   "edu-tuoyuan",
+   "chaoguo"
   ],
   "why": "11 個詞，由容易到難（難度先分級，同級照常用順序）。最前面的「守時」手形較複雜、雙手、動作不只一段、由兩個詞組成；最後的「一（手形）」手形與動作單純。平均難度 1.66（3 個雙手、1 個在臉部）。主題是「組合詞：兩個學過的詞接起來（二）＋六十基本手勢（一）」，主題順序依推測的常用程度。",
   "avgDifficulty": 1.66,
   "level": null,
   "sentences": [
-   "sen-S-digest",
    "sen-S-easy_a",
    "sen-S-business",
    "sen-S-action",
-   "sen-S-strange_s"
+   "sen-S-strange_s",
+   "sen-S-crowded"
   ],
   "extra": [
    "x-654",
@@ -5916,6 +6035,7 @@
   "no": 135,
   "kind": "lesson",
   "title": "六十基本手勢（二）",
+  "chapter": "組合詞和手形",
   "theme": "60 個基本手形（以辭典的手形名稱為準）",
   "stage": "intro",
   "words": [
@@ -5934,22 +6054,24 @@
    "cp-shouju",
    "cp-shoushi",
    "cp-zancheng",
-   "edu-qimiao",
-   "edu-tuoyuan",
-   "rc-kemu"
+   "tichu",
+   "quxiao",
+   "ccu-535"
   ],
   "why": "10 個詞，由容易到難（難度先分級，同級照常用順序）。最前面的「二（手形）」手形與動作單純；最後的「女（手形）」手形與動作單純。平均難度 1.39（0 個雙手、0 個在臉部）。主題是「六十基本手勢（二）」，主題順序依推測的常用程度。",
   "avgDifficulty": 1.39,
   "level": null,
   "sentences": [
-   "sen-S-crowded",
    "sen-S-chinese_new_year_a",
    "sen-S-mass_a",
-   "sen-S-vacation_a"
+   "sen-S-disappointed",
+   "sen-S-help_n",
+   "sen-S-take"
   ],
   "extra": [
    "x-2400",
-   "x-1434"
+   "x-1434",
+   "x-3216"
   ]
  },
  {
@@ -5960,10 +6082,10 @@
   "theme": "每課挑最難的 2 個詞再看一次",
   "stage": "intro",
   "words": [
-   "ccu-646",
-   "jiandan",
    "edu-qimiao",
    "edu-tuoyuan",
+   "tichu",
+   "quxiao",
    "cp-neiyi",
    "cp-shenfenzheng",
    "cp-shouju",
@@ -5981,6 +6103,7 @@
   "no": 136,
   "kind": "lesson",
   "title": "六十基本手勢（三）",
+  "chapter": "組合詞和手形",
   "theme": "60 個基本手形（以辭典的手形名稱為準）",
   "stage": "intro",
   "words": [
@@ -6001,21 +6124,29 @@
    "hs-qian",
    "cp-neiyi",
    "cp-shenfenzheng",
-   "edu-yange"
+   "edu-taotai"
   ],
   "why": "10 個詞，由容易到難（難度先分級，同級照常用順序）。最前面的「民（手形）」手形與動作單純；最後的「廿（手形）」手形較複雜。平均難度 1.43（0 個雙手、0 個在臉部）。主題是「六十基本手勢（三）」，主題順序依推測的常用程度。",
   "avgDifficulty": 1.43,
   "level": null,
   "sentences": [
-   "sen-S-door"
+   "sen-S-careful",
+   "sen-S-medicine",
+   "sen-S-break",
+   "sen-S-meeting_2",
+   "sen-S-river_a"
   ],
-  "extra": []
+  "extra": [
+   "x-501",
+   "x-2440"
+  ]
  },
  {
   "id": "L137",
   "no": 137,
   "kind": "lesson",
   "title": "六十基本手勢（四）",
+  "chapter": "組合詞和手形",
   "theme": "60 個基本手形（以辭典的手形名稱為準）",
   "stage": "intro",
   "words": [
@@ -6036,12 +6167,14 @@
    "hs-xiang",
    "cp-shouju",
    "cp-shoushi",
-   "rc-jingli"
+   "ccu-646"
   ],
   "why": "10 個詞，由容易到難（難度先分級，同級照常用順序）。最前面的「卅（手形）」手形較複雜；最後的「少（手形）」手形較複雜。平均難度 2.4（0 個雙手、1 個在臉部）。主題是「六十基本手勢（四）」，主題順序依推測的常用程度。",
   "avgDifficulty": 2.4,
   "level": null,
   "sentences": [
+   "sen-S-vacation_a",
+   "sen-S-door",
    "sen-S-decayed_tooth"
   ],
   "extra": [
@@ -6054,6 +6187,7 @@
   "no": 138,
   "kind": "lesson",
   "title": "六十基本手勢（五）",
+  "chapter": "組合詞和手形",
   "theme": "60 個基本手形（以辭典的手形名稱為準）",
   "stage": "intro",
   "words": [
@@ -6074,7 +6208,7 @@
    "hs-bai",
    "hs-ba",
    "hs-shi",
-   "ccu-646"
+   "edu-qimiao"
   ],
   "why": "10 個詞，由容易到難（難度先分級，同級照常用順序）。最前面的「四十（手形）」手形較複雜；最後的「鴨（手形）」手形較複雜、位置在臉部或要碰另一手。平均難度 3.55（0 個雙手、5 個在臉部）。主題是「六十基本手勢（五）」，主題順序依推測的常用程度。",
   "avgDifficulty": 3.55,
