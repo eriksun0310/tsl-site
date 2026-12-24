@@ -1500,7 +1500,7 @@
     "motion": {
       "timing": {
         "duration": 2.4,
-        "coreStart": 0.6,
+        "coreStart": 0.65,
         "coreEnd": 1.7
       },
       "dominant": {
@@ -1514,7 +1514,36 @@
             "pose": "rest"
           },
           {
-            "t": 0.6,
+            "t": 0.4,
+            "pose": {
+              "position": [
+                -0.14,
+                -0.2,
+                0.27
+              ],
+              "fingerDir": [
+                0.2,
+                0.5,
+                0.84
+              ],
+              "palmNormal": [
+                0,
+                -0.84,
+                0.5
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": 0.55,
+                "middle": 1,
+                "ring": 1,
+                "pinky": 1,
+                "spread": 0.5
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 0.65,
             "pose": {
               "position": [
                 -0.07,
@@ -1542,7 +1571,7 @@
             }
           },
           {
-            "t": 0.7,
+            "t": 0.75,
             "pose": {
               "position": [
                 -0.07,
@@ -1570,7 +1599,7 @@
             }
           },
           {
-            "t": 1.0,
+            "t": 1.05,
             "pose": {
               "position": [
                 -0.26,
@@ -1626,7 +1655,36 @@
             }
           },
           {
-            "t": 2.15,
+            "t": 1.95,
+            "pose": {
+              "position": [
+                -0.14,
+                -0.2,
+                0.27
+              ],
+              "fingerDir": [
+                0.2,
+                0.5,
+                0.84
+              ],
+              "palmNormal": [
+                0,
+                -0.84,
+                0.5
+              ],
+              "shape": {
+                "thumb": 1,
+                "index": 0.55,
+                "middle": 1,
+                "ring": 1,
+                "pinky": 1,
+                "spread": 0.5
+              }
+            },
+            "via": true
+          },
+          {
+            "t": 2.2,
             "pose": "rest"
           },
           {
@@ -1648,7 +1706,36 @@
               "pose": "rest"
             },
             {
-              "t": 0.6,
+              "t": 0.4,
+              "pose": {
+                "position": [
+                  0.14,
+                  -0.2,
+                  0.27
+                ],
+                "fingerDir": [
+                  -0.2,
+                  0.5,
+                  0.84
+                ],
+                "palmNormal": [
+                  0,
+                  -0.84,
+                  0.5
+                ],
+                "shape": {
+                  "thumb": 1,
+                  "index": 0.55,
+                  "middle": 1,
+                  "ring": 1,
+                  "pinky": 1,
+                  "spread": 0.5
+                }
+              },
+              "via": true
+            },
+            {
+              "t": 0.65,
               "pose": {
                 "position": [
                   0.07,
@@ -1676,7 +1763,7 @@
               }
             },
             {
-              "t": 0.7,
+              "t": 0.75,
               "pose": {
                 "position": [
                   0.07,
@@ -1704,7 +1791,7 @@
               }
             },
             {
-              "t": 1.0,
+              "t": 1.05,
               "pose": {
                 "position": [
                   0.26,
@@ -1760,7 +1847,36 @@
               }
             },
             {
-              "t": 2.15,
+              "t": 1.95,
+              "pose": {
+                "position": [
+                  0.14,
+                  -0.2,
+                  0.27
+                ],
+                "fingerDir": [
+                  -0.2,
+                  0.5,
+                  0.84
+                ],
+                "palmNormal": [
+                  0,
+                  -0.84,
+                  0.5
+                ],
+                "shape": {
+                  "thumb": 1,
+                  "index": 0.55,
+                  "middle": 1,
+                  "ring": 1,
+                  "pinky": 1,
+                  "spread": 0.5
+                }
+              },
+              "via": true
+            },
+            {
+              "t": 2.2,
               "pose": "rest"
             },
             {
@@ -1774,16 +1890,16 @@
         {
           "kind": "prepare",
           "start": 0,
-          "end": 0.6
+          "end": 0.65
         },
         {
           "kind": "stroke",
-          "start": 0.6,
-          "end": 1.0
+          "start": 0.65,
+          "end": 1.05
         },
         {
           "kind": "hold",
-          "start": 1.0,
+          "start": 1.05,
           "end": 1.7
         },
         {
