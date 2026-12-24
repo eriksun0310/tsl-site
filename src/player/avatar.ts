@@ -138,6 +138,12 @@ export async function loadAvatar(url: string, onProgress: (p: number) => void, s
       return mm;
     };
     mesh.material = Array.isArray(mesh.material) ? mesh.material.map(conv) : conv(mesh.material);
+    // 有些轉檔工具（例如 VRM 轉 GLB）把表情形狀的名稱放在子項目、網格層級只剩編號：
+    // three.js 只讀網格層級，名稱就對不上。這裡改用子項目的名稱（長度要一樣）
+    const gnames = mesh.geometry.userData?.targetNames as string[] | undefined;
+    if (mesh.morphTargetInfluences && gnames && gnames.length === mesh.morphTargetInfluences.length && !gnames.includes('')) {
+      mesh.morphTargetDictionary = Object.fromEntries(gnames.map((n, i) => [n, i]));
+    }
     if (mesh.morphTargetDictionary && mesh.morphTargetInfluences) morphMeshes.push(mesh);
   });
 
