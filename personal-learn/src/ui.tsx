@@ -53,7 +53,7 @@ export function Video({ w, autoKey, rate, plain }: { w: Word; autoKey?: string; 
 const Dash = ({ t = '辭典未提供' }: { t?: string }) => <span className="miss">{t}</span>
 
 export function Details({ w }: { w: Word }) {
-  const sim = [...w.similar.sameEntry, ...w.similar.sameCodes]
+  const sim = [...w.similar.sameEntry, ...w.similar.sameCodes].filter((id) => wordById[id])
   return (
     <div>
       <div>{w.description ?? <Dash />}</div>

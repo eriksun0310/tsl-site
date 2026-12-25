@@ -324,6 +324,12 @@ for (const w of catalog) {
 }
 const allWords = [...usedWords, ...catalog]
 linkSimilar(catalog, allWords)
+// 課程的詞先前是跟「含併掉寫法」的清單比對：併掉的換成留下的那一個，網站上沒有的拿掉（不然詞的頁面會整頁空白）
+const inSite = new Set(allWords.map((w) => w.id))
+for (const w of usedWords) for (const f of ['sameEntry', 'sameCodes']) {
+  w.similar[f] = [...new Set(w.similar[f].map((i) => skip[i] ?? i))].filter((i) => i !== w.id && inSite.has(i))
+}
+for (const w of usedWords) w.similar.sameCodes = w.similar.sameCodes.filter((i) => !w.similar.sameEntry.includes(i))
 
 // ---- 同名詞條（比法 A／B）----
 const groups = {}

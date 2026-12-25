@@ -224,3 +224,7 @@ test('照意思分的課：每個詞照分組表排在同一課，併掉的寫�
   plan.groups.forEach((g: { words: string[] }, i: number) => assert.deepEqual(regular[i].words, g.words))
   for (const id of Object.keys(plan.skip)) assert.ok(!all.includes(id), id)
 })
+
+test('詞指到的相近詞、同名詞條都存在（指到不存在的詞，詞的頁面會整頁空白）', () => {
+  for (const w of words) for (const id of [...w.similar.sameEntry, ...w.similar.sameCodes, ...(w.variants ?? [])]) assert.ok(dict[id], `${w.id} → ${id}`)
+})
